@@ -17,13 +17,14 @@ dependencies = [
   "lxml>=5.0",
   "statsmodels>=0.14",
   "requests>=2.31",
+  # la app (Streamlit Community Cloud instala desde uv.lock, sin extras)
+  "streamlit>=1.40",
+  "plotly>=5.22",
+  "pydeck>=0.9",
 ]
 
-[project.optional-dependencies]
-app = ["streamlit>=1.40", "plotly>=5.22", "pydeck>=0.9", "pulp>=2.8"]
-
 [dependency-groups]
-dev = ["pytest>=8.2", "ruff>=0.5", "streamlit>=1.40", "plotly>=5.22", "pydeck>=0.9", "pulp>=2.8"]
+dev = ["pytest>=8.2", "ruff>=0.5"]
 
 [project.scripts]
 mararg = "mararg.cli:main"
