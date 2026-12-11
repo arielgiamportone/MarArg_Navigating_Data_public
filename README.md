@@ -1,6 +1,7 @@
 <p align="center"><img src="assets/banner.webp" alt="MarArg: navegando datos. Desembarques de la pesca marítima argentina 2010-2026" width="100%"></p>
 
 <p align="center">
+<a href="https://mararg.streamlit.app"><img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="App en vivo"></a>
 <a href="https://github.com/arielgiamportone/MarArg_Navigating_Data_public/actions/workflows/ci.yml"><img src="https://github.com/arielgiamportone/MarArg_Navigating_Data_public/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/datos-2010--2026-22d3ee?style=flat-square&labelColor=0b1120" alt="Datos 2010-2026">
 <img src="https://img.shields.io/badge/license-MIT-22d3ee?style=flat-square&labelColor=0b1120" alt="MIT">
@@ -50,6 +51,8 @@ El resultado es mixto y se publica tal cual:
   ingenuo.
 
 ## La app
+
+**[Abrir la app → mararg.streamlit.app](https://mararg.streamlit.app)**
 
 Cinco secciones: panorama nacional con mapa, ficha por puerto (evolución, estacionalidad, dependencia de una
 especie con el índice HHI y flotas que descargan), especies y flotas, pronóstico con su evaluación, y datos y

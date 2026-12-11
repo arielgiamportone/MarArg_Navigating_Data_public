@@ -1,6 +1,7 @@
 <p align="center"><img src="assets/banner.webp" alt="MarArg: navigating data. Argentine marine fisheries landings 2010-2026" width="100%"></p>
 
 <p align="center">
+<a href="https://mararg.streamlit.app"><img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Live app"></a>
 <a href="https://github.com/arielgiamportone/MarArg_Navigating_Data_public/actions/workflows/ci.yml"><img src="https://github.com/arielgiamportone/MarArg_Navigating_Data_public/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/data-2010--2026-22d3ee?style=flat-square&labelColor=0b1120" alt="Data 2010-2026">
 <img src="https://img.shields.io/badge/license-MIT-22d3ee?style=flat-square&labelColor=0b1120" alt="MIT">
@@ -49,6 +50,8 @@ The result is mixed and is published as it is:
   naive forecast.
 
 ## The app
+
+**[Open the app → mararg.streamlit.app](https://mararg.streamlit.app)**
 
 Five sections: national overview with a map, port profile (trend, seasonality, dependence on a single species
 measured with the HHI, and the fleets that land there), species and fleets, forecasting with its evaluation, and
