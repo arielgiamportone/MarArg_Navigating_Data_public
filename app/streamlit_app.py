@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -15,10 +16,12 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "src"))
 from mararg import indicadores as I
 from mararg import pronostico as P
+from mararg.registro import serie_modelable
 
 DATOS = RAIZ / "data" / "processed"
 st.set_page_config(page_title="MarArg · Pesca marítima argentina", page_icon="🐟", layout="wide")
 COLOR = "#22d3ee"
+API = os.environ.get("MARARG_API_URL", "https://arielgiamportone-mararg-api.hf.space").rstrip("/")
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 
 
@@ -36,7 +39,7 @@ def cargar():
 @st.cache_data(show_spinner="Evaluando los modelos con origen móvil (36 orígenes × 12 meses)…")
 def evaluar(dim: str, valor: str):
     m = cargar()[0]
-    e = P.evaluar(P.serie(m, dim, valor))
+    e = P.evaluar(serie_modelable(m, dim, valor))
     return e.resumen, e.detalle
 
 
@@ -53,6 +56,21 @@ pagina = st.sidebar.radio("Sección", ["Panorama", "Puertos", "Especies y flotas
 st.sidebar.markdown("---")
 st.sidebar.caption("Fuentes: MAGyP (2010-2019, datos.gob.ar, CC BY 4.0) y Subsecretaría de Pesca y Acuicultura "
                    "(2020 en adelante). Proyecto de [Ariel Luján Giamportone](https://arielgiamportone.github.io).")
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def pedir_api(dim: str, valor: str) -> dict | None:
+    """Pronóstico servido por la API del registro de modelos. Si no responde (el Space gratuito se duerme tras
+    48 h sin uso) o la serie no está modelada allí, la app calcula el pronóstico localmente."""
+    if not API:
+        return None
+    try:
+        import requests
+        r = requests.get(f"{API}/forecast", params={"dimension": dim, "valor": valor, "h": 12}, timeout=8)
+        return r.json() if r.ok else None
+    except Exception:
+        return None
+
 
 if pagina == "Panorama":
     st.title("Desembarques de la pesca marítima argentina")
@@ -119,6 +137,9 @@ elif pagina == "Puertos":
 elif pagina == "Especies y flotas":
     st.title("Especies y flotas")
     dim = st.radio("Ver por", ["especie", "flota"], horizontal=True)
+    if dim == "flota":
+        st.info("Las dos fuentes no clasifican igual las flotas: hasta 2019 (MAGyP) y desde 2020 (SSPyA) son series "
+                "distintas. Compara flotas dentro de cada período, no a través de 2020.")
     u = I.ultimos_12(m, dim)
     st.dataframe(u.round(1).rename(columns={"toneladas_12m": "toneladas (12 m)", "anteriores_12m": "12 m anteriores",
                                             "variacion_pct": "variación %", "participacion_pct": "% del total"}),
@@ -146,8 +167,19 @@ elif pagina == "Pronóstico":
     if mejor == "ingenuo_estacional":
         st.warning("Ningún modelo mejora al ingenuo estacional en esta serie: lo más honesto es usar el mismo mes "
                    "del año anterior como referencia.")
-    y = P.serie(m, dim, valor)
-    f = P.pronosticar(y, mejor)
+    y = serie_modelable(m, dim, valor)
+    if dim == "flota":
+        st.caption("Flotas: solo datos desde 2020, porque las dos fuentes las clasifican distinto.")
+    api = pedir_api(dim, valor)
+    if api:
+        mejor = api["modelo"]
+        f = pd.DataFrame(api["pronostico"]).assign(fecha=lambda d: pd.to_datetime(d["fecha"])).set_index("fecha")
+        st.caption(f"🛰️ Servido por la [API]({API}/docs) · modelo `{api['version']}` del registro "
+                   f"[mararg-forecast](https://huggingface.co/ArielGiamportone/mararg-forecast), "
+                   f"datos hasta {api['datos_hasta']}, reentrenado cada mes.")
+    else:
+        f = P.pronosticar(y, mejor)
+        st.caption("Calculado en la app (la API no respondió o esta serie no está en el registro).")
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=y.index[-48:], y=y.iloc[-48:], name="observado", mode="lines", line_color=COLOR))
     fig.add_trace(go.Scatter(x=f.index, y=f["sup80"], mode="lines", line_width=0, showlegend=False, hoverinfo="skip"))

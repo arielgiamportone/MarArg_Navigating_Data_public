@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - run: uv sync
-      - run: uv run ruff check src tests app scripts
+      - run: uv run ruff check src tests app scripts api
       - run: uv run pytest -q
       - name: Reconstruir los datos desde data/raw y comprobar que no cambian
         run: |

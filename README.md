@@ -4,6 +4,7 @@
 <a href="https://mararg.streamlit.app"><img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="App en vivo"></a>
 <a href="https://github.com/arielgiamportone/MarArg_Navigating_Data_public/actions/workflows/ci.yml"><img src="https://github.com/arielgiamportone/MarArg_Navigating_Data_public/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/datos-2010--2026-22d3ee?style=flat-square&labelColor=0b1120" alt="Datos 2010-2026">
+<a href="https://huggingface.co/ArielGiamportone/mararg-forecast"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20modelo-mararg--forecast-22d3ee?style=flat-square&labelColor=0b1120" alt="Modelo en Hugging Face"></a>
 <img src="https://img.shields.io/badge/license-MIT-22d3ee?style=flat-square&labelColor=0b1120" alt="MIT">
 </p>
 <p align="center"><b>Español</b> · <a href="README.en.md">English</a></p>
@@ -50,6 +51,37 @@ El resultado es mixto y se publica tal cual:
 - La app elige en cada serie el modelo que mejor resultó en esa evaluación, y avisa cuando ninguno supera al
   ingenuo.
 
+## Del modelo a producción
+
+El pronóstico no vive solo dentro de la app: se entrena, se versiona, se sirve y se vigila como un modelo en
+producción, con servicios gratuitos.
+
+```mermaid
+flowchart LR
+  A[GitHub Actions<br/>cada mes] -->|datos nuevos| B[Reentrenar<br/>26 series]
+  B -->|versión AAAA.MM| C[(Registro<br/>Hugging Face Hub)]
+  C --> D[API FastAPI<br/>Space Docker]
+  D --> E[App Streamlit]
+  B --> F[Monitoreo<br/>emitido vs observado]
+```
+
+| Pieza | Dónde | Qué hace |
+|---|---|---|
+| Entrenamiento | [`datos.yml`](.github/workflows/datos.yml), cada mes | Reconstruye los datos, evalúa los tres modelos en 26 series (total, 8 puertos, 8 especies y 9 flotas) y ajusta el de menor MASE |
+| Registro | [`ArielGiamportone/mararg-forecast`](https://huggingface.co/ArielGiamportone/mararg-forecast) | Un modelo por serie, ficha del modelo con las métricas, versión etiquetada (`v2026.11`) y versiones exactas de las librerías |
+| Servicio | [`ArielGiamportone/mararg-api`](https://huggingface.co/spaces/ArielGiamportone/mararg-api) | API FastAPI en Docker: `/health`, `/series`, `/forecast`, `/docs`. Se despliega sola al cambiar el código ([`desplegar-api.yml`](.github/workflows/desplegar-api.yml)) y se reinicia al publicarse un modelo |
+| Consumo | La app | Pide el pronóstico a la API y dice qué versión lo sirvió; si la API no responde, lo calcula ella misma |
+| Monitoreo | [`data/monitoreo/`](data/monitoreo) | Cada emisión mensual se guarda sin reescribirse y, cuando llega el dato, se compara con lo observado y con el ingenuo estacional |
+
+La evaluación con origen móvil dice cuánto *habría* acertado el modelo; el monitoreo dice cuánto acierta con
+pronósticos emitidos antes de conocer el dato. La primera emisión es la de noviembre de 2026.
+
+```bash
+uv run mararg entrenar                                     # empaqueta el modelo en build/modelo
+MARARG_MODEL_DIR=build/modelo uv run uvicorn api.main:app  # la API en local, con ese modelo
+uv run mararg monitoreo                                    # guarda la emisión y compara con lo observado
+```
+
 ## La app
 
 **[Abrir la app → mararg.streamlit.app](https://mararg.streamlit.app)**
@@ -81,9 +113,11 @@ uv run mararg datos --refrescar-desde 2025   # vuelve a bajar 2025 en adelante (
 - **2019 está incompleto en la fuente:** noviembre corta a mitad de mes y no hay diciembre. Para las series se
   estiman con el mismo mes de 2018 escalado por la variación enero-octubre. El total resultante (771.554 t) queda
   a un 1,3 % del oficial (781.336 t).
+- **Las flotas no se clasifican igual en las dos fuentes** (por ejemplo, «Rada o ría» pasa de unas 300.000 t al
+  año a unas 45.000 t en 2020): antes y después de 2020 son series distintas, y se modelan solo desde 2020.
 - **El mes en curso no entra en los cálculos**, porque la SSPyA publica hasta el día de corte.
 - Un workflow mensual baja las tablas nuevas, reconstruye los datos, vuelve a evaluar los modelos y regenera las
-  figuras.
+  figuras (y reentrena los modelos publicados, ver arriba).
 
 `data/raw` guarda las fuentes tal como se descargaron, con su hash en `procedencia.json`. `data/processed` guarda
 los conjuntos limpios en Parquet.
@@ -103,6 +137,8 @@ El repo original sigue siendo privado: contiene modelos y registros de experimen
 
 ```
 src/mararg/   sspya.py (lector de tablas) · normalizar.py · fuentes.py · construir.py · indicadores.py · pronostico.py
+              registro.py (entrenar y empaquetar) · monitoreo.py
+api/          main.py (FastAPI) · Dockerfile · README.md (ficha del Space)
 app/          streamlit_app.py
 data/         raw/ (fuentes) · processed/ (Parquet, evaluacion.csv, procedencia.json)
 scripts/      evaluar.py · figuras.py · figura_banner.py

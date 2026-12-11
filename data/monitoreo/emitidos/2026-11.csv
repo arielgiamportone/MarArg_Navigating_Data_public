@@ -1,0 +1,313 @@
+serie,dimension,valor,modelo,fecha,pronostico,inf80,sup80
+total-total,total,Total,ets,2026-12-01,61721.4,48541.0,78480.7
+total-total,total,Total,ets,2027-01-01,68240.6,53668.1,86770.1
+total-total,total,Total,ets,2027-02-01,95069.8,74768.1,120884.1
+total-total,total,Total,ets,2027-03-01,79943.1,62871.6,101650.1
+total-total,total,Total,ets,2027-04-01,64612.3,50814.5,82156.5
+total-total,total,Total,ets,2027-05-01,65574.4,51571.2,83379.9
+total-total,total,Total,ets,2027-06-01,68981.7,54250.9,87712.3
+total-total,total,Total,ets,2027-07-01,77723.4,61125.9,98827.7
+total-total,total,Total,ets,2027-08-01,72034.7,56651.9,91594.2
+total-total,total,Total,ets,2027-09-01,62162.7,48888.0,79041.7
+total-total,total,Total,ets,2027-10-01,54764.0,43069.3,69634.2
+total-total,total,Total,ets,2027-11-01,62090.0,48830.9,78949.4
+puerto-mar-del-plata,puerto,Mar del Plata,sarima,2026-12-01,25481.8,16511.0,39326.4
+puerto-mar-del-plata,puerto,Mar del Plata,sarima,2027-01-01,14919.3,9432.4,23597.7
+puerto-mar-del-plata,puerto,Mar del Plata,sarima,2027-02-01,32708.6,20618.2,51888.4
+puerto-mar-del-plata,puerto,Mar del Plata,sarima,2027-03-01,38070.8,23989.5,60417.3
+puerto-mar-del-plata,puerto,Mar del Plata,sarima,2027-04-01,36553.4,23032.2,58012.0
+puerto-mar-del-plata,puerto,Mar del Plata,sarima,2027-05-01,39612.9,24959.9,62867.9
+puerto-mar-del-plata,puerto,Mar del Plata,sarima,2027-06-01,26869.2,16930.0,42643.0
+puerto-mar-del-plata,puerto,Mar del Plata,sarima,2027-07-01,28813.2,18154.9,45728.3
+puerto-mar-del-plata,puerto,Mar del Plata,sarima,2027-08-01,27722.0,17467.4,43996.6
+puerto-mar-del-plata,puerto,Mar del Plata,sarima,2027-09-01,31352.3,19754.8,49757.9
+puerto-mar-del-plata,puerto,Mar del Plata,sarima,2027-10-01,37615.0,23700.9,59697.1
+puerto-mar-del-plata,puerto,Mar del Plata,sarima,2027-11-01,32889.2,20723.3,52197.2
+puerto-puerto-madryn,puerto,Puerto Madryn,ingenuo_estacional,2026-12-01,0.0,0.0,7411.6
+puerto-puerto-madryn,puerto,Puerto Madryn,ingenuo_estacional,2027-01-01,22848.9,19445.2,30260.5
+puerto-puerto-madryn,puerto,Puerto Madryn,ingenuo_estacional,2027-02-01,37646.5,34242.8,45058.1
+puerto-puerto-madryn,puerto,Puerto Madryn,ingenuo_estacional,2027-03-01,19660.3,16256.6,27071.9
+puerto-puerto-madryn,puerto,Puerto Madryn,ingenuo_estacional,2027-04-01,8201.3,4797.6,15612.9
+puerto-puerto-madryn,puerto,Puerto Madryn,ingenuo_estacional,2027-05-01,7083.1,3679.4,14494.7
+puerto-puerto-madryn,puerto,Puerto Madryn,ingenuo_estacional,2027-06-01,29792.7,26389.0,37204.3
+puerto-puerto-madryn,puerto,Puerto Madryn,ingenuo_estacional,2027-07-01,33939.6,30535.9,41351.2
+puerto-puerto-madryn,puerto,Puerto Madryn,ingenuo_estacional,2027-08-01,19820.2,16416.5,27231.8
+puerto-puerto-madryn,puerto,Puerto Madryn,ingenuo_estacional,2027-09-01,7836.8,4433.1,15248.4
+puerto-puerto-madryn,puerto,Puerto Madryn,ingenuo_estacional,2027-10-01,3875.6,471.9,11287.2
+puerto-puerto-madryn,puerto,Puerto Madryn,ingenuo_estacional,2027-11-01,2788.1,0.0,10199.7
+puerto-rawson,puerto,Rawson,sarima,2026-12-01,17347.5,1346.8,223305.5
+puerto-rawson,puerto,Rawson,sarima,2027-01-01,26002.3,1604.4,421183.5
+puerto-rawson,puerto,Rawson,sarima,2027-02-01,13778.3,848.8,223418.4
+puerto-rawson,puerto,Rawson,sarima,2027-03-01,3977.0,244.3,64499.8
+puerto-rawson,puerto,Rawson,sarima,2027-04-01,2.1,0.0,50.0
+puerto-rawson,puerto,Rawson,sarima,2027-05-01,2.7,0.0,58.5
+puerto-rawson,puerto,Rawson,sarima,2027-06-01,193.8,11.0,3157.7
+puerto-rawson,puerto,Rawson,sarima,2027-07-01,535.0,32.1,8689.8
+puerto-rawson,puerto,Rawson,sarima,2027-08-01,3292.1,202.1,53394.2
+puerto-rawson,puerto,Rawson,sarima,2027-09-01,139.4,7.7,2275.3
+puerto-rawson,puerto,Rawson,sarima,2027-10-01,216.6,12.4,3527.3
+puerto-rawson,puerto,Rawson,sarima,2027-11-01,11944.0,735.7,193676.8
+puerto-puerto-deseado,puerto,Puerto Deseado,sarima,2026-12-01,436.2,68.4,2755.0
+puerto-puerto-deseado,puerto,Puerto Deseado,sarima,2027-01-01,9048.7,1355.4,60377.7
+puerto-puerto-deseado,puerto,Puerto Deseado,sarima,2027-02-01,17202.5,2448.6,120816.9
+puerto-puerto-deseado,puerto,Puerto Deseado,sarima,2027-03-01,11623.2,1579.0,85517.4
+puerto-puerto-deseado,puerto,Puerto Deseado,sarima,2027-04-01,5780.2,752.3,44366.4
+puerto-puerto-deseado,puerto,Puerto Deseado,sarima,2027-05-01,2815.2,352.1,22459.7
+puerto-puerto-deseado,puerto,Puerto Deseado,sarima,2027-06-01,4666.4,564.0,38555.9
+puerto-puerto-deseado,puerto,Puerto Deseado,sarima,2027-07-01,4358.2,510.0,37187.1
+puerto-puerto-deseado,puerto,Puerto Deseado,sarima,2027-08-01,5425.8,616.7,47679.3
+puerto-puerto-deseado,puerto,Puerto Deseado,sarima,2027-09-01,2890.6,319.3,26101.0
+puerto-puerto-deseado,puerto,Puerto Deseado,sarima,2027-10-01,2394.0,257.8,22162.3
+puerto-puerto-deseado,puerto,Puerto Deseado,sarima,2027-11-01,1101.8,115.5,10439.8
+puerto-caleta-olivia-paula,puerto,Caleta Olivia / Paula,ingenuo_estacional,2026-12-01,1245.8,0.0,5257.8
+puerto-caleta-olivia-paula,puerto,Caleta Olivia / Paula,ingenuo_estacional,2027-01-01,2319.5,0.0,6331.5
+puerto-caleta-olivia-paula,puerto,Caleta Olivia / Paula,ingenuo_estacional,2027-02-01,3369.2,0.0,7381.2
+puerto-caleta-olivia-paula,puerto,Caleta Olivia / Paula,ingenuo_estacional,2027-03-01,4665.9,300.4,8677.9
+puerto-caleta-olivia-paula,puerto,Caleta Olivia / Paula,ingenuo_estacional,2027-04-01,5390.4,1024.9,9402.4
+puerto-caleta-olivia-paula,puerto,Caleta Olivia / Paula,ingenuo_estacional,2027-05-01,4989.8,624.3,9001.8
+puerto-caleta-olivia-paula,puerto,Caleta Olivia / Paula,ingenuo_estacional,2027-06-01,4172.8,0.0,8184.8
+puerto-caleta-olivia-paula,puerto,Caleta Olivia / Paula,ingenuo_estacional,2027-07-01,4459.6,94.1,8471.6
+puerto-caleta-olivia-paula,puerto,Caleta Olivia / Paula,ingenuo_estacional,2027-08-01,1572.5,0.0,5584.5
+puerto-caleta-olivia-paula,puerto,Caleta Olivia / Paula,ingenuo_estacional,2027-09-01,4557.1,191.6,8569.1
+puerto-caleta-olivia-paula,puerto,Caleta Olivia / Paula,ingenuo_estacional,2027-10-01,5493.9,1128.4,9505.9
+puerto-caleta-olivia-paula,puerto,Caleta Olivia / Paula,ingenuo_estacional,2027-11-01,3335.2,0.0,7347.2
+puerto-ushuaia,puerto,Ushuaia,ets,2026-12-01,4635.2,440.7,48657.3
+puerto-ushuaia,puerto,Ushuaia,ets,2027-01-01,942.1,88.9,9896.6
+puerto-ushuaia,puerto,Ushuaia,ets,2027-02-01,1910.3,181.1,20058.3
+puerto-ushuaia,puerto,Ushuaia,ets,2027-03-01,2310.8,219.3,24262.0
+puerto-ushuaia,puerto,Ushuaia,ets,2027-04-01,493.2,46.1,5185.7
+puerto-ushuaia,puerto,Ushuaia,ets,2027-05-01,1476.9,139.8,15509.9
+puerto-ushuaia,puerto,Ushuaia,ets,2027-06-01,1096.2,103.5,11514.6
+puerto-ushuaia,puerto,Ushuaia,ets,2027-07-01,1841.1,174.5,19332.2
+puerto-ushuaia,puerto,Ushuaia,ets,2027-08-01,401.2,37.3,4220.4
+puerto-ushuaia,puerto,Ushuaia,ets,2027-09-01,174.8,15.8,1844.2
+puerto-ushuaia,puerto,Ushuaia,ets,2027-10-01,422.6,39.4,4445.1
+puerto-ushuaia,puerto,Ushuaia,ets,2027-11-01,2514.3,238.7,26397.3
+puerto-comodoro-rivadavia,puerto,Comodoro Rivadavia,ingenuo_estacional,2026-12-01,1602.8,0.0,4969.3
+puerto-comodoro-rivadavia,puerto,Comodoro Rivadavia,ingenuo_estacional,2027-01-01,3370.2,81.1,6736.7
+puerto-comodoro-rivadavia,puerto,Comodoro Rivadavia,ingenuo_estacional,2027-02-01,4081.6,792.5,7448.1
+puerto-comodoro-rivadavia,puerto,Comodoro Rivadavia,ingenuo_estacional,2027-03-01,2504.0,0.0,5870.5
+puerto-comodoro-rivadavia,puerto,Comodoro Rivadavia,ingenuo_estacional,2027-04-01,2620.2,0.0,5986.7
+puerto-comodoro-rivadavia,puerto,Comodoro Rivadavia,ingenuo_estacional,2027-05-01,1819.2,0.0,5185.7
+puerto-comodoro-rivadavia,puerto,Comodoro Rivadavia,ingenuo_estacional,2027-06-01,1081.2,0.0,4447.7
+puerto-comodoro-rivadavia,puerto,Comodoro Rivadavia,ingenuo_estacional,2027-07-01,1115.3,0.0,4481.8
+puerto-comodoro-rivadavia,puerto,Comodoro Rivadavia,ingenuo_estacional,2027-08-01,500.8,0.0,3867.3
+puerto-comodoro-rivadavia,puerto,Comodoro Rivadavia,ingenuo_estacional,2027-09-01,1789.3,0.0,5155.8
+puerto-comodoro-rivadavia,puerto,Comodoro Rivadavia,ingenuo_estacional,2027-10-01,918.3,0.0,4284.8
+puerto-comodoro-rivadavia,puerto,Comodoro Rivadavia,ingenuo_estacional,2027-11-01,2855.9,0.0,6222.4
+puerto-bahia-blanca-ing-white,puerto,Bahía Blanca / Ing. White,sarima,2026-12-01,479.5,23.8,9297.0
+puerto-bahia-blanca-ing-white,puerto,Bahía Blanca / Ing. White,sarima,2027-01-01,96.5,3.9,1947.5
+puerto-bahia-blanca-ing-white,puerto,Bahía Blanca / Ing. White,sarima,2027-02-01,494.8,23.1,10180.3
+puerto-bahia-blanca-ing-white,puerto,Bahía Blanca / Ing. White,sarima,2027-03-01,354.5,15.8,7523.6
+puerto-bahia-blanca-ing-white,puerto,Bahía Blanca / Ing. White,sarima,2027-04-01,1794.1,81.4,39123.9
+puerto-bahia-blanca-ing-white,puerto,Bahía Blanca / Ing. White,sarima,2027-05-01,1438.2,63.2,32268.1
+puerto-bahia-blanca-ing-white,puerto,Bahía Blanca / Ing. White,sarima,2027-06-01,972.2,41.2,22427.6
+puerto-bahia-blanca-ing-white,puerto,Bahía Blanca / Ing. White,sarima,2027-07-01,841.5,34.6,19938.0
+puerto-bahia-blanca-ing-white,puerto,Bahía Blanca / Ing. White,sarima,2027-08-01,835.8,33.5,20317.8
+puerto-bahia-blanca-ing-white,puerto,Bahía Blanca / Ing. White,sarima,2027-09-01,833.5,32.5,20772.5
+puerto-bahia-blanca-ing-white,puerto,Bahía Blanca / Ing. White,sarima,2027-10-01,1136.0,43.6,28991.8
+puerto-bahia-blanca-ing-white,puerto,Bahía Blanca / Ing. White,sarima,2027-11-01,677.1,25.0,17696.8
+especie-merluza-hubbsi,especie,Merluza hubbsi,ingenuo_estacional,2026-12-01,24737.5,17735.3,33379.4
+especie-merluza-hubbsi,especie,Merluza hubbsi,ingenuo_estacional,2027-01-01,12804.3,5802.1,21446.2
+especie-merluza-hubbsi,especie,Merluza hubbsi,ingenuo_estacional,2027-02-01,21721.9,14719.7,30363.8
+especie-merluza-hubbsi,especie,Merluza hubbsi,ingenuo_estacional,2027-03-01,29551.4,22549.2,38193.3
+especie-merluza-hubbsi,especie,Merluza hubbsi,ingenuo_estacional,2027-04-01,29242.0,22239.8,37883.9
+especie-merluza-hubbsi,especie,Merluza hubbsi,ingenuo_estacional,2027-05-01,36429.1,29426.9,45071.0
+especie-merluza-hubbsi,especie,Merluza hubbsi,ingenuo_estacional,2027-06-01,24556.4,17554.2,33198.3
+especie-merluza-hubbsi,especie,Merluza hubbsi,ingenuo_estacional,2027-07-01,30150.2,23148.0,38792.1
+especie-merluza-hubbsi,especie,Merluza hubbsi,ingenuo_estacional,2027-08-01,23216.9,16214.7,31858.8
+especie-merluza-hubbsi,especie,Merluza hubbsi,ingenuo_estacional,2027-09-01,40729.5,33727.3,49371.4
+especie-merluza-hubbsi,especie,Merluza hubbsi,ingenuo_estacional,2027-10-01,38886.6,31884.4,47528.5
+especie-merluza-hubbsi,especie,Merluza hubbsi,ingenuo_estacional,2027-11-01,40788.2,33786.0,49430.1
+especie-langostino,especie,Langostino,ingenuo_estacional,2026-12-01,28090.8,21461.8,37743.9
+especie-langostino,especie,Langostino,ingenuo_estacional,2027-01-01,27519.0,20890.0,37172.1
+especie-langostino,especie,Langostino,ingenuo_estacional,2027-02-01,15228.2,8599.2,24881.3
+especie-langostino,especie,Langostino,ingenuo_estacional,2027-03-01,5955.0,0.0,15608.1
+especie-langostino,especie,Langostino,ingenuo_estacional,2027-04-01,1753.4,0.0,11406.5
+especie-langostino,especie,Langostino,ingenuo_estacional,2027-05-01,6080.9,0.0,15734.0
+especie-langostino,especie,Langostino,ingenuo_estacional,2027-06-01,38975.4,32346.4,48628.5
+especie-langostino,especie,Langostino,ingenuo_estacional,2027-07-01,45558.4,38929.4,55211.5
+especie-langostino,especie,Langostino,ingenuo_estacional,2027-08-01,28940.5,22311.5,38593.6
+especie-langostino,especie,Langostino,ingenuo_estacional,2027-09-01,8057.0,1428.0,17710.1
+especie-langostino,especie,Langostino,ingenuo_estacional,2027-10-01,332.8,0.0,9985.9
+especie-langostino,especie,Langostino,ingenuo_estacional,2027-11-01,12906.5,6277.5,22559.6
+especie-calamar-illex,especie,Calamar Illex,ets,2026-12-01,442.4,41.1,4672.0
+especie-calamar-illex,especie,Calamar Illex,ets,2027-01-01,8394.1,795.6,88472.7
+especie-calamar-illex,especie,Calamar Illex,ets,2027-02-01,18565.3,1760.7,195664.1
+especie-calamar-illex,especie,Calamar Illex,ets,2027-03-01,12589.9,1193.7,132691.0
+especie-calamar-illex,especie,Calamar Illex,ets,2027-04-01,8607.5,815.8,90721.9
+especie-calamar-illex,especie,Calamar Illex,ets,2027-05-01,2802.2,265.0,29541.1
+especie-calamar-illex,especie,Calamar Illex,ets,2027-06-01,752.8,70.5,7942.6
+especie-calamar-illex,especie,Calamar Illex,ets,2027-07-01,90.4,7.7,961.9
+especie-calamar-illex,especie,Calamar Illex,ets,2027-08-01,52.3,4.1,560.2
+especie-calamar-illex,especie,Calamar Illex,ets,2027-09-01,12.5,0.3,141.7
+especie-calamar-illex,especie,Calamar Illex,ets,2027-10-01,20.5,1.0,225.1
+especie-calamar-illex,especie,Calamar Illex,ets,2027-11-01,99.7,8.6,1060.4
+especie-corvina-blanca,especie,Corvina blanca,ingenuo_estacional,2026-12-01,866.9,0.0,3834.3
+especie-corvina-blanca,especie,Corvina blanca,ingenuo_estacional,2027-01-01,544.8,0.0,3512.2
+especie-corvina-blanca,especie,Corvina blanca,ingenuo_estacional,2027-02-01,992.5,0.0,3959.9
+especie-corvina-blanca,especie,Corvina blanca,ingenuo_estacional,2027-03-01,1366.9,0.0,4334.3
+especie-corvina-blanca,especie,Corvina blanca,ingenuo_estacional,2027-04-01,1709.5,0.0,4676.9
+especie-corvina-blanca,especie,Corvina blanca,ingenuo_estacional,2027-05-01,2176.0,0.0,5143.4
+especie-corvina-blanca,especie,Corvina blanca,ingenuo_estacional,2027-06-01,8932.0,6168.1,11899.4
+especie-corvina-blanca,especie,Corvina blanca,ingenuo_estacional,2027-07-01,7674.0,4910.1,10641.4
+especie-corvina-blanca,especie,Corvina blanca,ingenuo_estacional,2027-08-01,5677.9,2914.0,8645.3
+especie-corvina-blanca,especie,Corvina blanca,ingenuo_estacional,2027-09-01,3750.0,986.1,6717.4
+especie-corvina-blanca,especie,Corvina blanca,ingenuo_estacional,2027-10-01,1913.5,0.0,4880.9
+especie-corvina-blanca,especie,Corvina blanca,ingenuo_estacional,2027-11-01,1290.7,0.0,4258.1
+especie-polaca,especie,Polaca,ets,2026-12-01,170.3,4.8,5087.4
+especie-polaca,especie,Polaca,ets,2027-01-01,28.2,0.0,866.0
+especie-polaca,especie,Polaca,ets,2027-02-01,109.6,2.7,3285.3
+especie-polaca,especie,Polaca,ets,2027-03-01,657.2,21.2,19551.4
+especie-polaca,especie,Polaca,ets,2027-04-01,27.2,0.0,838.0
+especie-polaca,especie,Polaca,ets,2027-05-01,143.5,3.9,4293.0
+especie-polaca,especie,Polaca,ets,2027-06-01,72.9,1.5,2194.4
+especie-polaca,especie,Polaca,ets,2027-07-01,105.5,2.6,3163.0
+especie-polaca,especie,Polaca,ets,2027-08-01,21.6,0.0,670.7
+especie-polaca,especie,Polaca,ets,2027-09-01,17.3,0.0,543.6
+especie-polaca,especie,Polaca,ets,2027-10-01,13.9,0.0,442.4
+especie-polaca,especie,Polaca,ets,2027-11-01,100.2,2.4,3004.8
+especie-anchoita,especie,Anchoíta,sarima,2026-12-01,0.4,0.0,18.4
+especie-anchoita,especie,Anchoíta,sarima,2027-01-01,0.1,0.0,15.3
+especie-anchoita,especie,Anchoíta,sarima,2027-02-01,1.0,0.0,27.6
+especie-anchoita,especie,Anchoíta,sarima,2027-03-01,0.5,0.0,21.5
+especie-anchoita,especie,Anchoíta,sarima,2027-04-01,0.1,0.0,14.8
+especie-anchoita,especie,Anchoíta,sarima,2027-05-01,0.5,0.0,20.8
+especie-anchoita,especie,Anchoíta,sarima,2027-06-01,111.8,6.7,1647.4
+especie-anchoita,especie,Anchoíta,sarima,2027-07-01,706.0,47.4,10334.5
+especie-anchoita,especie,Anchoíta,sarima,2027-08-01,652.5,43.7,9551.7
+especie-anchoita,especie,Anchoíta,sarima,2027-09-01,1430.5,96.9,20925.4
+especie-anchoita,especie,Anchoíta,sarima,2027-10-01,1694.4,115.0,24782.7
+especie-anchoita,especie,Anchoíta,sarima,2027-11-01,142.5,8.8,2096.7
+especie-merluza-de-cola,especie,Merluza de cola,sarima,2026-12-01,312.5,12.9,7054.5
+especie-merluza-de-cola,especie,Merluza de cola,sarima,2027-01-01,55.9,1.5,1304.9
+especie-merluza-de-cola,especie,Merluza de cola,sarima,2027-02-01,277.4,10.9,6506.0
+especie-merluza-de-cola,especie,Merluza de cola,sarima,2027-03-01,310.4,12.1,7393.3
+especie-merluza-de-cola,especie,Merluza de cola,sarima,2027-04-01,172.7,6.2,4179.2
+especie-merluza-de-cola,especie,Merluza de cola,sarima,2027-05-01,283.5,10.7,6924.4
+especie-merluza-de-cola,especie,Merluza de cola,sarima,2027-06-01,150.6,5.2,3725.1
+especie-merluza-de-cola,especie,Merluza de cola,sarima,2027-07-01,108.9,3.4,2723.4
+especie-merluza-de-cola,especie,Merluza de cola,sarima,2027-08-01,22.4,0.0,583.0
+especie-merluza-de-cola,especie,Merluza de cola,sarima,2027-09-01,48.9,1.0,1251.2
+especie-merluza-de-cola,especie,Merluza de cola,sarima,2027-10-01,126.9,4.1,3227.8
+especie-merluza-de-cola,especie,Merluza de cola,sarima,2027-11-01,226.3,8.0,5761.1
+especie-caballa,especie,Caballa,sarima,2026-12-01,595.3,33.0,10451.1
+especie-caballa,especie,Caballa,sarima,2027-01-01,30.3,0.7,559.5
+especie-caballa,especie,Caballa,sarima,2027-02-01,65.6,2.7,1196.5
+especie-caballa,especie,Caballa,sarima,2027-03-01,92.6,4.2,1683.0
+especie-caballa,especie,Caballa,sarima,2027-04-01,18.3,0.1,345.8
+especie-caballa,especie,Caballa,sarima,2027-05-01,2.9,0.0,69.3
+especie-caballa,especie,Caballa,sarima,2027-06-01,1.4,0.0,41.3
+especie-caballa,especie,Caballa,sarima,2027-07-01,7.5,0.0,151.5
+especie-caballa,especie,Caballa,sarima,2027-08-01,79.3,3.5,1443.7
+especie-caballa,especie,Caballa,sarima,2027-09-01,702.1,38.1,12656.2
+especie-caballa,especie,Caballa,sarima,2027-10-01,1698.7,93.4,30597.7
+especie-caballa,especie,Caballa,sarima,2027-11-01,1327.5,72.8,23914.5
+flota-altura,flota,Altura,ets,2026-12-01,17064.6,14259.8,20421.1
+flota-altura,flota,Altura,ets,2027-01-01,12710.5,10621.3,15210.6
+flota-altura,flota,Altura,ets,2027-02-01,20192.4,16873.5,24164.0
+flota-altura,flota,Altura,ets,2027-03-01,22561.5,18853.2,26999.1
+flota-altura,flota,Altura,ets,2027-04-01,17773.0,14851.8,21268.9
+flota-altura,flota,Altura,ets,2027-05-01,23951.8,20015.1,28662.9
+flota-altura,flota,Altura,ets,2027-06-01,23782.8,19873.8,28460.6
+flota-altura,flota,Altura,ets,2027-07-01,29994.8,25064.9,35894.4
+flota-altura,flota,Altura,ets,2027-08-01,28476.6,23796.1,34077.6
+flota-altura,flota,Altura,ets,2027-09-01,25864.2,21613.1,30951.4
+flota-altura,flota,Altura,ets,2027-10-01,31150.8,26030.9,37277.8
+flota-altura,flota,Altura,ets,2027-11-01,30266.5,25291.8,36219.5
+flota-arrastreros,flota,Arrastreros,ets,2026-12-01,13348.2,7730.3,23048.1
+flota-arrastreros,flota,Arrastreros,ets,2027-01-01,1840.2,1065.3,3178.0
+flota-arrastreros,flota,Arrastreros,ets,2027-02-01,13089.6,7580.6,22601.6
+flota-arrastreros,flota,Arrastreros,ets,2027-03-01,14210.3,8229.7,24536.7
+flota-arrastreros,flota,Arrastreros,ets,2027-04-01,16578.9,9601.4,28626.4
+flota-arrastreros,flota,Arrastreros,ets,2027-05-01,13208.6,7649.5,22807.2
+flota-arrastreros,flota,Arrastreros,ets,2027-06-01,10762.3,6232.7,18583.2
+flota-arrastreros,flota,Arrastreros,ets,2027-07-01,15461.5,8954.3,26697.0
+flota-arrastreros,flota,Arrastreros,ets,2027-08-01,14796.9,8569.4,25549.5
+flota-arrastreros,flota,Arrastreros,ets,2027-09-01,14081.9,8155.3,24315.1
+flota-arrastreros,flota,Arrastreros,ets,2027-10-01,15154.3,8776.4,26166.7
+flota-arrastreros,flota,Arrastreros,ets,2027-11-01,11767.2,6814.7,20318.4
+flota-costeros,flota,Costeros,sarima,2026-12-01,22194.3,14596.4,33746.9
+flota-costeros,flota,Costeros,sarima,2027-01-01,22641.6,14725.5,34812.9
+flota-costeros,flota,Costeros,sarima,2027-02-01,13418.0,8683.9,20732.6
+flota-costeros,flota,Costeros,sarima,2027-03-01,6803.9,4394.7,10533.5
+flota-costeros,flota,Costeros,sarima,2027-04-01,3169.6,2045.5,4911.1
+flota-costeros,flota,Costeros,sarima,2027-05-01,4076.0,2629.8,6317.2
+flota-costeros,flota,Costeros,sarima,2027-06-01,5011.2,3232.9,7767.5
+flota-costeros,flota,Costeros,sarima,2027-07-01,7082.5,4569.1,10978.3
+flota-costeros,flota,Costeros,sarima,2027-08-01,5962.0,3846.1,9241.7
+flota-costeros,flota,Costeros,sarima,2027-09-01,5306.5,3423.1,8225.6
+flota-costeros,flota,Costeros,sarima,2027-10-01,3697.7,2385.3,5732.1
+flota-costeros,flota,Costeros,sarima,2027-11-01,11902.6,7678.9,18449.2
+flota-palangreros,flota,Palangreros,ets,2026-07-01,-0.0,0.0,0.9
+flota-palangreros,flota,Palangreros,ets,2026-08-01,-0.0,0.0,0.9
+flota-palangreros,flota,Palangreros,ets,2026-09-01,-0.0,0.0,0.9
+flota-palangreros,flota,Palangreros,ets,2026-10-01,0.7,0.0,2.3
+flota-palangreros,flota,Palangreros,ets,2026-11-01,0.1,0.0,1.2
+flota-palangreros,flota,Palangreros,ets,2026-12-01,0.9,0.0,2.7
+flota-palangreros,flota,Palangreros,ets,2027-01-01,-0.1,0.0,0.8
+flota-palangreros,flota,Palangreros,ets,2027-02-01,-0.0,0.0,0.9
+flota-palangreros,flota,Palangreros,ets,2027-03-01,0.3,0.0,1.5
+flota-palangreros,flota,Palangreros,ets,2027-04-01,-0.0,0.0,0.9
+flota-palangreros,flota,Palangreros,ets,2027-05-01,0.2,0.0,1.2
+flota-palangreros,flota,Palangreros,ets,2027-06-01,2.2,0.6,5.2
+flota-poteros,flota,Poteros,ingenuo_estacional,2026-05-01,38638.3,22622.9,56510.0
+flota-poteros,flota,Poteros,ingenuo_estacional,2026-06-01,19003.2,2987.8,36874.8
+flota-poteros,flota,Poteros,ingenuo_estacional,2026-07-01,0.0,0.0,17871.6
+flota-poteros,flota,Poteros,ingenuo_estacional,2026-08-01,0.0,0.0,17871.6
+flota-poteros,flota,Poteros,ingenuo_estacional,2026-09-01,0.0,0.0,17871.6
+flota-poteros,flota,Poteros,ingenuo_estacional,2026-10-01,0.0,0.0,17871.6
+flota-poteros,flota,Poteros,ingenuo_estacional,2026-11-01,0.0,0.0,17871.6
+flota-poteros,flota,Poteros,ingenuo_estacional,2026-12-01,0.0,0.0,17871.6
+flota-poteros,flota,Poteros,ingenuo_estacional,2027-01-01,46278.0,30262.6,64149.6
+flota-poteros,flota,Poteros,ingenuo_estacional,2027-02-01,58202.9,42187.5,76074.6
+flota-poteros,flota,Poteros,ingenuo_estacional,2027-03-01,38598.1,22582.7,56469.8
+flota-poteros,flota,Poteros,ingenuo_estacional,2027-04-01,13091.2,0.0,30962.8
+flota-rada-o-ria,flota,Rada o ría,ingenuo_estacional,2026-12-01,8120.4,6875.5,9945.1
+flota-rada-o-ria,flota,Rada o ría,ingenuo_estacional,2027-01-01,7626.8,6381.9,9451.5
+flota-rada-o-ria,flota,Rada o ría,ingenuo_estacional,2027-02-01,5062.4,3817.5,6887.1
+flota-rada-o-ria,flota,Rada o ría,ingenuo_estacional,2027-03-01,2757.6,1512.7,4582.3
+flota-rada-o-ria,flota,Rada o ría,ingenuo_estacional,2027-04-01,2437.5,1192.6,4262.2
+flota-rada-o-ria,flota,Rada o ría,ingenuo_estacional,2027-05-01,2481.8,1236.9,4306.5
+flota-rada-o-ria,flota,Rada o ría,ingenuo_estacional,2027-06-01,5812.4,4567.5,7637.1
+flota-rada-o-ria,flota,Rada o ría,ingenuo_estacional,2027-07-01,4031.6,2786.7,5856.3
+flota-rada-o-ria,flota,Rada o ría,ingenuo_estacional,2027-08-01,3617.1,2372.2,5441.8
+flota-rada-o-ria,flota,Rada o ría,ingenuo_estacional,2027-09-01,1059.5,0.0,2884.2
+flota-rada-o-ria,flota,Rada o ría,ingenuo_estacional,2027-10-01,1969.3,724.4,3794.0
+flota-rada-o-ria,flota,Rada o ría,ingenuo_estacional,2027-11-01,6614.0,5369.1,8438.7
+flota-surimeros,flota,Surimeros,ets,2026-12-01,3112.0,38.8,243677.2
+flota-surimeros,flota,Surimeros,ets,2027-01-01,40.9,0.0,3275.1
+flota-surimeros,flota,Surimeros,ets,2027-02-01,67.6,0.0,5365.9
+flota-surimeros,flota,Surimeros,ets,2027-03-01,834.5,9.7,65399.3
+flota-surimeros,flota,Surimeros,ets,2027-04-01,1.3,0.0,179.9
+flota-surimeros,flota,Surimeros,ets,2027-05-01,296.8,2.8,23312.6
+flota-surimeros,flota,Surimeros,ets,2027-06-01,21.8,0.0,1783.9
+flota-surimeros,flota,Surimeros,ets,2027-07-01,81.7,0.1,6469.5
+flota-surimeros,flota,Surimeros,ets,2027-08-01,15.7,0.0,1304.5
+flota-surimeros,flota,Surimeros,ets,2027-09-01,8.0,0.0,704.3
+flota-surimeros,flota,Surimeros,ets,2027-10-01,8.9,0.0,772.5
+flota-surimeros,flota,Surimeros,ets,2027-11-01,978.6,11.5,76679.1
+flota-tangoneros,flota,Tangoneros,ets,2026-10-01,1458.3,212.3,9983.0
+flota-tangoneros,flota,Tangoneros,ets,2026-11-01,5.4,0.0,42.9
+flota-tangoneros,flota,Tangoneros,ets,2026-12-01,0.0,0.0,5.9
+flota-tangoneros,flota,Tangoneros,ets,2027-01-01,0.0,0.0,6.0
+flota-tangoneros,flota,Tangoneros,ets,2027-02-01,0.0,0.0,6.0
+flota-tangoneros,flota,Tangoneros,ets,2027-03-01,1.1,0.0,13.6
+flota-tangoneros,flota,Tangoneros,ets,2027-04-01,1520.4,221.4,10408.0
+flota-tangoneros,flota,Tangoneros,ets,2027-05-01,3290.9,480.1,22521.1
+flota-tangoneros,flota,Tangoneros,ets,2027-06-01,4339.4,633.4,29694.8
+flota-tangoneros,flota,Tangoneros,ets,2027-07-01,6927.4,1011.7,47401.4
+flota-tangoneros,flota,Tangoneros,ets,2027-08-01,19988.4,2920.7,136762.2
+flota-tangoneros,flota,Tangoneros,ets,2027-09-01,14782.6,2159.8,101145.1
+flota-tramperos,flota,Tramperos,ingenuo_estacional,2026-12-01,606.7,530.2,699.0
+flota-tramperos,flota,Tramperos,ingenuo_estacional,2027-01-01,4.3,0.0,96.6
+flota-tramperos,flota,Tramperos,ingenuo_estacional,2027-02-01,432.6,356.1,524.9
+flota-tramperos,flota,Tramperos,ingenuo_estacional,2027-03-01,227.0,150.5,319.3
+flota-tramperos,flota,Tramperos,ingenuo_estacional,2027-04-01,309.3,232.8,401.6
+flota-tramperos,flota,Tramperos,ingenuo_estacional,2027-05-01,80.0,3.5,172.3
+flota-tramperos,flota,Tramperos,ingenuo_estacional,2027-06-01,0.0,0.0,92.3
+flota-tramperos,flota,Tramperos,ingenuo_estacional,2027-07-01,0.0,0.0,92.3
+flota-tramperos,flota,Tramperos,ingenuo_estacional,2027-08-01,0.0,0.0,92.3
+flota-tramperos,flota,Tramperos,ingenuo_estacional,2027-09-01,38.2,0.0,130.5
+flota-tramperos,flota,Tramperos,ingenuo_estacional,2027-10-01,19.9,0.0,112.2
+flota-tramperos,flota,Tramperos,ingenuo_estacional,2027-11-01,681.2,604.7,773.5

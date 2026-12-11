@@ -1,4 +1,9 @@
-"""Línea de órdenes: ``mararg datos`` descarga y reconstruye los conjuntos de datos."""
+"""Línea de órdenes.
+
+    mararg datos       descarga y reconstruye los conjuntos de datos
+    mararg entrenar    entrena y empaqueta los modelos para el registro (Hugging Face Hub)
+    mararg monitoreo   guarda la emisión del mes y la compara con lo ya observado
+"""
 from __future__ import annotations
 
 import argparse
@@ -17,7 +22,32 @@ def main(argv: list[str] | None = None) -> None:
     d.add_argument("--refrescar-desde", type=int, default=None,
                    help="vuelve a bajar las tablas de la SSPyA desde este año (corrigen las cifras recientes)")
     d.add_argument("--sin-descarga", action="store_true", help="usa solo lo que ya está en --raw")
+    e = sub.add_parser("entrenar", help="entrena los modelos y deja la carpeta lista para el registro")
+    e.add_argument("--datos", type=Path, default=Path("data/processed"))
+    e.add_argument("--salida", type=Path, default=Path("build/modelo"))
+    e.add_argument("--n", type=int, default=8, help="puertos y especies principales a modelar")
+    mo = sub.add_parser("monitoreo", help="registra la emisión del mes y compara con lo observado")
+    mo.add_argument("--datos", type=Path, default=Path("data/processed"))
+    mo.add_argument("--modelo", type=Path, default=Path("build/modelo"))
+    mo.add_argument("--carpeta", type=Path, default=Path("data/monitoreo"))
     a = p.parse_args(argv)
+    if a.orden == "entrenar":
+        import pandas as pd
+
+        from .registro import entrenar
+        v = entrenar(pd.read_parquet(a.datos / "mensual.parquet"), a.salida, n=a.n)
+        print(f"Modelo {v['version']} (datos hasta {v['datos_hasta']}) en {a.salida}")
+    if a.orden == "monitoreo":
+        import json
+
+        import pandas as pd
+
+        from .monitoreo import actualizar, registrar_emision
+        v = json.loads((a.modelo / "version.json").read_text(encoding="utf-8"))
+        nueva = registrar_emision(pd.read_csv(a.modelo / "pronosticos.csv"), v["datos_hasta"], a.carpeta)
+        print(f"Emisión guardada en {nueva}" if nueva else "La emisión de este mes ya estaba guardada")
+        res = actualizar(a.carpeta, pd.read_parquet(a.datos / "mensual.parquet"))
+        print(res.to_string(index=False) if len(res) else "Todavía no hay pronósticos emitidos con dato observado")
     if a.orden == "datos":
         if not a.sin_descarga:
             descargar_todo(a.raw, refrescar_desde=a.refrescar_desde)

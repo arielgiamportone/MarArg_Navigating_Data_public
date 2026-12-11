@@ -4,6 +4,7 @@
 <a href="https://mararg.streamlit.app"><img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Live app"></a>
 <a href="https://github.com/arielgiamportone/MarArg_Navigating_Data_public/actions/workflows/ci.yml"><img src="https://github.com/arielgiamportone/MarArg_Navigating_Data_public/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/data-2010--2026-22d3ee?style=flat-square&labelColor=0b1120" alt="Data 2010-2026">
+<a href="https://huggingface.co/ArielGiamportone/mararg-forecast"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20model-mararg--forecast-22d3ee?style=flat-square&labelColor=0b1120" alt="Model on Hugging Face"></a>
 <img src="https://img.shields.io/badge/license-MIT-22d3ee?style=flat-square&labelColor=0b1120" alt="MIT">
 </p>
 <p align="center"><a href="README.md">Español</a> · <b>English</b></p>
@@ -49,6 +50,37 @@ The result is mixed and is published as it is:
 - The app picks, for each series, the model that did best in that evaluation, and says so when none beats the
   naive forecast.
 
+## From model to production
+
+The forecast does not live only inside the app: it is trained, versioned, served and monitored like a production
+model, using free services.
+
+```mermaid
+flowchart LR
+  A[GitHub Actions<br/>monthly] -->|new data| B[Retrain<br/>26 series]
+  B -->|version YYYY.MM| C[(Registry<br/>Hugging Face Hub)]
+  C --> D[FastAPI API<br/>Docker Space]
+  D --> E[Streamlit app]
+  B --> F[Monitoring<br/>issued vs actual]
+```
+
+| Piece | Where | What it does |
+|---|---|---|
+| Training | [`datos.yml`](.github/workflows/datos.yml), monthly | Rebuilds the data, evaluates the three models on 26 series (total, 8 ports, 8 species and 9 fleets) and fits the one with the lowest MASE |
+| Registry | [`ArielGiamportone/mararg-forecast`](https://huggingface.co/ArielGiamportone/mararg-forecast) | One model per series, a model card with the metrics, a tagged version (`v2026.11`) and the exact library versions |
+| Serving | [`ArielGiamportone/mararg-api`](https://huggingface.co/spaces/ArielGiamportone/mararg-api) | FastAPI in Docker: `/health`, `/series`, `/forecast`, `/docs`. Deployed automatically when the code changes ([`desplegar-api.yml`](.github/workflows/desplegar-api.yml)) and restarted when a model is published |
+| Consumption | The app | Requests the forecast from the API and shows which version served it; if the API does not answer, it computes the forecast itself |
+| Monitoring | [`data/monitoreo/`](data/monitoreo) | Each monthly issue is stored and never rewritten; once the data arrives, it is compared with the actual value and with the seasonal naive forecast |
+
+The rolling-origin evaluation tells how well the model *would have* done; monitoring tells how well it does with
+forecasts issued before the data was known. The first issue is November 2026.
+
+```bash
+uv run mararg entrenar                                     # packages the model in build/modelo
+MARARG_MODEL_DIR=build/modelo uv run uvicorn api.main:app  # the API locally, with that model
+uv run mararg monitoreo                                    # stores the issue and compares with actuals
+```
+
 ## The app
 
 **[Open the app → mararg.streamlit.app](https://mararg.streamlit.app)**
@@ -81,9 +113,11 @@ uv run mararg datos --refrescar-desde 2025   # re-download 2025 onwards (the SSP
 - **2019 is incomplete at the source:** November stops mid-month and December is missing. For the series both
   months are estimated as the same month of 2018 scaled by the January-October change. The resulting total
   (771,554 t) is 1.3 % away from the official one (781,336 t).
+- **The two sources classify fleets differently** (for example, «Rada o ría» drops from about 300,000 t a year to
+  about 45,000 t in 2020): before and after 2020 they are different series, and they are modelled from 2020 only.
 - **The current month is left out of the calculations**, since the SSPyA publishes up to a cut-off day.
 - A monthly workflow downloads the new tables, rebuilds the data, re-evaluates the models and regenerates the
-  figures.
+  figures (and retrains the published models, see above).
 
 `data/raw` keeps the sources as downloaded, with their hashes in `procedencia.json`. `data/processed` keeps the
 clean datasets in Parquet.

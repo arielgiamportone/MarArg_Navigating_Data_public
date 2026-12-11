@@ -43,37 +43,78 @@ def _escala(y: pd.Series) -> float:
     return float(d.mean()) if len(d) and d.mean() > 0 else np.nan
 
 
-def _ajustar(y: pd.Series, modelo: str, h: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Devuelve (media, inferior 80 %, superior 80 %) para los h meses siguientes."""
+@dataclass
+class Ajuste:
+    """Modelo ya ajustado a una serie. Se puede guardar con joblib (es lo que publica el registro) y
+    pronosticar después sin volver a ajustar."""
+    modelo: str
+    ultimo: pd.Timestamp
+    resultado: object = None          # resultado de statsmodels (ets)
+    ly: pd.Series | None = None       # log1p de la serie y parámetros estimados (sarima): se vuelve a filtrar al
+    params: np.ndarray | None = None  # pronosticar, sin optimizar; guardar el resultado entero ocupa ~11 MB
+    base: np.ndarray | None = None    # últimos 12 meses (ingenuo estacional)
+    cuantiles: tuple[float, float] = (0.0, 0.0)
+    sd: float = 0.0
+
+    def predecir(self, h: int = 12) -> pd.DataFrame:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            return self._predecir(h)
+
+    def _predecir(self, h: int) -> pd.DataFrame:
+        if self.modelo == "ingenuo_estacional":
+            media = np.resize(self.base, h)
+            inf, sup = np.maximum(media + self.cuantiles[0], 0), media + self.cuantiles[1]
+        elif self.modelo == "ets":
+            ml = np.asarray(self.resultado.forecast(h))
+            media, inf, sup = np.expm1(ml), np.expm1(ml - 1.2816 * self.sd).clip(0), np.expm1(ml + 1.2816 * self.sd)
+        elif self.modelo == "sarima":
+            pr = _sarimax(self.ly).filter(self.params).get_forecast(h)
+            ci = np.asarray(pr.conf_int(alpha=0.2))
+            media, inf, sup = np.expm1(np.asarray(pr.predicted_mean)), np.expm1(ci[:, 0]).clip(0), np.expm1(ci[:, 1])
+        else:
+            raise ValueError(self.modelo)
+        idx = pd.date_range(self.ultimo + pd.offsets.MonthBegin(1), periods=h, freq="MS")
+        return pd.DataFrame({"pronostico": media, "inf80": inf, "sup80": sup}, index=idx)
+
+
+def _sarimax(ly: pd.Series):
+    from statsmodels.tsa.statespace.sarimax import SARIMAX
+    return SARIMAX(ly, order=(1, 0, 1), seasonal_order=(0, 1, 1, 12))
+
+
+def ajustar(y: pd.Series, modelo: str = "ets") -> Ajuste:
     if modelo == "ingenuo_estacional":
-        base = y.iloc[-12:].to_numpy()
-        media = np.resize(base, h)
         err = (y - y.shift(12)).dropna().to_numpy()
         q = np.quantile(err, [0.1, 0.9]) if len(err) else np.array([0.0, 0.0])
-        return media, np.maximum(media + q[0], 0), media + q[1]
-    ly = np.log1p(y)
+        return Ajuste(modelo, y.index[-1], base=y.iloc[-12:].to_numpy(), cuantiles=(float(q[0]), float(q[1])))
+    # se ajusta sobre un array con su índice de fechas fijo: el resultado no depende de la versión de pandas
+    ly = pd.Series(np.log1p(y.to_numpy()), index=pd.DatetimeIndex(y.index, freq="MS"))
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         if modelo == "ets":
             from statsmodels.tsa.holtwinters import ExponentialSmoothing
-            ajuste = ExponentialSmoothing(ly, trend="add", damped_trend=True, seasonal="add",
-                                          seasonal_periods=12, initialization_method="estimated").fit()
-            media_l = ajuste.forecast(h).to_numpy()
-            sd = float(np.std(ajuste.resid))
-            return np.expm1(media_l), np.expm1(media_l - 1.2816 * sd).clip(0), np.expm1(media_l + 1.2816 * sd)
+            r = ExponentialSmoothing(ly, trend="add", damped_trend=True, seasonal="add",
+                                     seasonal_periods=12, initialization_method="estimated").fit()
+            return Ajuste(modelo, y.index[-1], resultado=r, sd=float(np.std(r.resid)))
         if modelo == "sarima":
-            from statsmodels.tsa.statespace.sarimax import SARIMAX
-            ajuste = SARIMAX(ly, order=(1, 0, 1), seasonal_order=(0, 1, 1, 12)).fit(disp=False)
-            pr = ajuste.get_forecast(h)
-            ci = pr.conf_int(alpha=0.2).to_numpy()
-            return np.expm1(pr.predicted_mean.to_numpy()), np.expm1(ci[:, 0]).clip(0), np.expm1(ci[:, 1])
+            r = _sarimax(ly).fit(disp=False)
+            return Ajuste(modelo, y.index[-1], ly=ly, params=np.asarray(r.params))
     raise ValueError(modelo)
 
 
+def _ajustar(y: pd.Series, modelo: str, h: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Devuelve (media, inferior 80 %, superior 80 %) para los h meses siguientes."""
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        f = ajustar(y, modelo).predecir(h)
+    return f["pronostico"].to_numpy(), f["inf80"].to_numpy(), f["sup80"].to_numpy()
+
+
 def pronosticar(y: pd.Series, modelo: str = "ets", h: int = 12) -> pd.DataFrame:
-    media, inf, sup = _ajustar(y, modelo, h)
-    idx = pd.date_range(y.index[-1] + pd.offsets.MonthBegin(1), periods=h, freq="MS")
-    return pd.DataFrame({"pronostico": media, "inf80": inf, "sup80": sup}, index=idx)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        return ajustar(y, modelo).predecir(h)
 
 
 @dataclass
@@ -101,7 +142,8 @@ def evaluar(y: pd.Series, origenes: int = 36, h: int = 12, minimo: int = 60) -> 
                 filas.append({"modelo": modelo, "origen": entreno.index[-1], "horizonte": k,
                               "observado": obs, "pronostico": p, "ae": abs(obs - p), "escala": esc,
                               "dentro80": lo <= obs <= hi})
-    d = pd.DataFrame(filas)
+    d = pd.DataFrame(filas, columns=["modelo", "origen", "horizonte", "observado", "pronostico", "ae", "escala",
+                                     "dentro80"])
     d["ase"] = d["ae"] / d["escala"]
     r = d.groupby("modelo").agg(MASE=("ase", "mean"), cobertura80=("dentro80", "mean"),
                                 n=("ase", "size")).reindex(list(MODELOS))

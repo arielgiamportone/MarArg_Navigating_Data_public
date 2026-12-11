@@ -1,0 +1,22 @@
+name: Desplegar API
+# Cuando cambia el código de la API o del paquete, lo sube al Space Docker de Hugging Face, que se reconstruye solo.
+on:
+  push:
+    branches: [main]
+    paths: ["api/**", "src/**", "pyproject.toml", "uv.lock"]
+  workflow_dispatch:
+concurrency: desplegar-api
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run pytest -q
+      - name: Subir al Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -z "$HF_TOKEN" ]; then echo "::warning::Sin HF_TOKEN: no se despliega"; exit 0; fi
+          uv run python scripts/publicar_hf.py api
