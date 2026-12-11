@@ -1,0 +1,53 @@
+"""Descarga de las fuentes oficiales, con caché local y registro de procedencia."""
+from __future__ import annotations
+
+import datetime as dt
+import hashlib
+import json
+from pathlib import Path
+
+import requests
+
+from .sspya import CRUCES
+
+DATASET_MAGYP = "https://datos.gob.ar/dataset/agroindustria-pesca---desembarques-capturas-maritimas"
+_BASE_MAGYP = "https://datos.magyp.gob.ar/dataset/e2f12522-4dea-495e-877a-b6d2737ae6bf/resource"
+HISTORICO = {
+    "captura-puerto-flota-2010-2018.csv": f"{_BASE_MAGYP}/1996a5ec-7075-4062-9a79-05868fc2a2e2/download/"
+    "captura-puerto-flota-2010-2018.csv",
+    "captura-puerto-flota-2019.csv": f"{_BASE_MAGYP}/77a15b4a-71e1-4b81-9732-ae0b6863c8cc/download/"
+    "captura-puerto-flota-2019.csv",
+}
+SSPYA = "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla={cruce}_{anio}"
+PRIMER_ANIO_SSPYA = 2020
+_CABECERAS = {"User-Agent": "mararg (https://github.com/arielgiamportone/MarArg_Navigating_Data_public)"}
+
+
+def _descargar(url: str, destino: Path, refrescar: bool) -> dict:
+    if destino.exists() and not refrescar:
+        contenido = destino.read_bytes()
+    else:
+        r = requests.get(url, headers=_CABECERAS, timeout=120)
+        r.raise_for_status()
+        contenido = r.content
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_bytes(contenido)
+    return {"archivo": destino.name, "url": url, "sha256": hashlib.sha256(contenido).hexdigest(),
+            "bytes": len(contenido)}
+
+
+def descargar_todo(raw: Path, hasta: int | None = None, refrescar_desde: int | None = None) -> list[dict]:
+    """Descarga el histórico 2010-2019 y las tablas de la SSPyA desde 2020 hasta ``hasta`` (por defecto, el año
+    actual). Las tablas de ``refrescar_desde`` en adelante se vuelven a bajar aunque estén en caché, porque la
+    SSPyA corrige las cifras recientes."""
+    hasta = hasta or dt.date.today().year
+    registro = [_descargar(url, raw / nombre, refrescar=False) for nombre, url in HISTORICO.items()]
+    for anio in range(PRIMER_ANIO_SSPYA, hasta + 1):
+        refrescar = refrescar_desde is not None and anio >= refrescar_desde
+        for cruce in CRUCES:
+            registro.append(_descargar(SSPYA.format(cruce=cruce, anio=anio), raw / f"{cruce}_{anio}.html",
+                                       refrescar))
+    (raw / "procedencia.json").write_text(json.dumps(
+        {"descargado": dt.date.today().isoformat(), "dataset": DATASET_MAGYP, "archivos": registro},
+        ensure_ascii=False, indent=1))
+    return registro

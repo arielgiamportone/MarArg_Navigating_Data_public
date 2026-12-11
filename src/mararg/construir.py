@@ -1,0 +1,141 @@
+"""Construye los conjuntos de datos limpios a partir de las fuentes descargadas.
+
+Salidas en ``data/processed``:
+
+- ``desembarques_2010_2019.parquet``: mensual por puerto × flota × especie (toneladas).
+- ``sspya_<cruce>.parquet``: las tablas de la SSPyA 2020 en adelante, en formato largo.
+- ``mensual.parquet``: series mensuales 2010-hoy por puerto, especie, flota y total, uniendo las dos fuentes.
+- ``puertos.csv``: puertos con provincia y coordenadas.
+- ``procedencia.json``: de dónde sale cada cifra y la fecha de actualización de cada tabla.
+"""
+from __future__ import annotations
+
+import glob
+import json
+import re
+from pathlib import Path
+
+import pandas as pd
+
+from . import normalizar as nz
+from .sspya import MESES, leer
+
+_MES = {m: i + 1 for i, m in enumerate(MESES)}
+INCOMPLETOS_2019 = [pd.Timestamp("2019-11-01")]
+
+
+def historico(raw: Path) -> pd.DataFrame:
+    partes = [pd.read_csv(raw / f, encoding="latin-1", dtype={"provincia_id": str, "departamento_id": str})
+              for f in ("captura-puerto-flota-2010-2018.csv", "captura-puerto-flota-2019.csv")]
+    d = pd.concat(partes, ignore_index=True)
+    puertos = d[["puerto", "provincia"]].drop_duplicates().apply(
+        lambda r: nz.puerto(r["puerto"], r["provincia"]), axis=1, result_type="expand")
+    puertos.columns = ["puerto_n", "provincia_n"]
+    mapa_p = pd.concat([d[["puerto", "provincia"]].drop_duplicates().reset_index(drop=True),
+                        puertos.reset_index(drop=True)], axis=1)
+    d = d.merge(mapa_p, on=["puerto", "provincia"], how="left")
+    fl = {f: nz.flota(f) for f in d["flota"].unique()}
+    es = {e: nz.especie(e) for e in d["especie"].unique()}
+    out = pd.DataFrame({
+        "fecha": pd.to_datetime(d["fecha"].astype(str).str[:7] + "-01"),
+        "puerto": d["puerto_n"], "provincia": d["provincia_n"],
+        "tipo_flota": d["flota"].map(lambda f: fl[f][0]), "flota": d["flota"].map(lambda f: fl[f][1]),
+        "categoria": d["categoria"].map(lambda c: nz.clave(c).capitalize()),
+        "especie": d["especie"].map(lambda e: es[e][0]), "stock": d["especie"].map(lambda e: es[e][1]),
+        "toneladas": d["captura"] / 1000.0,  # la fuente informa kilogramos
+        "latitud": d["latitud"], "longitud": d["longitud"],
+    })
+    return out
+
+
+def sspya(raw: Path) -> tuple[dict[str, pd.DataFrame], list[dict]]:
+    tablas: dict[str, list[pd.DataFrame]] = {}
+    meta = []
+    for f in sorted(glob.glob(str(raw / "*_20[2-9][0-9].html"))):
+        nombre = Path(f).stem
+        cruce, anio = nombre.rsplit("_", 1)
+        t = leer(Path(f).read_text(encoding="latin-1"), cruce, int(anio))
+        meta.append({"tabla": nombre, "periodo": t.periodo, "actualizada": t.actualizada})
+        d = t.datos.copy()
+        d.insert(0, "anio", int(anio))
+        tablas.setdefault(cruce, []).append(d)
+    return {c: _normalizar_sspya(c, pd.concat(v, ignore_index=True)) for c, v in tablas.items()}, meta
+
+
+def _normalizar_sspya(cruce: str, d: pd.DataFrame) -> pd.DataFrame:
+    fila, col = cruce.split("_")
+    out = pd.DataFrame({"anio": d["anio"], "toneladas": d["toneladas"]})
+
+    def aplicar(eje: str, grupo: pd.Series, valor: pd.Series, prefijo: str):
+        if eje == "puerto":
+            r = [nz.puerto(v, g) for v, g in zip(valor, grupo, strict=True)]
+            out[f"{prefijo}puerto"] = [x[0] for x in r]
+            out[f"{prefijo}provincia"] = [x[1] for x in r]
+        elif eje == "flota":
+            r = [nz.flota(v) for v in valor]
+            out[f"{prefijo}tipo_flota"] = [x[0] for x in r]
+            out[f"{prefijo}flota"] = [x[1] for x in r]
+        elif eje == "especie":
+            r = [nz.especie(v) for v in valor]
+            out[f"{prefijo}categoria"] = grupo.map(lambda g: nz.clave(g).capitalize()).values
+            out[f"{prefijo}especie"] = [x[0] for x in r]
+            out[f"{prefijo}stock"] = [x[1] for x in r]
+        elif eje == "mes":
+            out["fecha"] = pd.to_datetime({"year": d["anio"], "month": valor.map(_MES), "day": 1})
+
+    aplicar(fila, d["grupo_fila"], d["fila"], "")
+    aplicar(col, d["grupo_col"], d["col"], "")
+    return out
+
+
+def mensual(hist: pd.DataFrame, ss: dict[str, pd.DataFrame], corte: pd.Timestamp) -> pd.DataFrame:
+    """Series mensuales largas: (fecha, dimension, valor, toneladas, fuente, completo), dimensión ∈
+    total/puerto/especie/flota. ``completo`` es falso en el mes en curso (la SSPyA publica hasta el día de corte).
+    El archivo oficial de 2019 corta a mitad de noviembre (94 registros frente a ~300 de un mes normal) y no trae
+    diciembre: noviembre queda como incompleto y diciembre no existe. Aquí no se rellena nada."""
+    partes = []
+    for dim, cruce in (("puerto", "puerto_mes"), ("especie", "especie_mes"), ("flota", "flota_mes")):
+        h = hist.groupby(["fecha", dim], as_index=False)["toneladas"].sum()
+        r = ss[cruce].groupby(["fecha", dim], as_index=False)["toneladas"].sum()
+        x = pd.concat([h, r], ignore_index=True).rename(columns={dim: "valor"})
+        x.insert(1, "dimension", dim)
+        partes.append(x)
+    tot = pd.concat([hist.groupby("fecha", as_index=False)["toneladas"].sum(),
+                     ss["flota_mes"].groupby("fecha", as_index=False)["toneladas"].sum()], ignore_index=True)
+    tot.insert(1, "dimension", "total")
+    tot.insert(2, "valor", "Total")
+    m = pd.concat(partes + [tot], ignore_index=True).sort_values(["dimension", "valor", "fecha"])
+    m["fuente"] = m["fecha"].dt.year.map(lambda y: "MAGyP 2010-2019" if y < 2020 else "SSPyA")
+    m["completo"] = (m["fecha"] + pd.offsets.MonthEnd(0) <= corte) & ~m["fecha"].isin(INCOMPLETOS_2019)
+    return m.reset_index(drop=True)
+
+
+def _corte(meta: list[dict]) -> pd.Timestamp:
+    """Último día con datos: el final del periodo de la tabla más reciente («Periodo: 01/01/2026 - 08/12/2026»)."""
+    fechas = [re.search(r"(\d{2}/\d{2}/\d{4})\s*$", x["periodo"]) for x in meta]
+    return max(pd.to_datetime(f.group(1), dayfirst=True) for f in fechas if f)
+
+
+def puertos(hist: pd.DataFrame, ss: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    coords = hist.dropna(subset=["latitud"]).groupby("puerto")[["latitud", "longitud"]].first()
+    nombres = pd.concat([hist[["puerto", "provincia"]], ss["puerto_mes"][["puerto", "provincia"]]]).drop_duplicates()
+    p = nombres.merge(coords, left_on="puerto", right_index=True, how="left")
+    p.loc[p["puerto"] == "Puerto de Buenos Aires", ["latitud", "longitud"]] = [-34.6, -58.37]
+    return p.sort_values(["provincia", "puerto"]).reset_index(drop=True)
+
+
+def construir(raw: Path, salida: Path) -> dict[str, pd.DataFrame]:
+    salida.mkdir(parents=True, exist_ok=True)
+    hist = historico(raw)
+    ss, meta = sspya(raw)
+    hist.to_parquet(salida / "desembarques_2010_2019.parquet", index=False)
+    for cruce, d in ss.items():
+        d.to_parquet(salida / f"sspya_{cruce}.parquet", index=False)
+    m = mensual(hist, ss, _corte(meta))
+    m.to_parquet(salida / "mensual.parquet", index=False)
+    puertos(hist, ss).to_csv(salida / "puertos.csv", index=False)
+    proc = json.loads((raw / "procedencia.json").read_text()) if (raw / "procedencia.json").exists() else {}
+    proc["tablas_sspya"] = meta
+    proc["ultimo_mes"] = m["fecha"].max().strftime("%Y-%m")
+    (salida / "procedencia.json").write_text(json.dumps(proc, ensure_ascii=False, indent=1))
+    return {"historico": hist, "mensual": m, **ss}

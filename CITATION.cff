@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Si usás estos datos o este código, citalo así. If you use this data or code, please cite it as below."
+type: software
+title: "MarArg: desembarques de la pesca marítima argentina 2010-2026"
+abstract: >-
+  Datos oficiales de desembarques de la pesca marítima argentina (2010-2026) descargados y armonizados de forma
+  reproducible, indicadores por puerto, especie y flota, y pronóstico mensual con validación temporal.
+authors:
+  - family-names: Giamportone
+    given-names: Ariel Luján
+    orcid: "https://orcid.org/0009-0000-1607-9743"
+version: 2.0.0
+date-released: "2026-12-11"
+license: MIT
+repository-code: "https://github.com/arielgiamportone/MarArg_Navigating_Data_public"
+keywords: [fisheries, Argentina, landings, open data, forecasting, Streamlit]

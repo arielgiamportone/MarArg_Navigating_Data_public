@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mararg"
+version = "2.0.0"
+description = "Desembarques de la pesca marítima argentina 2010-2026: datos oficiales reproducibles, indicadores por puerto y pronóstico con validación temporal."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Ariel Luján Giamportone" }]
+keywords = ["fisheries", "argentina", "landings", "open-data", "forecasting", "streamlit"]
+dependencies = [
+  "pandas>=2.2",
+  "pyarrow>=15",
+  "lxml>=5.0",
+  "statsmodels>=0.14",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.40", "plotly>=5.22", "pydeck>=0.9", "pulp>=2.8"]
+
+[dependency-groups]
+dev = ["pytest>=8.2", "ruff>=0.5", "streamlit>=1.40", "plotly>=5.22", "pydeck>=0.9", "pulp>=2.8"]
+
+[project.scripts]
+mararg = "mararg.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mararg"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/streamlit_app.py" = ["E402"]  # la app añade src/ al path antes de importar el paquete
+"scripts/*" = ["E402", "E501", "E701", "E702"]  # scripts de figuras, estilo compacto

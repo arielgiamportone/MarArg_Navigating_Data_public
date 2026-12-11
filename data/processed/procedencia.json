@@ -1,0 +1,483 @@
+{
+ "descargado": "2026-12-11",
+ "dataset": "https://datos.gob.ar/dataset/agroindustria-pesca---desembarques-capturas-maritimas",
+ "archivos": [
+  {
+   "archivo": "captura-puerto-flota-2010-2018.csv",
+   "url": "https://datos.magyp.gob.ar/dataset/e2f12522-4dea-495e-877a-b6d2737ae6bf/resource/1996a5ec-7075-4062-9a79-05868fc2a2e2/download/captura-puerto-flota-2010-2018.csv",
+   "sha256": "156dbd63a4fc3f1f0fa22eaaffa2db79461cc93b2fbb84e84b2c2cd770ce87f7",
+   "bytes": 5456692
+  },
+  {
+   "archivo": "captura-puerto-flota-2019.csv",
+   "url": "https://datos.magyp.gob.ar/dataset/e2f12522-4dea-495e-877a-b6d2737ae6bf/resource/77a15b4a-71e1-4b81-9732-ae0b6863c8cc/download/captura-puerto-flota-2019.csv",
+   "sha256": "c7cbb937448f2ffc6ae46f3b23492edc8b95678d1fbb04cf095887d4c6448ccd",
+   "bytes": 402401
+  },
+  {
+   "archivo": "especie_puerto_2020.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_puerto_2020",
+   "sha256": "bec9162db623177c4969d3864db1b04e69be1d15a2f40b037fca61f72901e257",
+   "bytes": 63245
+  },
+  {
+   "archivo": "especie_mes_2020.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_mes_2020",
+   "sha256": "c38498a501e6af67c293df1c9bcf83bde28f416c8ac8a73fe4a00a4522279100",
+   "bytes": 60425
+  },
+  {
+   "archivo": "especie_flota_2020.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_flota_2020",
+   "sha256": "c1665fc80246abc1f9cf57cd86af6e85b8fc537bcb51045a0be5f5bfc839a3d5",
+   "bytes": 53893
+  },
+  {
+   "archivo": "puerto_mes_2020.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_mes_2020",
+   "sha256": "e1d8b0c46c3586e4e7a1925cdbf9d098af67f576ba73fae355c3e5a93ceb84da",
+   "bytes": 36076
+  },
+  {
+   "archivo": "puerto_flota_2020.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_flota_2020",
+   "sha256": "a8f088f6f5469c498e6068ab8bdfab23517415d486aa9c7f8a2a479b8576dc9c",
+   "bytes": 33864
+  },
+  {
+   "archivo": "flota_mes_2020.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=flota_mes_2020",
+   "sha256": "ad08304f80c49b5bfd8c20d6edab5d3d2e506abc24c0147697eb78c4d1e7774a",
+   "bytes": 29557
+  },
+  {
+   "archivo": "especie_puerto_2021.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_puerto_2021",
+   "sha256": "f5d88425ee426c0478f33a843aeb5349c6a3b517ea35c5387b588dc4ecb29a43",
+   "bytes": 64138
+  },
+  {
+   "archivo": "especie_mes_2021.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_mes_2021",
+   "sha256": "0a862d66a6bd4631596ef3bd1b1d50c572733579a0b41b4d2b83231d683f4ccd",
+   "bytes": 61237
+  },
+  {
+   "archivo": "especie_flota_2021.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_flota_2021",
+   "sha256": "dbb9be8f28a8e5ae6166cfb3f7198f2f98cd149d22c1e4dd7f8d2036b1212d86",
+   "bytes": 54526
+  },
+  {
+   "archivo": "puerto_mes_2021.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_mes_2021",
+   "sha256": "fe10653fff123b57f3968337743b7031a9f3ea7a205c22bc6b48bd047f85362c",
+   "bytes": 36563
+  },
+  {
+   "archivo": "puerto_flota_2021.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_flota_2021",
+   "sha256": "5ee4fab1660f61fed3643bbb856355483e6ca74be082c1b40e016f07438b07db",
+   "bytes": 34263
+  },
+  {
+   "archivo": "flota_mes_2021.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=flota_mes_2021",
+   "sha256": "96a48872f8067635b326619972d8730a2f49cd42e939040d691155d453fc4eb8",
+   "bytes": 29554
+  },
+  {
+   "archivo": "especie_puerto_2022.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_puerto_2022",
+   "sha256": "1377fae2749c3e5e39903ac713caca5e806b62555c54f478e27afdaa68d9c61a",
+   "bytes": 62825
+  },
+  {
+   "archivo": "especie_mes_2022.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_mes_2022",
+   "sha256": "b6fc14ca218eee6dd86fec3c6154bd2e56c90687b1db6d39be1e97c1db303019",
+   "bytes": 60019
+  },
+  {
+   "archivo": "especie_flota_2022.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_flota_2022",
+   "sha256": "1f4830c12959ede0096a74c635818a21f29ccd82c4d7d9c2f32c2ae1ec9339ca",
+   "bytes": 53565
+  },
+  {
+   "archivo": "puerto_mes_2022.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_mes_2022",
+   "sha256": "09b1f6b735fad56179f850fa30703f5725b58c502a9ab152374d220f47a73d32",
+   "bytes": 35299
+  },
+  {
+   "archivo": "puerto_flota_2022.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_flota_2022",
+   "sha256": "e5b19bf7ec105f84b002610671fac266dfd809074f21fc85eb47d8eccb1bab36",
+   "bytes": 33223
+  },
+  {
+   "archivo": "flota_mes_2022.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=flota_mes_2022",
+   "sha256": "78c23d5a0271b225c8ae0cd489fa3976487a1958d813495a1c762900a08fd46a",
+   "bytes": 29532
+  },
+  {
+   "archivo": "especie_puerto_2023.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_puerto_2023",
+   "sha256": "17fbe49bbbcd55367f74e6ba420858261d9a55ab48f3b70fd7ad6719de3b8496",
+   "bytes": 60691
+  },
+  {
+   "archivo": "especie_mes_2023.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_mes_2023",
+   "sha256": "15d1169f436bb0b4654d08224b7ce7a3d9548161a8c09bdb8b106d1399277a96",
+   "bytes": 58149
+  },
+  {
+   "archivo": "especie_flota_2023.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_flota_2023",
+   "sha256": "93d81885ce5c1f742676ed88a494ed1670cac9bd4efb2232360ad3398a44bdbf",
+   "bytes": 51919
+  },
+  {
+   "archivo": "puerto_mes_2023.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_mes_2023",
+   "sha256": "d988d109b260f34cd5a93e6f9c2c3f920b3b2d9bd23928ecd94f6a74f8a11acf",
+   "bytes": 35587
+  },
+  {
+   "archivo": "puerto_flota_2023.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_flota_2023",
+   "sha256": "ef6e01b6edcb2a8cf7f3288e56caeedf67b678455d07d2891b360bced68abf19",
+   "bytes": 33540
+  },
+  {
+   "archivo": "flota_mes_2023.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=flota_mes_2023",
+   "sha256": "73bbc6cb3912c8ee9bd9766695a6fdb605a86393499300ee04d9109090ffde85",
+   "bytes": 29475
+  },
+  {
+   "archivo": "especie_puerto_2024.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_puerto_2024",
+   "sha256": "fcdd91abf74fbeb196439f2610342f88ec1fc53159efb47e2f57cd27add77fa1",
+   "bytes": 58082
+  },
+  {
+   "archivo": "especie_mes_2024.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_mes_2024",
+   "sha256": "7992663e1afe66503da130bfb4514ff23c5bf5c98bc03e37e6ff49a3e93ccda0",
+   "bytes": 57705
+  },
+  {
+   "archivo": "especie_flota_2024.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_flota_2024",
+   "sha256": "70f2bbf3ee76db5e3babcd79fbc9e1fdb336070baf32937f11ba2ed5ed2fbe72",
+   "bytes": 51548
+  },
+  {
+   "archivo": "puerto_mes_2024.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_mes_2024",
+   "sha256": "f816dcc2b470a64cd9531293a6ef1193a838436fe0ffa97c8a29ed2acef59b27",
+   "bytes": 35618
+  },
+  {
+   "archivo": "puerto_flota_2024.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_flota_2024",
+   "sha256": "43c133f90a12101476e249816012371edbf068241369572dc949e724fd848289",
+   "bytes": 33551
+  },
+  {
+   "archivo": "flota_mes_2024.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=flota_mes_2024",
+   "sha256": "08cd36e61087da9f2b1c55ec4469ea78c26b4e02d664d8f8827a05f4b1760782",
+   "bytes": 29472
+  },
+  {
+   "archivo": "especie_puerto_2025.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_puerto_2025",
+   "sha256": "dda311fa184a133bf4cb3379ebeaf50ac36cf204012789734451c16a56fa1f64",
+   "bytes": 57598
+  },
+  {
+   "archivo": "especie_mes_2025.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_mes_2025",
+   "sha256": "fe9ad833873ec595e2e6889b9d965396c7f53450f388bfd92bb266e6752870a2",
+   "bytes": 57234
+  },
+  {
+   "archivo": "especie_flota_2025.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_flota_2025",
+   "sha256": "df7dd056dc22ad40dad5966ef44839069ba76b5f3c51e593cf32c9f8b44fef72",
+   "bytes": 51312
+  },
+  {
+   "archivo": "puerto_mes_2025.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_mes_2025",
+   "sha256": "531dd3e6d0985d7cedf15921614179c239c0c65e9b849ddef6242c598ac92c69",
+   "bytes": 35362
+  },
+  {
+   "archivo": "puerto_flota_2025.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_flota_2025",
+   "sha256": "9e943e47cb55c5002946dbcbd74e39880332832aeba40f5af973aacf8c349726",
+   "bytes": 33297
+  },
+  {
+   "archivo": "flota_mes_2025.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=flota_mes_2025",
+   "sha256": "cd3e292fe52a5a8a890e02697266ca81e08b9f086091ef8db7fa9b3ab8896cac",
+   "bytes": 29569
+  },
+  {
+   "archivo": "especie_puerto_2026.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_puerto_2026",
+   "sha256": "43fa6cce513a31a36d83ae21b4ac4b97b6ce23e6941444663043da0e3b00e37c",
+   "bytes": 57500
+  },
+  {
+   "archivo": "especie_mes_2026.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_mes_2026",
+   "sha256": "f61a64e2ff393773aede4d4b67d39d75440c4bbfe490033428bea47e4818e0aa",
+   "bytes": 57124
+  },
+  {
+   "archivo": "especie_flota_2026.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_flota_2026",
+   "sha256": "f05a759ca49a98b7c74c724480ecfabf15dfbee27d09a7a1aa80ab6d842c466c",
+   "bytes": 51166
+  },
+  {
+   "archivo": "puerto_mes_2026.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_mes_2026",
+   "sha256": "66265429806452d84c1c2bca184a46d5968e8a4dac29edeb256aa9cadc19195d",
+   "bytes": 35726
+  },
+  {
+   "archivo": "puerto_flota_2026.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_flota_2026",
+   "sha256": "34bb543e0b807c11b18715001ae8015f62c6c59736a9620c4095efd42d981703",
+   "bytes": 33642
+  },
+  {
+   "archivo": "flota_mes_2026.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=flota_mes_2026",
+   "sha256": "26fad2d25de6b5e91b87e0980d6abacd369bba8f6ce602d61dbe6fd7681761c2",
+   "bytes": 29435
+  }
+ ],
+ "tablas_sspya": [
+  {
+   "tabla": "especie_flota_2020",
+   "periodo": "Periodo: 01/01/2020 - 31/12/2020",
+   "actualizada": "04/01/2024"
+  },
+  {
+   "tabla": "especie_flota_2021",
+   "periodo": "Periodo: 01/01/2021- 31/12/2021",
+   "actualizada": "04/01/2024"
+  },
+  {
+   "tabla": "especie_flota_2022",
+   "periodo": "Periodo: 01/01/2022- 31/12/2022",
+   "actualizada": "28/03/2025"
+  },
+  {
+   "tabla": "especie_flota_2023",
+   "periodo": "Periodo: 01/01/2023- 31/12/2023",
+   "actualizada": "28/03/2025"
+  },
+  {
+   "tabla": "especie_flota_2024",
+   "periodo": "Periodo: 01/01/2024- 31/12/2024",
+   "actualizada": "12/08/2025"
+  },
+  {
+   "tabla": "especie_flota_2025",
+   "periodo": "Periodo: 01/01/2025- 31/12/2025",
+   "actualizada": "27/10/2026"
+  },
+  {
+   "tabla": "especie_flota_2026",
+   "periodo": "Periodo: 01/01/2026- 08/12/2026",
+   "actualizada": null
+  },
+  {
+   "tabla": "especie_mes_2020",
+   "periodo": "Periodo: 01/01/2020 - 31/12/2020",
+   "actualizada": "04/01/2024"
+  },
+  {
+   "tabla": "especie_mes_2021",
+   "periodo": "Periodo: 01/01/2021- 31/12/2021",
+   "actualizada": "04/01/2024"
+  },
+  {
+   "tabla": "especie_mes_2022",
+   "periodo": "Periodo: 01/01/2022- 31/12/2022",
+   "actualizada": "28/03/2025"
+  },
+  {
+   "tabla": "especie_mes_2023",
+   "periodo": "Periodo: 01/01/2023 - 31/12/2023",
+   "actualizada": "28/03/2025"
+  },
+  {
+   "tabla": "especie_mes_2024",
+   "periodo": "Periodo: 01/01/2024 - 31/12/2024",
+   "actualizada": "12/08/2025"
+  },
+  {
+   "tabla": "especie_mes_2025",
+   "periodo": "Periodo: 01/01/2025 - 31/12/2025",
+   "actualizada": "27/10/2026"
+  },
+  {
+   "tabla": "especie_mes_2026",
+   "periodo": "Periodo: 01/01/2026 - 08/12/2026",
+   "actualizada": null
+  },
+  {
+   "tabla": "especie_puerto_2020",
+   "periodo": "Periodo: 01/01/2020 - 31/12/2020",
+   "actualizada": "04/01/2024"
+  },
+  {
+   "tabla": "especie_puerto_2021",
+   "periodo": "Periodo: 01/01/2021- 31/12/2021",
+   "actualizada": "04/01/2024"
+  },
+  {
+   "tabla": "especie_puerto_2022",
+   "periodo": "Periodo: 01/01/2022 - 31/12/2022",
+   "actualizada": "28/03/2025"
+  },
+  {
+   "tabla": "especie_puerto_2023",
+   "periodo": "Periodo: 01/01/2023 - 31/12/2023",
+   "actualizada": "28/03/2025"
+  },
+  {
+   "tabla": "especie_puerto_2024",
+   "periodo": "Periodo: 01/01/2024 - 31/12/2024",
+   "actualizada": "12/08/2025"
+  },
+  {
+   "tabla": "especie_puerto_2025",
+   "periodo": "Periodo: 01/01/2025 - 31/12/2025",
+   "actualizada": "27/10/2026"
+  },
+  {
+   "tabla": "especie_puerto_2026",
+   "periodo": "Periodo: 01/01/2026 - 08/12/2026",
+   "actualizada": null
+  },
+  {
+   "tabla": "flota_mes_2020",
+   "periodo": "PerIodo: 01/01/2020 - 31/12/2020",
+   "actualizada": "04/01/2024"
+  },
+  {
+   "tabla": "flota_mes_2021",
+   "periodo": "PerIodo: 01/01/2021 - 31/12/2021",
+   "actualizada": "04/01/2024"
+  },
+  {
+   "tabla": "flota_mes_2022",
+   "periodo": "PerIodo: 01/01/2022 - 31/12/2022",
+   "actualizada": "28/03/2025"
+  },
+  {
+   "tabla": "flota_mes_2023",
+   "periodo": "PerIodo: 01/01/2023 - 31/12/2023",
+   "actualizada": "28/03/2025"
+  },
+  {
+   "tabla": "flota_mes_2024",
+   "periodo": "Periodo: 01/01/2024 - 31/12/2024",
+   "actualizada": "12/08/2025"
+  },
+  {
+   "tabla": "flota_mes_2025",
+   "periodo": "Periodo: 01/01/2025 - 31/12/2025",
+   "actualizada": "27/10/2026"
+  },
+  {
+   "tabla": "flota_mes_2026",
+   "periodo": "Periodo: 01/01/2026 - 08/12/2026",
+   "actualizada": null
+  },
+  {
+   "tabla": "puerto_flota_2020",
+   "periodo": "Periodo: 01/01/2020 - 31/12/2020",
+   "actualizada": "04/01/2024"
+  },
+  {
+   "tabla": "puerto_flota_2021",
+   "periodo": "Periodo: 01/01/2021 - 31/12/2021",
+   "actualizada": "04/01/2024"
+  },
+  {
+   "tabla": "puerto_flota_2022",
+   "periodo": "Periodo: 01/01/2022 - 31/12/2022",
+   "actualizada": "28/03/2025"
+  },
+  {
+   "tabla": "puerto_flota_2023",
+   "periodo": "Per?do: 01/01/2023 - 31/12/2023",
+   "actualizada": "28/03/2025"
+  },
+  {
+   "tabla": "puerto_flota_2024",
+   "periodo": "Periodo: 01/01/2024 - 31/12/2024",
+   "actualizada": "12/08/2025"
+  },
+  {
+   "tabla": "puerto_flota_2025",
+   "periodo": "Periodo: 01/01/2025 - 31/12/2025",
+   "actualizada": "27/10/2026"
+  },
+  {
+   "tabla": "puerto_flota_2026",
+   "periodo": "Periodo: 01/01/2026 - 08/12/2026",
+   "actualizada": null
+  },
+  {
+   "tabla": "puerto_mes_2020",
+   "periodo": "Periodo: 01/01/2020 - 31/12/2020",
+   "actualizada": "04/01/2024"
+  },
+  {
+   "tabla": "puerto_mes_2021",
+   "periodo": "Periodo: 01/01/2021 - 31/12/2021",
+   "actualizada": "04/01/2024"
+  },
+  {
+   "tabla": "puerto_mes_2022",
+   "periodo": "Periodo: 01/01/2022 - 31/12/2022",
+   "actualizada": "28/03/2025"
+  },
+  {
+   "tabla": "puerto_mes_2023",
+   "periodo": "Periodo: 01/01/2023 - 31/12/2023",
+   "actualizada": "28/03/2025"
+  },
+  {
+   "tabla": "puerto_mes_2024",
+   "periodo": "Periodo: 01/01/2024 - 31/12/2024",
+   "actualizada": "12/08/2025"
+  },
+  {
+   "tabla": "puerto_mes_2025",
+   "periodo": "Periodo: 01/01/2025 - 31/12/2025",
+   "actualizada": "27/10/2026"
+  },
+  {
+   "tabla": "puerto_mes_2026",
+   "periodo": "Periodo: 01/01/2026 - 08/12/2026",
+   "actualizada": null
+  }
+ ],
+ "ultimo_mes": "2026-12"
+}

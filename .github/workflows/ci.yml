@@ -1,0 +1,20 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run ruff check src tests app scripts
+      - run: uv run pytest -q
+      - name: Reconstruir los datos desde data/raw y comprobar que no cambian
+        run: |
+          uv run mararg datos --sin-descarga
+          git diff --exit-code -- data/processed ':!data/processed/procedencia.json'

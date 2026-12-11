@@ -1,0 +1,9 @@
+# Para Streamlit Community Cloud (la app importa el paquete desde src/)
+pandas>=2.2
+pyarrow>=15
+lxml>=5.0
+statsmodels>=0.14
+requests>=2.31
+streamlit>=1.40
+plotly>=5.22
+pydeck>=0.9
