@@ -35,7 +35,9 @@ def main(argv: list[str] | None = None) -> None:
         import pandas as pd
 
         from .registro import entrenar
-        v = entrenar(pd.read_parquet(a.datos / "mensual.parquet"), a.salida, n=a.n)
+        puertos = a.datos / "puertos.csv"
+        v = entrenar(pd.read_parquet(a.datos / "mensual.parquet"), a.salida, n=a.n,
+                     tabla_puertos=pd.read_csv(puertos) if puertos.exists() else None)
         print(f"Modelo {v['version']} (datos hasta {v['datos_hasta']}) en {a.salida}")
     if a.orden == "monitoreo":
         import json

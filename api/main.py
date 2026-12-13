@@ -16,7 +16,7 @@ from typing import Annotated
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
-from mararg.registro import cargar
+from mararg.registro import cargar, cargar_catalogo_comun
 
 REPO = os.environ.get("MARARG_MODEL_REPO", "ArielGiamportone/mararg-forecast")
 REVISION = os.environ.get("MARARG_MODEL_REVISION", "main")
@@ -35,7 +35,7 @@ def cargar_modelos() -> None:
         d = Path(snapshot_download(REPO, revision=rev))
     version, catalogo, modelos = cargar(d)
     ESTADO.update(version=version, catalogo={c["serie"]: c for c in catalogo}, modelos=modelos, revision=rev,
-                  comprobado=time.time())
+                  comun=cargar_catalogo_comun(d), comprobado=time.time())
 
 
 def _comprobar_registro() -> None:
@@ -68,7 +68,7 @@ app = FastAPI(title="MarArg · API de pronóstico",
               description="Pronóstico mensual de desembarques de la pesca marítima argentina por puerto, especie "
                           "y flota. Modelos reentrenados cada mes; código en "
                           "https://github.com/arielgiamportone/MarArg_Navigating_Data_public",
-              version="1.1.0", lifespan=ciclo, dependencies=[Depends(quizas_actualizar)])
+              version="1.2.0", lifespan=ciclo, dependencies=[Depends(quizas_actualizar)])
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"])
 
 
@@ -91,7 +91,7 @@ def inicio():
     v = ESTADO["version"]
     return {"servicio": "MarArg · API de pronóstico", "modelo": REPO, "version": v["version"],
             "datos_hasta": v["datos_hasta"], "series": len(ESTADO["catalogo"]),
-            "endpoints": ["/health", "/series", "/forecast", "/model-card", "/docs"]}
+            "endpoints": ["/health", "/series", "/forecast", "/catalog", "/model-card", "/docs"]}
 
 
 @app.get("/health")
@@ -124,3 +124,16 @@ def pronostico(serie: str | None = None, dimension: str | None = None, valor: st
 @app.get("/model-card")
 def ficha():
     return {"version": ESTADO["version"], "catalogo": list(ESTADO["catalogo"].values())}
+
+
+TABLAS = ("especies", "puertos", "flotas", "equivalencias")
+
+
+@app.get("/catalog")
+def catalogo_comun(tabla: Annotated[str | None, Query(pattern="^(especies|puertos|flotas|equivalencias)$")] = None):
+    """Catálogo común de códigos: especies (nombre científico, Alfa-3 FAO), puertos, flotas y equivalencias con
+    otros proyectos."""
+    comun = ESTADO.get("comun") or {}
+    if not comun:
+        raise HTTPException(404, "Esta versión del registro aún no publica el catálogo común")
+    return comun[tabla] if tabla else {t: comun.get(t, []) for t in TABLAS}

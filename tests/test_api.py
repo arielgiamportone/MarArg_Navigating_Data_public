@@ -48,6 +48,14 @@ def test_forecast(cliente):
     assert r.json()["intervalo"] in ("modelo", "calibrado")
 
 
+def test_catalog(cliente):
+    r = cliente.get("/catalog")
+    assert r.status_code == 200 and set(r.json()) == {"especies", "puertos", "flotas", "equivalencias"}
+    eq = cliente.get("/catalog", params={"tabla": "equivalencias"}).json()
+    assert any(x["id_externo"] == "hake_hubbsi" for x in eq)
+    assert cliente.get("/catalog", params={"tabla": "otra"}).status_code == 422
+
+
 def test_errores(cliente):
     assert cliente.get("/forecast", params={"serie": "puerto-ushuaia"}).status_code == 404
     assert cliente.get("/forecast").status_code == 422
