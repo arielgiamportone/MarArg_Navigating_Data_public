@@ -1,0 +1,57 @@
+{
+  "upload_type": "software",
+  "title": "MarArg: desembarques de la pesca marítima argentina 2010-2026",
+  "description": "<p>Datos oficiales de desembarques de la pesca marítima argentina (2010-2026) descargados y armonizados de forma reproducible, indicadores por puerto, especie y flota, pronóstico mensual con validación temporal (origen rodante, MASE contra el ingenuo estacional) e intervalo del 80&nbsp;% calibrado por serie, y un catálogo común de códigos de especies (SSPyA y FAO ASFIS), puertos y flotas.</p><p>Official landings data of Argentina's marine fisheries (2010-2026), downloaded and harmonised reproducibly, with indicators by port, species and fleet, monthly forecasts validated over time, per-series calibrated 80&nbsp;% intervals and a shared code catalogue.</p><p>Fuentes de datos / data sources: Ministerio de Agricultura, Ganadería y Pesca, en datos.gob.ar (CC BY 4.0), 2010-2019; Subsecretaría de Pesca y Acuicultura (SSPyA), 2020 en adelante. El código se publica con licencia MIT; los datos conservan la licencia y la atribución de sus fuentes.</p>",
+  "creators": [
+    {
+      "name": "Giamportone, Ariel Luján",
+      "orcid": "0009-0000-1607-9743"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "spa",
+  "keywords": [
+    "fisheries",
+    "pesca",
+    "Argentina",
+    "landings",
+    "desembarques",
+    "open data",
+    "forecasting",
+    "time series",
+    "MLOps"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/arielgiamportone/MarArg_Navigating_Data_public",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://datos.gob.ar/dataset/agroindustria-pesca---desembarques-capturas-maritimas",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://huggingface.co/ArielGiamportone/mararg-forecast",
+      "relation": "isSupplementedBy",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mararg.streamlit.app",
+      "relation": "isDocumentedBy",
+      "resource_type": "other",
+      "scheme": "url"
+    }
+  ]
+}

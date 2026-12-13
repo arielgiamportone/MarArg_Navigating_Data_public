@@ -138,6 +138,18 @@ clean datasets in Parquet.
 
 The original repository remains private: it holds models and experiment logs that add nothing here.
 
+## How to cite
+
+Every GitHub release is archived on [Zenodo](https://zenodo.org) with its own DOI (plus a concept DOI that always
+points to the latest one). The metadata live in [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json);
+GitHub shows the ready-made citation under "Cite this repository".
+
+> Giamportone, A. L. (2026). *MarArg: desembarques de la pesca marítima argentina 2010-2026* (v2.1.0) [Software].
+> Zenodo.
+
+If you use the data, please also cite its sources: Ministerio de Agricultura, Ganadería y Pesca, on datos.gob.ar
+(CC BY 4.0), and Subsecretaría de Pesca y Acuicultura.
+
 ---
 
 <p align="center"><sub>Ariel Luján Giamportone · <a href="https://arielgiamportone.github.io">arielgiamportone.github.io</a> · Code MIT; data from its official sources, with attribution</sub></p>
