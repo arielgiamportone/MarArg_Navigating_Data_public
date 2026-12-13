@@ -69,7 +69,7 @@ flowchart LR
 |---|---|---|
 | Entrenamiento | [`datos.yml`](.github/workflows/datos.yml), cada mes | Reconstruye los datos, evalúa los tres modelos en 26 series (total, 8 puertos, 8 especies y 9 flotas) y ajusta el de menor MASE |
 | Registro | [`ArielGiamportone/mararg-forecast`](https://huggingface.co/ArielGiamportone/mararg-forecast) | Un modelo por serie, ficha del modelo con las métricas, versión etiquetada (`v2026.11`) y versiones exactas de las librerías |
-| Servicio | [Render](https://mararg-api.onrender.com/docs) ([`render.yaml`](render.yaml)) | API FastAPI en Docker: `/health`, `/series`, `/forecast`, `/docs`. Render la reconstruye al cambiar el código y ella misma carga cada versión nueva del registro (lo comprueba cada hora) |
+| Servicio | [Render](https://mararg-api-dogx.onrender.com/docs) ([`render.yaml`](render.yaml)) | API FastAPI en Docker: `/health`, `/series`, `/forecast`, `/docs`. Render la reconstruye al cambiar el código y ella misma carga cada versión nueva del registro (lo comprueba cada hora) |
 | Consumo | La app | Pide el pronóstico a la API y dice qué versión lo sirvió; si la API no responde (el plan gratuito se duerme sin uso), lo calcula ella misma |
 | Monitoreo | [`data/monitoreo/`](data/monitoreo) | Cada emisión mensual se guarda sin reescribirse y, cuando llega el dato, se compara con lo observado y con el ingenuo estacional |
 

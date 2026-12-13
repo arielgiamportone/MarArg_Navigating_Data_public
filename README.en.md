@@ -68,7 +68,7 @@ flowchart LR
 |---|---|---|
 | Training | [`datos.yml`](.github/workflows/datos.yml), monthly | Rebuilds the data, evaluates the three models on 26 series (total, 8 ports, 8 species and 9 fleets) and fits the one with the lowest MASE |
 | Registry | [`ArielGiamportone/mararg-forecast`](https://huggingface.co/ArielGiamportone/mararg-forecast) | One model per series, a model card with the metrics, a tagged version (`v2026.11`) and the exact library versions |
-| Serving | [Render](https://mararg-api.onrender.com/docs) ([`render.yaml`](render.yaml)) | FastAPI in Docker: `/health`, `/series`, `/forecast`, `/docs`. Render rebuilds it when the code changes, and it loads each new registry version by itself (checked hourly) |
+| Serving | [Render](https://mararg-api-dogx.onrender.com/docs) ([`render.yaml`](render.yaml)) | FastAPI in Docker: `/health`, `/series`, `/forecast`, `/docs`. Render rebuilds it when the code changes, and it loads each new registry version by itself (checked hourly) |
 | Consumption | The app | Requests the forecast from the API and shows which version served it; if the API does not answer (the free plan sleeps when idle), it computes the forecast itself |
 | Monitoring | [`data/monitoreo/`](data/monitoreo) | Each monthly issue is stored and never rewritten; once the data arrives, it is compared with the actual value and with the seasonal naive forecast |
 

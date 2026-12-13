@@ -21,7 +21,7 @@ from mararg.registro import serie_modelable
 DATOS = RAIZ / "data" / "processed"
 st.set_page_config(page_title="MarArg · Pesca marítima argentina", page_icon="🐟", layout="wide")
 COLOR = "#22d3ee"
-API = os.environ.get("MARARG_API_URL", "https://mararg-api.onrender.com").rstrip("/")
+API = os.environ.get("MARARG_API_URL", "https://mararg-api-dogx.onrender.com").rstrip("/")
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 
 
