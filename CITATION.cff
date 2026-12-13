@@ -4,13 +4,26 @@ type: software
 title: "MarArg: desembarques de la pesca marítima argentina 2010-2026"
 abstract: >-
   Datos oficiales de desembarques de la pesca marítima argentina (2010-2026) descargados y armonizados de forma
-  reproducible, indicadores por puerto, especie y flota, y pronóstico mensual con validación temporal.
+  reproducible, indicadores por puerto, especie y flota, pronóstico mensual con validación temporal e intervalo
+  calibrado por serie, y un catálogo común de códigos de especies, puertos y flotas.
 authors:
   - family-names: Giamportone
     given-names: Ariel Luján
     orcid: "https://orcid.org/0009-0000-1607-9743"
-version: 2.0.0
-date-released: "2026-12-11"
+version: 2.1.0
+date-released: "2026-12-13"
 license: MIT
 repository-code: "https://github.com/arielgiamportone/MarArg_Navigating_Data_public"
 keywords: [fisheries, Argentina, landings, open data, forecasting, Streamlit]
+references:
+  - type: data
+    title: "Desembarques de capturas marítimas"
+    authors:
+      - name: "Ministerio de Agricultura, Ganadería y Pesca de la Nación Argentina"
+    url: "https://datos.gob.ar/dataset/agroindustria-pesca---desembarques-capturas-maritimas"
+    license: CC-BY-4.0
+  - type: data
+    title: "Desembarques de la pesca marítima"
+    authors:
+      - name: "Subsecretaría de Pesca y Acuicultura"
+    url: "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/"

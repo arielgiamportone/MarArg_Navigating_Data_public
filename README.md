@@ -138,6 +138,18 @@ los conjuntos limpios en Parquet.
 
 El repo original sigue siendo privado: contiene modelos y registros de experimentos que no aportan aquí.
 
+## Cómo citar
+
+Cada versión publicada en GitHub se archiva en [Zenodo](https://zenodo.org) con un DOI propio (y un DOI conceptual
+que apunta siempre a la última). Los metadatos están en [`CITATION.cff`](CITATION.cff) y [`.zenodo.json`](.zenodo.json);
+GitHub ofrece la cita lista en «Cite this repository».
+
+> Giamportone, A. L. (2026). *MarArg: desembarques de la pesca marítima argentina 2010-2026* (v2.1.0) [Software].
+> Zenodo.
+
+Si usás los datos, citá también sus fuentes: Ministerio de Agricultura, Ganadería y Pesca, en datos.gob.ar
+(CC BY 4.0), y Subsecretaría de Pesca y Acuicultura.
+
 ## Estructura
 
 ```

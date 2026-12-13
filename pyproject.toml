@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mararg"
-version = "2.0.0"
+version = "2.1.0"
 description = "Desembarques de la pesca marítima argentina 2010-2026: datos oficiales reproducibles, indicadores por puerto y pronóstico con validación temporal."
 readme = "README.md"
 license = "MIT"
