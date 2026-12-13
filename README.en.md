@@ -49,6 +49,10 @@ The result is mixed and is published as it is:
   openings and closures, quotas), which the landings history cannot anticipate, probably weigh in.
 - The app picks, for each series, the model that did best in that evaluation, and says so when none beats the
   naive forecast.
+- The **80 % interval** is also chosen per series: the model's own or one calibrated on observed errors, whichever
+  has the lower *interval score* in an evaluation that never looks ahead. Across the 17 series with enough history,
+  the median gap between measured coverage and 80 % drops from 15 to 9 points. Puerto Madryn, Southern blue
+  whiting and shrimp stay below 60 %: they went through regime shifts that no interval anticipates.
 
 ## From model to production
 

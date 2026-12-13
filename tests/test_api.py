@@ -45,6 +45,7 @@ def test_forecast(cliente):
     p = r.json()["pronostico"]
     assert len(p) == 6 and p[0]["fecha"] == "2023-01-01"
     assert all(x["inf80"] <= x["pronostico"] <= x["sup80"] for x in p)
+    assert r.json()["intervalo"] in ("modelo", "calibrado")
 
 
 def test_errores(cliente):

@@ -202,6 +202,12 @@ elif pagina == "Pronóstico":
         st.caption(f"🛰️ Servido por la [API]({API}/docs) · modelo `{api['version']}` del registro "
                    f"[mararg-forecast](https://huggingface.co/ArielGiamportone/mararg-forecast), "
                    f"datos hasta {api['datos_hasta']}, reentrenado cada mes.")
+        ei = api.get("evaluacion_intervalo") or {}
+        calibrado = api.get("intervalo") == "calibrado"
+        cob = ei.get("cobertura80_calibrado" if calibrado else "cobertura80_modelo")
+        if cob is not None:
+            st.caption(f"Intervalo del 80 % {'calibrado con los errores observados' if calibrado else 'del modelo'}"
+                       f": cubrió el {cob:.0%} de los meses en la evaluación sin mirar el futuro.")
     else:
         f = P.pronosticar(y, mejor)
         st.caption("Calculado en la app: la API no respondió (puede estar despertando; recarga en un minuto) o esta "
