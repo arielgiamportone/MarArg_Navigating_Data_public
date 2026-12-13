@@ -1,0 +1,21 @@
+# Blueprint de Render: la API de pronóstico (api/), en Docker y en el plan gratuito.
+# Render la reconstruye en cada push que toque el código; los modelos los baja del registro de Hugging Face.
+services:
+  - type: web
+    name: mararg-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - api/**
+        - src/**
+        - pyproject.toml
+        - uv.lock
+    envVars:
+      - key: MARARG_MODEL_REPO
+        value: ArielGiamportone/mararg-forecast

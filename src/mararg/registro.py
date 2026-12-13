@@ -136,8 +136,8 @@ tags: [time-series, forecasting, fisheries, argentina, ets, sarima, open-data]
 # MarArg · pronóstico de desembarques pesqueros
 
 Modelos de pronóstico mensual de los desembarques de la pesca marítima argentina, por puerto, especie y tipo de
-flota. Se reentrenan cada mes en GitHub Actions con los datos oficiales y los sirve la API
-[`ArielGiamportone/mararg-api`](https://huggingface.co/spaces/ArielGiamportone/mararg-api).
+flota. Se reentrenan cada mes en GitHub Actions con los datos oficiales y los sirve una API FastAPI en Render
+(https://mararg-api.onrender.com/docs), que carga cada versión nueva de este registro.
 
 - **Código:** https://github.com/arielgiamportone/MarArg_Navigating_Data_public
 - **App:** https://mararg.streamlit.app

@@ -1,35 +1,61 @@
-"""API de pronóstico de MarArg (FastAPI). Corre en un Space Docker de Hugging Face.
+"""API de pronóstico de MarArg (FastAPI). Corre en Docker en Render (render.yaml).
 
-Al arrancar baja la última versión del registro de modelos (``MARARG_MODEL_REPO``) o lee una carpeta local
-(``MARARG_MODEL_DIR``) y sirve los pronósticos. Documentación interactiva en /docs.
+Al arrancar baja la última versión del registro de modelos de Hugging Face (``MARARG_MODEL_REPO``) o lee una
+carpeta local (``MARARG_MODEL_DIR``) y sirve los pronósticos. Como mucho una vez por hora comprueba si el registro
+tiene una versión nueva y, si la hay, la carga sin reiniciar. Documentación interactiva en /docs.
 """
 from __future__ import annotations
 
 import os
+import threading
+import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 from mararg.registro import cargar
 
 REPO = os.environ.get("MARARG_MODEL_REPO", "ArielGiamportone/mararg-forecast")
-ESTADO: dict = {}
-
-
-def _directorio() -> Path:
-    if local := os.environ.get("MARARG_MODEL_DIR"):
-        return Path(local)
-    from huggingface_hub import snapshot_download
-    return Path(snapshot_download(REPO, revision=os.environ.get("MARARG_MODEL_REVISION", "main")))
+REVISION = os.environ.get("MARARG_MODEL_REVISION", "main")
+LOCAL = os.environ.get("MARARG_MODEL_DIR")
+CADA = int(os.environ.get("MARARG_REFRESCO_S", "3600"))
+ESTADO: dict = {"revision": None, "comprobado": 0.0}
+_cerrojo = threading.Lock()
 
 
 def cargar_modelos() -> None:
-    d = _directorio()
+    if LOCAL:
+        d, rev = Path(LOCAL), "local"
+    else:
+        from huggingface_hub import HfApi, snapshot_download
+        rev = HfApi().model_info(REPO, revision=REVISION).sha
+        d = Path(snapshot_download(REPO, revision=rev))
     version, catalogo, modelos = cargar(d)
-    ESTADO.update(dir=d, version=version, catalogo={c["serie"]: c for c in catalogo}, modelos=modelos)
+    ESTADO.update(version=version, catalogo={c["serie"]: c for c in catalogo}, modelos=modelos, revision=rev,
+                  comprobado=time.time())
+
+
+def _comprobar_registro() -> None:
+    """Carga la versión nueva del registro si la hay. Un fallo deja servir la versión actual."""
+    if not _cerrojo.acquire(blocking=False):
+        return
+    try:
+        from huggingface_hub import HfApi
+        ESTADO["comprobado"] = time.time()
+        if HfApi().model_info(REPO, revision=REVISION).sha != ESTADO["revision"]:
+            cargar_modelos()
+    except Exception:
+        pass
+    finally:
+        _cerrojo.release()
+
+
+def quizas_actualizar() -> None:
+    if not LOCAL and time.time() - ESTADO["comprobado"] > CADA:
+        threading.Thread(target=_comprobar_registro, daemon=True).start()
 
 
 @asynccontextmanager
@@ -42,7 +68,7 @@ app = FastAPI(title="MarArg · API de pronóstico",
               description="Pronóstico mensual de desembarques de la pesca marítima argentina por puerto, especie "
                           "y flota. Modelos reentrenados cada mes; código en "
                           "https://github.com/arielgiamportone/MarArg_Navigating_Data_public",
-              version="1.0.0", lifespan=ciclo)
+              version="1.1.0", lifespan=ciclo, dependencies=[Depends(quizas_actualizar)])
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"])
 
 
@@ -72,7 +98,7 @@ def inicio():
 def salud():
     v = ESTADO["version"]
     return {"status": "ok", "version": v["version"], "datos_hasta": v["datos_hasta"], "entrenado": v["entrenado"],
-            "commit": v["commit"]}
+            "commit": v["commit"], "registro": REPO, "revision_registro": ESTADO["revision"]}
 
 
 @app.get("/series")

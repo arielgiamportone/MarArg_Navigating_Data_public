@@ -21,7 +21,7 @@ from mararg.registro import serie_modelable
 DATOS = RAIZ / "data" / "processed"
 st.set_page_config(page_title="MarArg · Pesca marítima argentina", page_icon="🐟", layout="wide")
 COLOR = "#22d3ee"
-API = os.environ.get("MARARG_API_URL", "https://arielgiamportone-mararg-api.hf.space").rstrip("/")
+API = os.environ.get("MARARG_API_URL", "https://mararg-api.onrender.com").rstrip("/")
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 
 
@@ -58,16 +58,41 @@ st.sidebar.caption("Fuentes: MAGyP (2010-2019, datos.gob.ar, CC BY 4.0) y Subsec
                    "(2020 en adelante). Proyecto de [Ariel Luján Giamportone](https://arielgiamportone.github.io).")
 
 
+def _despertar_api() -> None:
+    """El plan gratuito de Render duerme la API tras 15 minutos sin uso y tarda en arrancar: se la despierta al abrir
+    la app, en segundo plano, para que esté lista cuando se llegue a Pronóstico."""
+    import threading
+
+    import requests
+
+    def ping():
+        try:
+            requests.get(f"{API}/health", timeout=90)
+        except Exception:
+            pass
+    threading.Thread(target=ping, daemon=True).start()
+
+
+if API and not st.session_state.get("api_despierta"):
+    st.session_state["api_despierta"] = True
+    _despertar_api()
+
+
 @st.cache_data(ttl=3600, show_spinner=False)
+def _pedir_api(dim: str, valor: str) -> dict:
+    import requests
+    r = requests.get(f"{API}/forecast", params={"dimension": dim, "valor": valor, "h": 12}, timeout=8)
+    r.raise_for_status()  # los errores no se guardan en caché: se vuelve a intentar en la próxima visita
+    return r.json()
+
+
 def pedir_api(dim: str, valor: str) -> dict | None:
-    """Pronóstico servido por la API del registro de modelos. Si no responde (el Space gratuito se duerme tras
-    48 h sin uso) o la serie no está modelada allí, la app calcula el pronóstico localmente."""
+    """Pronóstico servido por la API del registro de modelos. Si no responde (dormida, o la serie no está
+    modelada allí), la app calcula el pronóstico localmente."""
     if not API:
         return None
     try:
-        import requests
-        r = requests.get(f"{API}/forecast", params={"dimension": dim, "valor": valor, "h": 12}, timeout=8)
-        return r.json() if r.ok else None
+        return _pedir_api(dim, valor)
     except Exception:
         return None
 
@@ -179,7 +204,8 @@ elif pagina == "Pronóstico":
                    f"datos hasta {api['datos_hasta']}, reentrenado cada mes.")
     else:
         f = P.pronosticar(y, mejor)
-        st.caption("Calculado en la app (la API no respondió o esta serie no está en el registro).")
+        st.caption("Calculado en la app: la API no respondió (puede estar despertando; recarga en un minuto) o esta "
+                   "serie no está en el registro.")
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=y.index[-48:], y=y.iloc[-48:], name="observado", mode="lines", line_color=COLOR))
     fig.add_trace(go.Scatter(x=f.index, y=f["sup80"], mode="lines", line_width=0, showlegend=False, hoverinfo="skip"))

@@ -53,13 +53,13 @@ The result is mixed and is published as it is:
 ## From model to production
 
 The forecast does not live only inside the app: it is trained, versioned, served and monitored like a production
-model, using free services.
+model, using free services: GitHub Actions, the Hugging Face Hub and Render.
 
 ```mermaid
 flowchart LR
   A[GitHub Actions<br/>monthly] -->|new data| B[Retrain<br/>26 series]
   B -->|version YYYY.MM| C[(Registry<br/>Hugging Face Hub)]
-  C --> D[FastAPI API<br/>Docker Space]
+  C --> D[FastAPI API<br/>Docker on Render]
   D --> E[Streamlit app]
   B --> F[Monitoring<br/>issued vs actual]
 ```
@@ -68,8 +68,8 @@ flowchart LR
 |---|---|---|
 | Training | [`datos.yml`](.github/workflows/datos.yml), monthly | Rebuilds the data, evaluates the three models on 26 series (total, 8 ports, 8 species and 9 fleets) and fits the one with the lowest MASE |
 | Registry | [`ArielGiamportone/mararg-forecast`](https://huggingface.co/ArielGiamportone/mararg-forecast) | One model per series, a model card with the metrics, a tagged version (`v2026.11`) and the exact library versions |
-| Serving | [`ArielGiamportone/mararg-api`](https://huggingface.co/spaces/ArielGiamportone/mararg-api) | FastAPI in Docker: `/health`, `/series`, `/forecast`, `/docs`. Deployed automatically when the code changes ([`desplegar-api.yml`](.github/workflows/desplegar-api.yml)) and restarted when a model is published |
-| Consumption | The app | Requests the forecast from the API and shows which version served it; if the API does not answer, it computes the forecast itself |
+| Serving | [Render](https://mararg-api.onrender.com/docs) ([`render.yaml`](render.yaml)) | FastAPI in Docker: `/health`, `/series`, `/forecast`, `/docs`. Render rebuilds it when the code changes, and it loads each new registry version by itself (checked hourly) |
+| Consumption | The app | Requests the forecast from the API and shows which version served it; if the API does not answer (the free plan sleeps when idle), it computes the forecast itself |
 | Monitoring | [`data/monitoreo/`](data/monitoreo) | Each monthly issue is stored and never rewritten; once the data arrives, it is compared with the actual value and with the seasonal naive forecast |
 
 The rolling-origin evaluation tells how well the model *would have* done; monitoring tells how well it does with

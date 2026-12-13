@@ -32,7 +32,7 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           if [ -z "$HF_TOKEN" ]; then echo "::warning::Sin HF_TOKEN: el modelo no se publica"; exit 0; fi
-          uv run python scripts/publicar_hf.py modelo build/modelo
+          uv run python scripts/publicar_hf.py build/modelo
       - uses: actions/upload-artifact@v4
         with:
           name: modelo

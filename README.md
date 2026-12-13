@@ -54,13 +54,13 @@ El resultado es mixto y se publica tal cual:
 ## Del modelo a producción
 
 El pronóstico no vive solo dentro de la app: se entrena, se versiona, se sirve y se vigila como un modelo en
-producción, con servicios gratuitos.
+producción, con servicios gratuitos: GitHub Actions, el Hub de Hugging Face y Render.
 
 ```mermaid
 flowchart LR
   A[GitHub Actions<br/>cada mes] -->|datos nuevos| B[Reentrenar<br/>26 series]
   B -->|versión AAAA.MM| C[(Registro<br/>Hugging Face Hub)]
-  C --> D[API FastAPI<br/>Space Docker]
+  C --> D[API FastAPI<br/>Docker en Render]
   D --> E[App Streamlit]
   B --> F[Monitoreo<br/>emitido vs observado]
 ```
@@ -69,8 +69,8 @@ flowchart LR
 |---|---|---|
 | Entrenamiento | [`datos.yml`](.github/workflows/datos.yml), cada mes | Reconstruye los datos, evalúa los tres modelos en 26 series (total, 8 puertos, 8 especies y 9 flotas) y ajusta el de menor MASE |
 | Registro | [`ArielGiamportone/mararg-forecast`](https://huggingface.co/ArielGiamportone/mararg-forecast) | Un modelo por serie, ficha del modelo con las métricas, versión etiquetada (`v2026.11`) y versiones exactas de las librerías |
-| Servicio | [`ArielGiamportone/mararg-api`](https://huggingface.co/spaces/ArielGiamportone/mararg-api) | API FastAPI en Docker: `/health`, `/series`, `/forecast`, `/docs`. Se despliega sola al cambiar el código ([`desplegar-api.yml`](.github/workflows/desplegar-api.yml)) y se reinicia al publicarse un modelo |
-| Consumo | La app | Pide el pronóstico a la API y dice qué versión lo sirvió; si la API no responde, lo calcula ella misma |
+| Servicio | [Render](https://mararg-api.onrender.com/docs) ([`render.yaml`](render.yaml)) | API FastAPI en Docker: `/health`, `/series`, `/forecast`, `/docs`. Render la reconstruye al cambiar el código y ella misma carga cada versión nueva del registro (lo comprueba cada hora) |
+| Consumo | La app | Pide el pronóstico a la API y dice qué versión lo sirvió; si la API no responde (el plan gratuito se duerme sin uso), lo calcula ella misma |
 | Monitoreo | [`data/monitoreo/`](data/monitoreo) | Cada emisión mensual se guarda sin reescribirse y, cuando llega el dato, se compara con lo observado y con el ingenuo estacional |
 
 La evaluación con origen móvil dice cuánto *habría* acertado el modelo; el monitoreo dice cuánto acierta con
@@ -138,7 +138,7 @@ El repo original sigue siendo privado: contiene modelos y registros de experimen
 ```
 src/mararg/   sspya.py (lector de tablas) · normalizar.py · fuentes.py · construir.py · indicadores.py · pronostico.py
               registro.py (entrenar y empaquetar) · monitoreo.py
-api/          main.py (FastAPI) · Dockerfile · README.md (ficha del Space)
+api/          main.py (FastAPI) · Dockerfile (desplegada en Render con render.yaml)
 app/          streamlit_app.py
 data/         raw/ (fuentes) · processed/ (Parquet, evaluacion.csv, procedencia.json)
 scripts/      evaluar.py · figuras.py · figura_banner.py
