@@ -50,6 +50,10 @@ El resultado es mixto y se publica tal cual:
   desembarques no anticipa.
 - La app elige en cada serie el modelo que mejor resultó en esa evaluación, y avisa cuando ninguno supera al
   ingenuo.
+- El **intervalo del 80 %** también se elige por serie: el del modelo o uno calibrado con los errores observados,
+  el que tenga menor *interval score* en una evaluación que no mira el futuro. En las 17 series con historia
+  suficiente, la distancia mediana entre la cobertura medida y el 80 % baja de 15 a 9 puntos. Puerto Madryn, la
+  polaca y el langostino siguen por debajo del 60 %: tuvieron cambios de régimen que ningún intervalo anticipa.
 
 ## Del modelo a producción
 

@@ -113,7 +113,8 @@ def pronostico(serie: str | None = None, dimension: str | None = None, valor: st
     c = _buscar(serie, dimension, valor)
     f = ESTADO["modelos"][c["serie"]].predecir(h)
     return {"serie": c["serie"], "dimension": c["dimension"], "valor": c["valor"], "modelo": c["modelo"],
-            "nombre_modelo": c["nombre_modelo"], "mase": c["mase"], "version": ESTADO["version"]["version"],
+            "nombre_modelo": c["nombre_modelo"], "mase": c["mase"], "intervalo": c.get("intervalo", "modelo"),
+            "evaluacion_intervalo": c.get("evaluacion_intervalo"), "version": ESTADO["version"]["version"],
             "datos_hasta": ESTADO["version"]["datos_hasta"], "unidad": "toneladas",
             "pronostico": [{"fecha": f"{i:%Y-%m-%d}", "pronostico": round(float(r.pronostico), 1),
                             "inf80": round(float(r.inf80), 1), "sup80": round(float(r.sup80), 1)}

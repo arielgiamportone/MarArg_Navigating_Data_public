@@ -79,10 +79,13 @@ def entrenar(mensual: pd.DataFrame, salida: Path, n: int = 8, origenes: int = 36
     catalogo, pron = [], []
     for dim, valor in series or series_a_entrenar(mensual, n):
         y = serie_modelable(mensual, dim, valor)
-        ev = P.evaluar(y, origenes=origenes, h=h).resumen
+        evaluacion = P.evaluar(y, origenes=origenes, h=h)
+        ev = evaluacion.resumen
         mase = ev["MASE"].dropna()
         elegido = str(mase.idxmin()) if len(mase) else "ingenuo_estacional"
+        cal = P.calibrar_intervalo(y, elegido, evaluacion.detalle, h=h, prueba=origenes, calentamiento=origenes)
         ajuste = P.ajustar(y, elegido)
+        ajuste.calibracion = cal.cuantiles
         s = slug(dim, valor)
         joblib.dump(ajuste, salida / "modelos" / f"{s}.joblib", compress=3)
         f = ajuste.predecir(h).rename_axis("fecha").reset_index()
@@ -99,8 +102,11 @@ def entrenar(mensual: pd.DataFrame, salida: Path, n: int = 8, origenes: int = 36
             "mase": {k: (None if pd.isna(v) else round(float(v), 4)) for k, v in ev["MASE"].items()},
             "cobertura80": {k: (None if pd.isna(v) else round(float(v), 4)) for k, v in ev["cobertura80"].items()},
             "mejora_al_ingenuo": bool(elegido != "ingenuo_estacional"),
+            "intervalo": "calibrado" if cal.usar else "modelo",
+            "evaluacion_intervalo": {k: (round(v, 4) if isinstance(v, float) else v) for k, v in cal.resumen.items()},
         })
-        log(f"{s}: {elegido} (MASE {mase.min():.2f})" if len(mase) else f"{s}: sin evaluación")
+        log(f"{s}: {elegido} (MASE {mase.min():.2f}, intervalo {'calibrado' if cal.usar else 'del modelo'})"
+            if len(mase) else f"{s}: sin evaluación")
     pronosticos = pd.concat(pron, ignore_index=True)
     pronosticos.to_csv(salida / "pronosticos.csv", index=False)
     corte = max(pd.Timestamp(c["hasta"]) for c in catalogo)
@@ -125,6 +131,15 @@ def ficha(catalogo: list[dict], version: dict) -> str:
         + " | ".join("—" if c["mase"].get(m) is None else f"{c['mase'][m]:.2f}" for m in P.MODELOS) + " |"
         for c in catalogo)
     gana = sum(c["mejora_al_ingenuo"] for c in catalogo)
+
+    def _cob(c):
+        e = c.get("evaluacion_intervalo", {})
+        v = e.get("cobertura80_calibrado" if c.get("intervalo") == "calibrado" else "cobertura80_modelo")
+        return "—" if v is None else f"{v:.0%}"
+
+    filas_int = "\n".join(f"| {c['dimension']} | {c['valor']} | {c.get('intervalo', 'modelo')} | {_cob(c)} | "
+                           f"{c.get('evaluacion_intervalo', {}).get('n', 0)} |" for c in catalogo)
+    calibradas = sum(c.get("intervalo") == "calibrado" for c in catalogo)
     return f"""---
 license: mit
 language: [es, en]
@@ -162,10 +177,23 @@ MASE, **aunque sea el ingenuo**: en {len(catalogo) - gana} de {len(catalogo)} se
 |---|---|---|---|---|---|
 {filas}
 
+## Intervalo del 80 %
+
+Cada serie publica el intervalo propio de su modelo o uno calibrado con los errores observados (cuantiles 10 y 90 %
+del error en escala logarítmica, por horizonte). Se elige el de menor *interval score* (ancho más penalización por
+quedar fuera) en los últimos {version['origenes_evaluacion']} orígenes, calculado sin mirar el futuro: en cada
+origen solo cuentan los errores de meses ya observados. Usan el calibrado {calibradas} de {len(catalogo)} series.
+La cobertura es la medida en esa evaluación; lo esperable es cerca del 80 %. Con menos de 120 pronósticos evaluados
+(las flotas) se mantiene el intervalo del modelo y la cobertura es solo orientativa.
+
+| Dimensión | Serie | Intervalo | Cobertura medida | Pronósticos evaluados |
+|---|---|---|---|---|
+{filas_int}
+
 ## Límites
 
-- Son series con choques de cuota, vedas y conflictos laborales que ningún modelo univariado anticipa.
-- El intervalo es del 80 %; su cobertura real en la evaluación está en `catalogo.json`.
+- Son series con choques de cuota, vedas y conflictos laborales que ningún modelo univariado anticipa: ningún
+  intervalo cubre bien un cambio de régimen (en algunas series la cobertura medida queda lejos del 80 %).
 - Los pronósticos emitidos se guardan cada mes en el repositorio de código y se comparan con lo observado
   (`data/monitoreo/`).
 
