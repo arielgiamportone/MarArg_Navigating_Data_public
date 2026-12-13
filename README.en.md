@@ -72,8 +72,9 @@ flowchart LR
 |---|---|---|
 | Training | [`datos.yml`](.github/workflows/datos.yml), monthly | Rebuilds the data, evaluates the three models on 26 series (total, 8 ports, 8 species and 9 fleets) and fits the one with the lowest MASE |
 | Registry | [`ArielGiamportone/mararg-forecast`](https://huggingface.co/ArielGiamportone/mararg-forecast) | One model per series, a model card with the metrics, a tagged version (`v2026.11`) and the exact library versions |
-| Serving | [Render](https://mararg-api-dogx.onrender.com/docs) ([`render.yaml`](render.yaml)) | FastAPI in Docker: `/health`, `/series`, `/forecast`, `/docs`. Render rebuilds it when the code changes, and it loads each new registry version by itself (checked hourly) |
+| Serving | [Render](https://mararg-api-dogx.onrender.com/docs) ([`render.yaml`](render.yaml)) | FastAPI in Docker: `/health`, `/series`, `/forecast`, `/catalog`, `/docs`. Render rebuilds it when the code changes, and it loads each new registry version by itself (checked hourly) |
 | Consumption | The app | Requests the forecast from the API and shows which version served it; if the API does not answer (the free plan sleeps when idle), it computes the forecast itself |
+| Shared catalogue | [`catalogo.py`](src/mararg/catalogo.py), published with the model and at `/catalog` | One code per species, port and fleet (the series' own), with scientific name and FAO Alpha-3 code from the [official SSPyA list](https://magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/_evolucion/Listado3.pdf) and ASFIS; `equivalencias.csv` maps it to other projects' identifiers |
 | Monitoring | [`data/monitoreo/`](data/monitoreo) | Each monthly issue is stored and never rewritten; once the data arrives, it is compared with the actual value and with the seasonal naive forecast |
 
 The rolling-origin evaluation tells how well the model *would have* done; monitoring tells how well it does with

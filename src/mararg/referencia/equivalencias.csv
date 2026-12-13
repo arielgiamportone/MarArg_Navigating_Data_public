@@ -1,0 +1,11 @@
+tipo,codigo,proyecto,id_externo,nota
+especie,merluza-hubbsi,trawl-design-lab,hake_hubbsi,trawlkit/data/species.yaml
+especie,langostino,trawl-design-lab,pleoticus,trawlkit/data/species.yaml
+especie,merluza-hubbsi,cfp-audit-intelligence,merluza_hubbsi,ESPECIE_SIPA_MAP
+especie,langostino,cfp-audit-intelligence,langostino,ESPECIE_SIPA_MAP
+especie,calamar-illex,cfp-audit-intelligence,calamar_illex,ESPECIE_SIPA_MAP
+especie,merluza-negra,cfp-audit-intelligence,merluza_negra,ESPECIE_SIPA_MAP
+especie,centolla,cfp-audit-intelligence,centolla,ESPECIE_SIPA_MAP
+especie,abadejo,cfp-audit-intelligence,abadejo,ESPECIE_SIPA_MAP
+especie,polaca,cfp-audit-intelligence,polaca,ESPECIE_SIPA_MAP
+especie,vieira-callos,cfp-audit-intelligence,vieira,ESPECIE_SIPA_MAP (Zygochlamys patagonica; MarArg publica los callos)

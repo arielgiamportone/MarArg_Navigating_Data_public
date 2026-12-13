@@ -111,7 +111,7 @@ _STOCK = {
 _ESPECIES = {
     "almejas nep": "Almejas nep", "anchoita": "Anchoíta", "atun barrilete": "Atún barrilete",
     "atunes nep": "Atunes nep", "bathyraja": "Rayas nep", "brotola": "Brótola", "calamar martialia":
-    "Calamar patagónico", "calamar patagonico": "Calamar patagónico", "camaron": "Camarón",
+    "Calamar Martialia", "calamar patagonico": "Calamar patagónico", "camaron": "Camarón",
     "castaneta": "Castañeta", "cazon": "Cazón", "mejillon": "Mejillón", "otros crustaceos":
     "Otras especies de crustáceos", "otras especies de crustac": "Otras especies de crustáceos",
     "otros moluscos": "Otras especies de moluscos", "otras especies de molusco": "Otras especies de moluscos",

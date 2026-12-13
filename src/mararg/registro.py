@@ -73,8 +73,10 @@ def versiones() -> dict[str, str]:
 
 
 def entrenar(mensual: pd.DataFrame, salida: Path, n: int = 8, origenes: int = 36, h: int = 12,
-             series: list[tuple[str, str]] | None = None, log=print) -> dict:
+             series: list[tuple[str, str]] | None = None, log=print,
+             tabla_puertos: pd.DataFrame | None = None) -> dict:
     salida = Path(salida)
+    _guardar_catalogo_comun(mensual, tabla_puertos, salida)
     (salida / "modelos").mkdir(parents=True, exist_ok=True)
     catalogo, pron = [], []
     for dim, valor in series or series_a_entrenar(mensual, n):
@@ -122,6 +124,27 @@ def entrenar(mensual: pd.DataFrame, salida: Path, n: int = 8, origenes: int = 36
     (salida / "version.json").write_text(json.dumps(version, ensure_ascii=False, indent=1), encoding="utf-8")
     (salida / "README.md").write_text(ficha(catalogo, version), encoding="utf-8")
     return version
+
+
+COMUN = "catalogo_comun"
+
+
+def _guardar_catalogo_comun(mensual: pd.DataFrame, tabla_puertos: pd.DataFrame | None, salida: Path) -> None:
+    """Catálogo común de códigos (ver ``catalogo.py``), publicado junto a los modelos."""
+    from .catalogo import construir
+    d = Path(salida) / COMUN
+    d.mkdir(parents=True, exist_ok=True)
+    for nombre, tabla in construir(mensual, tabla_puertos).items():
+        tabla.to_csv(d / f"{nombre}.csv", index=False)
+
+
+def cargar_catalogo_comun(directorio: Path) -> dict[str, list[dict]]:
+    """Las tablas del catálogo común como listas de dicts; vacío si la versión del registro no lo trae."""
+    d = Path(directorio) / COMUN
+    if not d.exists():
+        return {}
+    return {f.stem: pd.read_csv(f, dtype=str, keep_default_na=False).to_dict("records")
+            for f in sorted(d.glob("*.csv"))}
 
 
 def ficha(catalogo: list[dict], version: dict) -> str:
@@ -196,6 +219,13 @@ La cobertura es la medida en esa evaluación; lo esperable es cerca del 80 %. Co
   intervalo cubre bien un cambio de régimen (en algunas series la cobertura medida queda lejos del 80 %).
 - Los pronósticos emitidos se guardan cada mes en el repositorio de código y se comparan con lo observado
   (`data/monitoreo/`).
+
+## Catálogo común de códigos
+
+La carpeta `catalogo_comun/` trae un código estable para cada especie, puerto y flota (el mismo que usan las series,
+p. ej. `merluza-hubbsi`), con el nombre científico y el código Alfa-3 de la FAO según el listado oficial de la
+SSPyA y el código vigente en la lista ASFIS. `equivalencias.csv` traduce esos códigos a los de otros proyectos.
+También se sirve en la API: `/catalog`.
 
 ## Uso
 
