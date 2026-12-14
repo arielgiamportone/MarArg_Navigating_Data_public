@@ -138,6 +138,13 @@ los conjuntos limpios en Parquet.
 
 El repo original sigue siendo privado: contiene modelos y registros de experimentos que no aportan aquí.
 
+## Integración con otros proyectos
+
+MarArg forma parte del Portal de datos pesqueros que se propone a la UTN, junto con CFP Audit Intelligence y
+Trawl Design Lab. [`portal.yaml`](portal.yaml) dice qué versión hay, qué endpoints son estables y con qué
+proyectos se cruzan los códigos del catálogo común; [`CHANGELOG.md`](CHANGELOG.md) dice qué cambió. Una prueba
+comprueba que ambos coinciden con el código.
+
 ## Cómo citar
 
 Cada versión publicada en GitHub se archiva en [Zenodo](https://zenodo.org) con un DOI propio (y un DOI conceptual
