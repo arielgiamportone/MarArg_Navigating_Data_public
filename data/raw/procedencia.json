@@ -15,6 +15,13 @@
    "bytes": 402401
   },
   {
+   "archivo": "pesca-captura-1989-1999.csv.gz",
+   "url": "https://datos.magyp.gob.ar/dataset/e2f12522-4dea-495e-877a-b6d2737ae6bf/resource/57ba6d88-3a19-4291-9d6b-272eea1eed0a/download/pesca-captura-1989-1999.csv",
+   "sha256": "4a3d788a0d5e810c38c9dfd0c82922bb4b5524717443166175dc7065b9fdbc9f",
+   "bytes": 27711115,
+   "nota": "guardado con gzip; sha256 y bytes del CSV sin comprimir"
+  },
+  {
    "archivo": "especie_puerto_2020.html",
    "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_puerto_2020",
    "sha256": "bec9162db623177c4969d3864db1b04e69be1d15a2f40b037fca61f72901e257",

@@ -36,6 +36,7 @@ _PUERTOS = {
     "san clemente del tuyu": ("San Clemente del Tuyú", "Buenos Aires"),
     "san clemente del tuy": ("San Clemente del Tuyú", "Buenos Aires"),
     "puerto de buenos aires": ("Puerto de Buenos Aires", "Buenos Aires"),
+    "buenos aires": ("Puerto de Buenos Aires", "Buenos Aires"),  # 1989-1999, provincia «CABA»
     "san antonio este": ("San Antonio Este", "Río Negro"),
     "san antonio oeste": ("San Antonio Oeste", "Río Negro"),
     "punta colorada": ("Punta Colorada", "Río Negro"),
@@ -50,6 +51,7 @@ _PUERTOS = {
     "puerto deseado": ("Puerto Deseado", "Santa Cruz"),
     "pto deseado": ("Puerto Deseado", "Santa Cruz"),
     "punta quilla": ("Punta Quilla", "Santa Cruz"),
+    "santa cruz": ("Puerto Santa Cruz", "Santa Cruz"),  # 1989-1999; desde 2010 se informa Punta Quilla
     "san julian": ("San Julián", "Santa Cruz"),
     "ushuaia": ("Ushuaia", "Tierra del Fuego"),
     "almanza": ("Almanza", "Tierra del Fuego"),
@@ -84,6 +86,9 @@ _FLOTAS = {
     "tramperos": ("Congeladores", "Tramperos"),
     "trampas": ("Congeladores", "Tramperos"),
     "surimeros": ("Congeladores", "Surimeros"),
+    "de altura": ("Fresqueros", "Altura"),  # 1989-1999
+    "poteros charteados": ("Congeladores", "Poteros charteados"),  # 1989-1999: buques extranjeros fletados
+    "otros": ("Otros", "Otros"),
 }
 
 
@@ -99,14 +104,17 @@ def flota(nombre: str) -> tuple[str, str]:
 # Las variantes por stock se unen en la especie y el stock queda aparte.
 _STOCKS = [
     (r"^merluza hubbsi (.+)$", "Merluza hubbsi"),
-    (r"^anchoita (al (norte|sur) del 41)$", "Anchoíta"),
+    (r"^anchoita (al (norte|sur) del 41|[ns]41)$", "Anchoíta"),
     (r"^anchoa (al (norte|sur) del 41)$", "Anchoíta"),
-    (r"^caballa (al (norte|sur) del 39)$", "Caballa"),
+    (r"^caballa (al (norte|sur) del 39|[ns]39)$", "Caballa"),
 ]
 _STOCK = {
     "s 41": "Sur del 41", "al sur del 41": "Sur del 41", "n 41 zcpau": "Norte del 41 (ZCPAU)",
     "al norte del 41 zeea": "Norte del 41 (ZEEA)", "al norte del 41": "Norte del 41",
     "golfo san matias": "Golfo San Matías", "al sur del 39": "Sur del 39", "al norte del 39": "Norte del 39",
+    # 1989-1999
+    "s41": "Sur del 41", "n41": "Norte del 41", "n41 zeea": "Norte del 41 (ZEEA)", "gsm": "Golfo San Matías",
+    "s39": "Sur del 39", "n39": "Norte del 39",
 }
 _ESPECIES = {
     "almejas nep": "Almejas nep", "anchoita": "Anchoíta", "atun barrilete": "Atún barrilete",

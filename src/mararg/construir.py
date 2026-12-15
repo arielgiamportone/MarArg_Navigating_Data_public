@@ -2,9 +2,12 @@
 
 Salidas en ``data/processed``:
 
+- ``desembarques_1989_1999.parquet``: lo mismo para 1989-1999 (MAGyP; el MAGyP no publica 2000-2009).
 - ``desembarques_2010_2019.parquet``: mensual por puerto × flota × especie (toneladas).
 - ``sspya_<cruce>.parquet``: las tablas de la SSPyA 2020 en adelante, en formato largo.
 - ``mensual.parquet``: series mensuales 2010-hoy por puerto, especie, flota y total, uniendo las dos fuentes.
+- ``anual.parquet``: toneladas por año 1989-1999 y 2010-hoy por puerto, especie, flota y total, con el hueco
+  2000-2009 explícito (el año en curso queda marcado como incompleto).
 - ``puertos.csv``: puertos con provincia y coordenadas.
 - ``procedencia.json``: de dónde sale cada cifra y la fecha de actualización de cada tabla.
 """
@@ -46,6 +49,51 @@ def historico(raw: Path) -> pd.DataFrame:
         "latitud": d["latitud"], "longitud": d["longitud"],
     })
     return out
+
+
+SIN_DATO_8999 = "sin pesca / sin declarar"
+
+
+def historico_8999(raw: Path) -> pd.DataFrame:
+    """Desembarques 1989-1999 del MAGyP (toneladas, sin coordenadas). Las filas «Sin Pesca/Sin Declarar» se
+    descartan: no son una especie."""
+    d = pd.read_csv(raw / "pesca-captura-1989-1999.csv.gz", dtype=str, keep_default_na=False)
+    d = d[d["especie"].map(nz.clave) != SIN_DATO_8999]
+    pares = d[["puerto", "provincia"]].drop_duplicates()
+    mapa = {(p, pr): nz.puerto(p, pr) for p, pr in pares.itertuples(index=False)}
+    fl = {f: nz.flota(f) for f in d["flota"].unique()}
+    es = {e: nz.especie(e) for e in d["especie"].unique()}
+    pp = [mapa[(p, pr)] for p, pr in zip(d["puerto"], d["provincia"], strict=True)]
+    return pd.DataFrame({
+        "fecha": pd.to_datetime(d["anio"] + "-" + d["mes"].str.zfill(2) + "-01").values,
+        "puerto": [x[0] for x in pp], "provincia": [x[1] for x in pp],
+        "tipo_flota": d["flota"].map(lambda f: fl[f][0]).values, "flota": d["flota"].map(lambda f: fl[f][1]).values,
+        "categoria": d["tipo_especie"].map(_CATEGORIA_8999).values,
+        "especie": d["especie"].map(lambda e: es[e][0]).values, "stock": d["especie"].map(lambda e: es[e][1]).values,
+        "toneladas": pd.to_numeric(d["toneladas_capturadas"]).values,
+    })
+
+
+_CATEGORIA_8999 = {"PEZ": "Peces", "OTROPEZ": "Peces", "MOLU": "Moluscos", "OTROMOLU": "Moluscos",
+                   "CRUS": "Crustaceos", "OTROCRUS": "Crustaceos", "DEMAS": "Otros"}
+
+
+def anual(h8999: pd.DataFrame, m: pd.DataFrame) -> pd.DataFrame:
+    """Toneladas por año y dimensión. 2010-hoy sale de ``mensual``; ``completo`` es falso si al año le falta algún
+    mes completo: 2019 (el archivo oficial corta a mitad de noviembre) y el año en curso."""
+    partes = []
+    for dim in ("puerto", "especie", "flota"):
+        x = h8999.groupby([h8999["fecha"].dt.year.rename("anio"), dim], as_index=False)["toneladas"].sum()
+        partes.append(x.rename(columns={dim: "valor"}).assign(dimension=dim))
+    t = h8999.groupby(h8999["fecha"].dt.year.rename("anio"), as_index=False)["toneladas"].sum()
+    partes.append(t.assign(dimension="total", valor="Total"))
+    viejo = pd.concat(partes, ignore_index=True).assign(fuente="MAGyP 1989-1999", completo=True)
+    nuevo = m.assign(anio=m["fecha"].dt.year).groupby(["dimension", "valor", "anio", "fuente"], as_index=False)
+    nuevo = nuevo.agg(toneladas=("toneladas", "sum"), meses=("completo", "sum"))
+    nuevo["completo"] = nuevo["meses"] == 12  # 2019 (archivo oficial incompleto) y el año en curso quedan en falso
+    a = pd.concat([viejo, nuevo.drop(columns="meses")], ignore_index=True)
+    return a[["anio", "dimension", "valor", "toneladas", "fuente", "completo"]].sort_values(
+        ["dimension", "valor", "anio"]).reset_index(drop=True)
 
 
 def sspya(raw: Path) -> tuple[dict[str, pd.DataFrame], list[dict]]:
@@ -129,13 +177,16 @@ def construir(raw: Path, salida: Path) -> dict[str, pd.DataFrame]:
     hist = historico(raw)
     ss, meta = sspya(raw)
     hist.to_parquet(salida / "desembarques_2010_2019.parquet", index=False)
+    h8999 = historico_8999(raw)
+    h8999.to_parquet(salida / "desembarques_1989_1999.parquet", index=False)
     for cruce, d in ss.items():
         d.to_parquet(salida / f"sspya_{cruce}.parquet", index=False)
     m = mensual(hist, ss, _corte(meta))
     m.to_parquet(salida / "mensual.parquet", index=False)
+    anual(h8999, m).to_parquet(salida / "anual.parquet", index=False)
     puertos(hist, ss).to_csv(salida / "puertos.csv", index=False)
     proc = json.loads((raw / "procedencia.json").read_text()) if (raw / "procedencia.json").exists() else {}
     proc["tablas_sspya"] = meta
     proc["ultimo_mes"] = m["fecha"].max().strftime("%Y-%m")
     (salida / "procedencia.json").write_text(json.dumps(proc, ensure_ascii=False, indent=1))
-    return {"historico": hist, "mensual": m, **ss}
+    return {"historico": hist, "historico_8999": h8999, "mensual": m, **ss}
