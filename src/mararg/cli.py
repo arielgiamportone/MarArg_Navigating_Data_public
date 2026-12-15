@@ -4,6 +4,7 @@
     mararg entrenar    entrena y empaqueta los modelos para el registro (Hugging Face Hub)
     mararg monitoreo   guarda la emisión del mes y la compara con lo ya observado
     mararg buques      catálogo de buques: cuotas (CITC) y actividad AIS de Global Fishing Watch
+    mararg web         exporta los datos a JSON para la web estática (web/datos)
 """
 from __future__ import annotations
 
@@ -36,7 +37,17 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("--salida", type=Path, default=Path("data/processed"))
     b.add_argument("--sin-descarga", action="store_true",
                    help="no consulta Global Fishing Watch; usa lo que ya está en --raw/gfw")
+    w = sub.add_parser("web", help="exporta los datos a JSON para la web estática")
+    w.add_argument("--datos", type=Path, default=Path("data/processed"))
+    w.add_argument("--salida", type=Path, default=Path("web/datos"))
+    w.add_argument("--modelo", type=Path, default=Path("build/modelo"),
+                   help="carpeta de «mararg entrenar»; si no existe, el pronóstico se baja del registro")
+    w.add_argument("--monitoreo", type=Path, default=Path("data/monitoreo"))
     a = p.parse_args(argv)
+    if a.orden == "web":
+        from .web import exportar
+        t = exportar(a.datos, a.salida, a.modelo, a.monitoreo)
+        print("\n".join(f"{k:28s} {v / 1024:8.1f} KB" for k, v in t.items()))
     if a.orden == "buques":
         import os
 
