@@ -9,9 +9,23 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 ## [Sin publicar]
 
 ### Añadido
+- **Web propia** en GitHub Pages (`web/`): inicio, historia 1989-hoy, fichas de puertos, especies y flotas,
+  catálogo de buques, mapa de esfuerzo pesquero, pronóstico (en vivo desde la API, con respaldo) y datos y método.
+  Descargas en CSV, tabla de datos bajo cada gráfico, modo claro y oscuro, uso en el celular. `mararg web`
+  regenera sus JSON; `web.yml` la publica y el workflow mensual la actualiza.
+- **Desembarques 1989-1999** del MAGyP y serie anual 1989-hoy, con el hueco 2000-2009 explícito.
+- **Catálogo de buques** (`mararg buques`): cuotas CITC 2026 por buque y titular (Disposición SSPyA 1/2026,
+  controladas contra los totales de cada anexo) cruzadas con la actividad AIS de Global Fishing Watch en la ZEE
+  (horas de pesca por buque y mes, grilla de 0,1° por arte). Necesita el secreto `GFW_API_KEY`.
 - `portal.yaml`: manifiesto que leen el Portal de datos pesqueros y los demás proyectos (versión, estado,
   interfaces, relaciones). Una prueba comprueba que coincide con el código.
 - Este registro de cambios.
+
+### Corregido
+- **El desglose por puerto, especie y flota de 2010-2019 venía cruzado entre filas** en el archivo del MAGyP
+  (totales anuales correctos; p. ej. 45.000 t de langostino en 2017 frente a 243.000 t). Ahora sale de las tablas
+  de la SSPyA desde 2014; de 2010-2013 solo se usa el total. 2019 queda completo, sin imputación. Las series de
+  puertos, especies y flotas empiezan en 2014 y los modelos y la evaluación se recalcularon.
 
 ## [2.1.0] - 2026-12-13
 

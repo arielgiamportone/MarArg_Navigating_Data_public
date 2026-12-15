@@ -1,9 +1,10 @@
 <p align="center"><img src="assets/banner.webp" alt="MarArg: navegando datos. Desembarques de la pesca marítima argentina 2010-2026" width="100%"></p>
 
 <p align="center">
+<a href="https://arielgiamportone.github.io/MarArg_Navigating_Data_public/"><img src="https://img.shields.io/badge/web-MarArg-22d3ee?style=flat-square&labelColor=0b1120" alt="Web"></a>
 <a href="https://mararg.streamlit.app"><img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="App en vivo"></a>
 <a href="https://github.com/arielgiamportone/MarArg_Navigating_Data_public/actions/workflows/ci.yml"><img src="https://github.com/arielgiamportone/MarArg_Navigating_Data_public/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-<img src="https://img.shields.io/badge/datos-2010--2026-22d3ee?style=flat-square&labelColor=0b1120" alt="Datos 2010-2026">
+<img src="https://img.shields.io/badge/datos-1989--2026-22d3ee?style=flat-square&labelColor=0b1120" alt="Datos 1989-2026">
 <a href="https://huggingface.co/ArielGiamportone/mararg-forecast"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20modelo-mararg--forecast-22d3ee?style=flat-square&labelColor=0b1120" alt="Modelo en Hugging Face"></a>
 <img src="https://img.shields.io/badge/license-MIT-22d3ee?style=flat-square&labelColor=0b1120" alt="MIT">
 </p>
@@ -11,9 +12,11 @@
 
 # MarArg: navegando datos
 
-**Los desembarques de la pesca marítima argentina, de 2010 a hoy, a partir de los datos oficiales y en forma
-reproducible:** cuánto se descarga, en qué puertos, de qué especies y con qué flotas, cómo cambia mes a mes y qué
-tan bien se puede pronosticar.
+**Los desembarques de la pesca marítima argentina, de 1989 a hoy, a partir de los datos oficiales y en forma
+reproducible:** cuánto se descarga, en qué puertos, de qué especies y con qué flotas, qué buques tienen cuota y
+dónde pescan, cómo cambia mes a mes y qué tan bien se puede pronosticar.
+
+**[Abrir la web → arielgiamportone.github.io/MarArg_Navigating_Data_public](https://arielgiamportone.github.io/MarArg_Navigating_Data_public/)**
 
 Es la versión pública y rehecha de MarArg, un proyecto de 2024 ([vídeo](https://youtu.be/RpGWN1O-cOw) ·
 [artículo](https://www.linkedin.com/pulse/mararg-navegando-datos-ariel-luj%C3%A1n-giamportone-nqyhf/)).
@@ -24,7 +27,7 @@ Ver [qué cambió respecto de 2024](#qué-cambió-respecto-de-2024).
 <p align="center"><img src="assets/serie-total.webp" alt="Desembarques mensuales 2010-2026 con media móvil de 12 meses" width="100%"></p>
 
 - **Entre 690.000 y 840.000 t al año** desde 2010, con los dos años más altos al final de la serie: 823.283 t en
-  2024 y 835.826 t en 2025.
+  2024 y 835.826 t en 2025. Lejos del máximo histórico: 1.341.896 t en 1997, con la merluza hubbsi en 587.000 t.
 - **Tres especies suman casi nueve de cada diez toneladas** en los últimos 12 meses: merluza hubbsi (40 %),
   langostino (25 %) y calamar Illex (22 %).
 - **Mar del Plata descarga el 40 %** del país, seguido de Puerto Madryn (22 %) y Rawson (11 %). Hay puertos
@@ -42,18 +45,17 @@ debajo del ingenuo estacional («el mismo mes del año anterior»), no aporta na
 
 El resultado es mixto y se publica tal cual:
 
-- Los modelos **mejoran** al ingenuo en el total nacional (ETS, 1,05 frente a 1,26), Mar del Plata (SARIMA, 0,61
-  frente a 0,94), Puerto Deseado, el calamar Illex y la polaca.
-- **Empatan o pierden** en la merluza hubbsi, el langostino, Rawson, Puerto Madryn, Caleta Olivia / Paula y la
-  corvina. En la merluza y el langostino, el mejor pronóstico sigue siendo el mismo mes del año anterior.
-  Probablemente pesan las decisiones de gestión (aperturas y cierres de zonas, cupos), que la historia de los
-  desembarques no anticipa.
+- Los modelos **mejoran** al ingenuo en el total nacional (ETS, 1,09 frente a 1,30), Mar del Plata (SARIMA, 0,86
+  frente a 1,51), la merluza hubbsi (ETS, 0,82 frente a 1,05), la polaca, Puerto Deseado y el calamar Illex.
+- **Mejoran poco o nada** en el langostino, Rawson, Puerto Madryn, Caleta Olivia / Paula y la corvina: el error
+  sigue por encima del de un pronóstico ingenuo dentro de la muestra (MASE mayor que 1). Probablemente pesan las
+  decisiones de gestión (aperturas y cierres de zonas, cupos), que la historia de los desembarques no anticipa.
 - La app elige en cada serie el modelo que mejor resultó en esa evaluación, y avisa cuando ninguno supera al
   ingenuo.
 - El **intervalo del 80 %** también se elige por serie: el del modelo o uno calibrado con los errores observados,
-  el que tenga menor *interval score* en una evaluación que no mira el futuro. En las 17 series con historia
-  suficiente, la distancia mediana entre la cobertura medida y el 80 % baja de 15 a 9 puntos. Puerto Madryn, la
-  polaca y el langostino siguen por debajo del 60 %: tuvieron cambios de régimen que ningún intervalo anticipa.
+  el que tenga menor *interval score* en una evaluación que no mira el futuro. En las 26 series, la distancia
+  mediana entre la cobertura medida y el 80 % baja de 6,9 a 4,5 puntos. Rawson, el langostino, la polaca y la
+  merluza de cola siguen cerca o por debajo del 55 %: tuvieron cambios de régimen que ningún intervalo anticipa.
 
 ## Del modelo a producción
 
@@ -87,6 +89,31 @@ MARARG_MODEL_DIR=build/modelo uv run uvicorn api.main:app  # la API en local, co
 uv run mararg monitoreo                                    # guarda la emisión y compara con lo observado
 ```
 
+## La web
+
+**[arielgiamportone.github.io/MarArg_Navigating_Data_public](https://arielgiamportone.github.io/MarArg_Navigating_Data_public/)**:
+sitio estático en GitHub Pages ([`web/`](web)) que lee los JSON de [`web/datos`](web/datos), regenerados cada mes
+con `mararg web`, y pide el pronóstico a la API en vivo (si está dormida, usa el publicado). No depende de que
+ningún servicio esté despierto.
+
+| Sección | Qué tiene |
+|---|---|
+| Inicio | Indicadores, serie mensual con pronóstico, serie anual 1989-hoy y mapa de puertos |
+| Historia | Cualquier especie, puerto o flota año por año desde 1989, con los huecos marcados, y el ranking de cada año |
+| Puertos, especies, flotas | Ficha de cada uno: serie, estacionalidad, rankings cruzados, concentración (HHI), stocks, nombre científico y código FAO, cuota y proyectos relacionados |
+| Buques | Catálogo de 575 buques: cuota por especie y titular (Disposición SSPyA 1/2026), identidad AIS, eslora, arqueo y horas de pesca; concentración de la cuota de merluza por titular |
+| Mapa de esfuerzo | Horas de pesca aparente de la flota argentina en la ZEE, en celdas de 0,1°, por arte y año |
+| Pronóstico | Las 26 series, con el error de cada modelo y la cobertura real del intervalo |
+| Datos y método | Fuentes, licencias, descargas, inconsistencias encontradas en las fuentes, cómo citar |
+
+Cada ficha tiene enlace propio y descarga en CSV, y cada gráfico su tabla de datos; modo claro y oscuro, y uso
+en el celular.
+
+```bash
+uv run mararg web                       # regenera web/datos
+python3 -m http.server -d web 8000      # la web en local
+```
+
 ## La app
 
 **[Abrir la app → mararg.streamlit.app](https://mararg.streamlit.app)**
@@ -104,8 +131,12 @@ uv run streamlit run app/streamlit_app.py
 
 | Periodo | Fuente | Detalle |
 |---|---|---|
-| 2010-2019 | Ministerio de Agricultura, Ganadería y Pesca, en [datos.gob.ar](https://datos.gob.ar/dataset/agroindustria-pesca---desembarques-capturas-maritimas) (CC BY 4.0) | Mensual, por puerto × flota × especie |
-| 2020-hoy | [Subsecretaría de Pesca y Acuicultura](https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/) | Tablas anuales de dos dimensiones: especie × puerto, especie × mes, puerto × mes, flota × mes, puerto × flota y especie × flota |
+| 1989-1999 | Ministerio de Agricultura, Ganadería y Pesca, en [datos.gob.ar](https://datos.gob.ar/dataset/agroindustria-pesca---desembarques-capturas-maritimas) (CC BY 4.0) | Mensual, por puerto × flota × especie |
+| 2000-2009 | — | Sin datos abiertos: el hueco se muestra, no se rellena |
+| 2010-2013 | Ministerio, mismo conjunto | Solo el total mensual (ver abajo) |
+| 2014-hoy | [Subsecretaría de Pesca y Acuicultura](https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/) | Tablas anuales de dos dimensiones: especie × puerto, especie × mes, puerto × mes, flota × mes, puerto × flota y especie × flota |
+| Cuotas 2026 | [Disposición SSPyA 1/2026](https://www.argentina.gob.ar/normativa/nacional/norma-422675/texto) | CITC por buque de merluza hubbsi, merluza de cola, merluza negra, polaca y vieira |
+| 2020-hoy | [Global Fishing Watch](https://globalfishingwatch.org) (CC BY-NC 4.0) | Pesca aparente (AIS) de buques de bandera argentina en la ZEE: por buque y mes, y grilla de 0,1° |
 
 ```bash
 uv run mararg datos                          # descarga lo que falta y reconstruye data/processed
@@ -115,14 +146,20 @@ uv run mararg datos --refrescar-desde 2025   # vuelve a bajar 2025 en adelante (
 - **Cada tabla se comprueba al leerla** contra su fila «Total», y los seis cruces de cada año suman lo mismo.
 - **Nombres unificados** de puertos, flotas y especies entre las dos fuentes. Las especies que desde 2020 se
   publican por stock (merluza, anchoíta, caballa) se suman en la especie, y el stock queda en otra columna.
-- **2019 está incompleto en la fuente:** noviembre corta a mitad de mes y no hay diciembre. Para las series se
-  estiman con el mismo mes de 2018 escalado por la variación enero-octubre. El total resultante (771.554 t) queda
-  a un 1,3 % del oficial (781.336 t).
-- **Las flotas no se clasifican igual en las dos fuentes** (por ejemplo, «Rada o ría» pasa de unas 300.000 t al
-  año a unas 45.000 t en 2020): antes y después de 2020 son series distintas, y se modelan solo desde 2020.
+- **El desglose 2010-2019 del Ministerio no es confiable.** Sus totales anuales coinciden con los de la
+  Subsecretaría (2014-2018, menos de 0,02 % de diferencia), pero las toneladas están cruzadas entre filas: da
+  45.000 t de langostino en 2017 (la Subsecretaría, 243.000 t), 102.000 t en General Lavalle en 2015 o 41.000 t
+  de mero en 2018. Por eso puerto, especie y flota salen de la Subsecretaría desde 2014, y de 2010-2013 solo se
+  usa el total. El archivo, además, corta 2019 a mitad de noviembre; la Subsecretaría trae el año completo.
+- **Los anexos de cuotas se controlan contra sus propios totales.** En el de merluza de cola las toneladas por
+  buque suman 12.155 t y el total declarado es 57.545 t (los porcentajes sí cierran): se publica tal cual, con la
+  observación.
+- **El cruce de buques** entre la norma de cuotas y Global Fishing Watch se hace por nombre normalizado, el corte
+  de 20 caracteres del AIS y el MMSI: 151 de los 161 buques con cuota tienen actividad identificada.
 - **El mes en curso no entra en los cálculos**, porque la SSPyA publica hasta el día de corte.
-- Un workflow mensual baja las tablas nuevas, reconstruye los datos, vuelve a evaluar los modelos y regenera las
-  figuras (y reentrena los modelos publicados, ver arriba).
+- Un workflow mensual baja las tablas nuevas, reconstruye los datos, vuelve a evaluar los modelos, regenera las
+  figuras, reentrena los modelos publicados (ver arriba), actualiza la actividad AIS de los buques y vuelve a
+  publicar la web.
 
 `data/raw` guarda las fuentes tal como se descargaron, con su hash en `procedencia.json`. `data/processed` guarda
 los conjuntos limpios en Parquet.
@@ -131,7 +168,8 @@ los conjuntos limpios en Parquet.
 
 | | 2024 | Ahora |
 |---|---|---|
-| Datos | 2010-2019, un CSV ya limpio | 2010-2026, descargados de la fuente y reconstruibles |
+| Datos | 2010-2019, un CSV con el desglose cruzado entre filas sin detectar | 1989-2026 (sin 2000-2009), descargados de la fuente, controlados contra otra fuente y reconstruibles; buques con cuota y actividad AIS |
+| Web | — | Sitio propio con fichas de puertos, especies, flotas y buques, mapa de esfuerzo y descargas |
 | Modelos | Regresión, bosque aleatorio y redes con partición aleatoria: R² entre -0,18 y 0,02, es decir, no predecían | Indicadores descriptivos y pronóstico con validación temporal contra el ingenuo estacional |
 | App | Mapas pregenerados (un HTML de 36 MB), una sección con el modelo sin terminar | Mapa calculado al vuelo, ficha por puerto, pronóstico con su error |
 | Código | Notebook de 76 MB | Paquete `mararg`, pruebas y CI |

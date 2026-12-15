@@ -1,13 +1,16 @@
 name: Actualizar datos y reentrenar
 # Cada mes: baja las tablas de la SSPyA del año en curso y del anterior (corrigen las cifras recientes),
 # reconstruye data/processed, reentrena los modelos, los publica en el registro de Hugging Face, guarda la emisión
-# del mes para el monitoreo y sube a git lo que cambió.
+# del mes para el monitoreo, actualiza la actividad AIS de los buques (Global Fishing Watch), regenera los JSON de
+# la web, sube a git lo que cambió y vuelve a publicar la web.
 on:
   schedule:
     - cron: "17 6 9 * *"   # día 9 de cada mes, 06:17 UTC
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
+  id-token: write
 concurrency: datos
 jobs:
   actualizar:
@@ -33,6 +36,14 @@ jobs:
         run: |
           if [ -z "$HF_TOKEN" ]; then echo "::warning::Sin HF_TOKEN: el modelo no se publica"; exit 0; fi
           uv run python scripts/publicar_hf.py build/modelo
+      - name: Buques (cuotas y actividad AIS de Global Fishing Watch)
+        env:
+          GFW_API_KEY: ${{ secrets.GFW_API_KEY }}
+        run: |
+          if [ -z "$GFW_API_KEY" ]; then echo "::warning::Sin GFW_API_KEY: se usa la actividad AIS ya descargada"; fi
+          uv run mararg buques
+      - name: JSON de la web
+        run: uv run mararg web --modelo build/modelo
       - uses: actions/upload-artifact@v4
         with:
           name: modelo
@@ -41,5 +52,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data assets
+          git add data assets web/datos
           git diff --cached --quiet || git commit -m "Datos y modelo actualizados: $(date +%Y-%m-%d)" && git push
+  web:
+    needs: actualizar
+    uses: ./.github/workflows/web.yml

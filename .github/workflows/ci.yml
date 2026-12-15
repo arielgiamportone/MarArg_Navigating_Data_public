@@ -11,10 +11,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22   # node --check entiende módulos ES sin package.json
       - run: uv sync
       - run: uv run ruff check src tests app scripts api
       - run: uv run pytest -q
-      - name: Reconstruir los datos desde data/raw y comprobar que no cambian
+      - name: Reconstruir los datos y el catálogo de buques desde data/raw y comprobar que no cambian
         run: |
           uv run mararg datos --sin-descarga
+          uv run mararg buques --sin-descarga
           git diff --exit-code -- data/processed ':!data/processed/procedencia.json'
+      - name: La web lee sus datos y su código
+        run: |
+          uv run mararg web --salida /tmp/web-datos
+          for f in /tmp/web-datos/*.json web/datos/*.json; do python3 -m json.tool "$f" > /dev/null || exit 1; done
+          for f in web/js/*.js web/js/paginas/*.js; do node --check "$f" || exit 1; done

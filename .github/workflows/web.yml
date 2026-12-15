@@ -1,0 +1,34 @@
+name: Web (GitHub Pages)
+# Publica la carpeta web/ (HTML, JS y los JSON de web/datos). Corre al cambiar la web en main, a mano, y como
+# último paso de la actualización mensual (datos.yml), porque el push que hace ese flujo no dispara otros.
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/web.yml"]
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # llamado desde datos.yml, toma el commit que ese flujo acaba de subir
+      - name: Comprobar que los JSON se leen
+        run: for f in web/datos/*.json; do python3 -m json.tool "$f" > /dev/null || exit 1; done
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: despliegue
+        uses: actions/deploy-pages@v4

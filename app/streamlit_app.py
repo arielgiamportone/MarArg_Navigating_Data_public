@@ -52,6 +52,8 @@ hasta = m[m["completo"]]["fecha"].max()
 st.sidebar.title("🐟 MarArg")
 st.sidebar.caption("Desembarques de la pesca marítima argentina, 2010-" + f"{hasta:%m/%Y}")
 pagina = st.sidebar.radio("Sección", ["Panorama", "Puertos", "Especies y flotas", "Pronóstico", "Datos y método"])
+st.sidebar.markdown("[**Web de MarArg →**](https://arielgiamportone.github.io/MarArg_Navigating_Data_public/) "
+                    "con catálogo de buques, mapa de esfuerzo e historia 1989-hoy.")
 st.sidebar.markdown("---")
 st.sidebar.caption("Fuentes: Subsecretaría de Pesca y Acuicultura (2014 en adelante) y MAGyP (total 2010-2013, "
                    "datos.gob.ar, CC BY 4.0). Proyecto de [Ariel Luján Giamportone](https://arielgiamportone.github.io).")

@@ -12,7 +12,7 @@ fecha: 2026-12-13
 estado: produccion                   # produccion | beta | investigacion | archivado
 cambios: CHANGELOG.md
 doi: null                            # se completa cuando Zenodo archive la release v2.1.0
-licencia: {codigo: MIT, datos: "CC BY 4.0 (MAGyP, datos.gob.ar) y SSPyA"}
+licencia: {codigo: MIT, datos: "CC BY 4.0 (MAGyP, datos.gob.ar), SSPyA y CC BY-NC 4.0 (Global Fishing Watch)"}
 
 cadencia:
   datos_y_modelos: mensual           # GitHub Actions, día 9 a las 06:17 UTC
@@ -29,6 +29,7 @@ interfaces:
       - {ruta: /forecast, estabilidad: estable, parametros: "serie | dimension+valor, h (1-24)"}
       - {ruta: /catalog, estabilidad: estable, parametros: "tabla = especies|puertos|flotas|equivalencias"}
       - {ruta: /model-card, estabilidad: experimental}
+  web: https://arielgiamportone.github.io/MarArg_Navigating_Data_public/   # GitHub Pages, JSON en web/datos
   registro_modelos: https://huggingface.co/ArielGiamportone/mararg-forecast
   app: https://mararg.streamlit.app
   catalogo_comun: src/mararg/referencia/   # especies (Alfa-3 FAO), puertos, flotas, equivalencias
@@ -39,5 +40,7 @@ relaciones:
   - {proyecto: cfp-audit-intelligence, por: especies, archivo: ESPECIE_SIPA_MAP}
 
 fuentes:
-  - {nombre: "Desembarques 2010-2019, MAGyP (datos.gob.ar)", licencia: CC BY 4.0}
-  - {nombre: "Desembarques 2020 en adelante, Subsecretaría de Pesca y Acuicultura"}
+  - {nombre: "Desembarques 1989-1999 y total 2010-2013, MAGyP (datos.gob.ar)", licencia: CC BY 4.0}
+  - {nombre: "Desembarques 2014 en adelante, Subsecretaría de Pesca y Acuicultura"}
+  - {nombre: "Cuotas CITC 2026, Disposición SSPyA 1/2026", licencia: norma pública}
+  - {nombre: "Actividad pesquera aparente (AIS), Global Fishing Watch", licencia: CC BY-NC 4.0}
