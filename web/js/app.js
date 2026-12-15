@@ -1,0 +1,82 @@
+// MarArg · web estática. Enrutador por hash (#/seccion/codigo): cada ficha tiene su enlace propio.
+import { datos, mes, esc } from "./util.js";
+import { liberar } from "./graficos.js";
+import * as inicio from "./paginas/inicio.js";
+import * as historia from "./paginas/historia.js";
+import * as puertos from "./paginas/puertos.js";
+import * as especies from "./paginas/especies.js";
+import * as flotas from "./paginas/flotas.js";
+import * as buques from "./paginas/buques.js";
+import * as esfuerzo from "./paginas/esfuerzo.js";
+import * as pronostico from "./paginas/pronostico.js";
+import * as metodo from "./paginas/datos.js";
+
+const RUTAS = { "": inicio, historia, puertos, especies, flotas, buques, esfuerzo, pronostico, datos: metodo };
+const main = document.getElementById("contenido");
+let mapas = [];
+
+/** Las páginas registran sus mapas Leaflet para liberarlos al salir. */
+export function registrarMapa(m) { mapas.push(m); }
+
+async function ir() {
+  const [ruta, ...resto] = location.hash.replace(/^#\/?/, "").split("?")[0].split("/");
+  const pagina = RUTAS[ruta] ?? null;
+  liberar();
+  mapas.forEach((m) => m.remove());
+  mapas = [];
+  document.querySelectorAll("nav a").forEach((a) => {
+    const r = a.getAttribute("href").replace(/^#\/?/, "");
+    if (r === ruta) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  document.getElementById("navegacion").classList.remove("abierto");
+  document.querySelector(".menu-boton").setAttribute("aria-expanded", "false");
+  if (!pagina) {
+    main.innerHTML = `<h1>Página no encontrada</h1><p><a href="#/">Volver al inicio</a></p>`;
+    return;
+  }
+  main.innerHTML = `<p class="cargando" role="status">Cargando…</p>`;
+  try {
+    const meta = await datos("meta.json");
+    const titulo = await pagina.render(main, { meta, params: resto.map(decodeURIComponent) });
+    document.title = titulo ? `${titulo} · MarArg` : "MarArg · Pesca marítima argentina en datos";
+  } catch (e) {
+    console.error(e);
+    main.innerHTML = `<h1>No se pudo cargar esta sección</h1><p class="nota">${esc(e.message)}</p><p><a href="#/">Volver al inicio</a></p>`;
+  }
+  if (!history.state?.scroll) window.scrollTo(0, 0);
+  main.focus({ preventScroll: true });
+}
+
+// Tema: claro u oscuro elegido; se guarda y los gráficos se vuelven a pintar con sus colores.
+const botonTema = document.querySelector(".tema-boton");
+function temaActual() {
+  const t = document.documentElement.dataset.theme;
+  if (t) return t;
+  return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+function rotularTema() {
+  botonTema.setAttribute("aria-label", temaActual() === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+}
+botonTema.addEventListener("click", () => {
+  const nuevo = temaActual() === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = nuevo;
+  localStorage.setItem("mararg-tema", nuevo);
+  rotularTema();
+  ir();
+});
+rotularTema();
+
+const menu = document.querySelector(".menu-boton");
+menu.addEventListener("click", () => {
+  const nav = document.getElementById("navegacion");
+  const abierto = nav.classList.toggle("abierto");
+  menu.setAttribute("aria-expanded", String(abierto));
+});
+
+window.addEventListener("hashchange", ir);
+datos("meta.json").then((m) => {
+  document.getElementById("pie-fechas").innerHTML =
+    `Datos hasta ${mes(m.datos_hasta, true)} · actualizado el ${m.generado} · modelo ${esc(m.modelo?.version ?? "—")} · ` +
+    `<a href="${m.repositorio}">código</a> · <a href="${m.api}/docs">API</a>`;
+}).catch(() => {});
+ir();

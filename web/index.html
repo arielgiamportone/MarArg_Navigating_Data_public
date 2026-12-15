@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarArg · Pesca marítima argentina en datos</title>
+<meta name="description" content="Desembarques de la pesca marítima argentina 1989-hoy por puerto, especie y flota; catálogo de buques con cuotas CITC y actividad AIS; pronósticos evaluados. Datos abiertos, API y método publicados.">
+<meta property="og:title" content="MarArg · Pesca marítima argentina en datos">
+<meta property="og:description" content="Desembarques 1989-hoy, buques con cuota y actividad AIS, mapa de esfuerzo y pronósticos con su error medido.">
+<meta name="theme-color" content="#0e3d7e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e3d7e'/%3E%3Cpath d='M4 20c4-4 8-4 12 0s8 4 12 0' stroke='%2384b9f3' stroke-width='3' fill='none'/%3E%3Cpath d='M4 13c4-4 8-4 12 0s8 4 12 0' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="css/estilos.css">
+<script>
+  // tema antes de pintar: preferencia guardada o la del sistema
+  (function () { var t = localStorage.getItem("mararg-tema"); if (t) document.documentElement.dataset.theme = t; })();
+</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="cabecera">
+  <div class="cabecera-int">
+    <a class="marca" href="#/" aria-label="MarArg, inicio">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0e3d7e"/><path d="M4 20c4-4 8-4 12 0s8 4 12 0" stroke="#84b9f3" stroke-width="3" fill="none"/><path d="M4 13c4-4 8-4 12 0s8 4 12 0" stroke="#fff" stroke-width="3" fill="none"/></svg>
+      <span>MarArg</span>
+    </a>
+    <button class="menu-boton" aria-expanded="false" aria-controls="navegacion">Menú</button>
+    <nav id="navegacion" aria-label="Secciones">
+      <a href="#/">Inicio</a>
+      <a href="#/historia">Historia</a>
+      <a href="#/puertos">Puertos</a>
+      <a href="#/especies">Especies</a>
+      <a href="#/flotas">Flotas</a>
+      <a href="#/buques">Buques</a>
+      <a href="#/esfuerzo">Mapa de esfuerzo</a>
+      <a href="#/pronostico">Pronóstico</a>
+      <a href="#/datos">Datos y método</a>
+    </nav>
+    <button class="tema-boton" type="button" aria-label="Cambiar a modo oscuro" title="Modo claro u oscuro">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="contenido" tabindex="-1">
+  <p class="cargando" role="status">Cargando datos…</p>
+</main>
+<footer class="pie">
+  <div class="pie-int">
+    <p><strong>MarArg</strong> · Ariel Giamportone, investigador y líder del proyecto · <span class="pie-firma">Pesqueros en IA</span></p>
+    <p>Fuentes: Ministerio de Agricultura, Ganadería y Pesca (datos.gob.ar, CC BY 4.0); Subsecretaría de Pesca y Acuicultura; Disposición SSPyA 1/2026; Global Fishing Watch (CC BY-NC 4.0). <a href="#/datos">Datos, licencias y método</a>.</p>
+    <p id="pie-fechas"></p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" integrity="sha256-6EJwvQzVvfYP78JtAMKjkcsugfTSanqe4WGFpUdzo88=" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
