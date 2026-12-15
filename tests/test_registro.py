@@ -44,7 +44,7 @@ def test_entrenar_y_cargar(tmp_path):
     assert {c["serie"] for c in cat} == {"total-total", "puerto-mar-del-plata", "flota-altura"}
     for c in cat:  # el elegido es el de menor MASE, incluido el ingenuo
         mase = {k: v for k, v in c["mase"].items() if v is not None}
-        # sin meses suficientes para evaluar (flota con datos desde 2020) se publica el ingenuo
+        # sin meses suficientes para evaluar (series cortas) se publica el ingenuo
         assert c["modelo"] == (min(mase, key=mase.get) if mase else "ingenuo_estacional")
     assert (tmp_path / "README.md").read_text().startswith("---\nlicense: mit")
     p = pd.read_csv(tmp_path / "pronosticos.csv")
@@ -93,8 +93,8 @@ def test_series_sin_agregados_residuales():
     assert ("especie", "Rayas nep") not in s and ("especie", "Merluza") in s and ("flota", "Altura") in s
 
 
-def test_flotas_solo_desde_2020(tmp_path):
+def test_las_series_se_usan_enteras_desde_su_primer_mes(tmp_path):
     m = _mensual(n=12 * 12, inicio="2014-01-01")
     R.entrenar(m, tmp_path, origenes=6, log=lambda *_: None, series=[("flota", "Altura")])
     c = json.loads((tmp_path / "catalogo.json").read_text())[0]
-    assert c["desde"] == "2020-01-01"
+    assert c["desde"] == "2014-01-01"

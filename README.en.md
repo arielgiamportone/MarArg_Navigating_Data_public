@@ -1,9 +1,10 @@
 <p align="center"><img src="assets/banner.webp" alt="MarArg: navigating data. Argentine marine fisheries landings 2010-2026" width="100%"></p>
 
 <p align="center">
+<a href="https://arielgiamportone.github.io/MarArg_Navigating_Data_public/"><img src="https://img.shields.io/badge/web-MarArg-22d3ee?style=flat-square&labelColor=0b1120" alt="Website"></a>
 <a href="https://mararg.streamlit.app"><img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Live app"></a>
 <a href="https://github.com/arielgiamportone/MarArg_Navigating_Data_public/actions/workflows/ci.yml"><img src="https://github.com/arielgiamportone/MarArg_Navigating_Data_public/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-<img src="https://img.shields.io/badge/data-2010--2026-22d3ee?style=flat-square&labelColor=0b1120" alt="Data 2010-2026">
+<img src="https://img.shields.io/badge/data-1989--2026-22d3ee?style=flat-square&labelColor=0b1120" alt="Data 1989-2026">
 <a href="https://huggingface.co/ArielGiamportone/mararg-forecast"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20model-mararg--forecast-22d3ee?style=flat-square&labelColor=0b1120" alt="Model on Hugging Face"></a>
 <img src="https://img.shields.io/badge/license-MIT-22d3ee?style=flat-square&labelColor=0b1120" alt="MIT">
 </p>
@@ -11,9 +12,11 @@
 
 # MarArg: navigating data
 
-**Argentine marine fisheries landings from 2010 to today, built reproducibly from the official data:** how much is
-landed, in which ports, of which species and by which fleets, how it changes month by month and how well it can be
-forecast.
+**Argentine marine fisheries landings from 1989 to today, built reproducibly from the official data:** how much is
+landed, in which ports, of which species and by which fleets, which vessels hold quota and where they fish, how it
+changes month by month and how well it can be forecast.
+
+**[Open the website → arielgiamportone.github.io/MarArg_Navigating_Data_public](https://arielgiamportone.github.io/MarArg_Navigating_Data_public/)** (in Spanish)
 
 This is the public, rebuilt version of MarArg, a 2024 project ([video](https://youtu.be/RpGWN1O-cOw) ·
 [article, in Spanish](https://www.linkedin.com/pulse/mararg-navegando-datos-ariel-luj%C3%A1n-giamportone-nqyhf/)).
@@ -24,7 +27,8 @@ See [what changed since 2024](#what-changed-since-2024).
 <p align="center"><img src="assets/serie-total.webp" alt="Monthly landings 2010-2026 with a 12-month moving average" width="100%"></p>
 
 - **Between 690,000 and 840,000 t a year** since 2010, with the two highest years at the end of the series:
-  823,283 t in 2024 and 835,826 t in 2025.
+  823,283 t in 2024 and 835,826 t in 2025. Far from the historical peak: 1,341,896 t in 1997, with 587,000 t of
+  hake.
 - **Three species make up almost nine out of ten tonnes** in the last 12 months: Argentine hake (*Merluccius
   hubbsi*, 40 %), Argentine red shrimp (25 %) and Argentine shortfin squid (*Illex argentinus*, 22 %).
 - **Mar del Plata lands 40 %** of the national total, followed by Puerto Madryn (22 %) and Rawson (11 %). Some
@@ -42,17 +46,17 @@ seasonal naive forecast ("the same month last year") adds nothing.
 
 The result is mixed and is published as it is:
 
-- The models **beat** the naive forecast for the national total (ETS, 1.05 vs 1.26), Mar del Plata (SARIMA, 0.61
-  vs 0.94), Puerto Deseado, shortfin squid and Southern blue whiting.
-- They **tie or lose** for hake, shrimp, Rawson, Puerto Madryn, Caleta Olivia / Paula and whitemouth croaker. For
-  hake and shrimp, the best forecast is still the same month of the previous year. Management decisions (area
+- The models **beat** the naive forecast for the national total (ETS, 1.09 vs 1.30), Mar del Plata (SARIMA, 0.86
+  vs 1.51), hake (ETS, 0.82 vs 1.05), Southern blue whiting, Puerto Deseado and shortfin squid.
+- They **improve little or not at all** for shrimp, Rawson, Puerto Madryn, Caleta Olivia / Paula and whitemouth
+  croaker: the error stays above that of an in-sample naive forecast (MASE above 1). Management decisions (area
   openings and closures, quotas), which the landings history cannot anticipate, probably weigh in.
 - The app picks, for each series, the model that did best in that evaluation, and says so when none beats the
   naive forecast.
 - The **80 % interval** is also chosen per series: the model's own or one calibrated on observed errors, whichever
-  has the lower *interval score* in an evaluation that never looks ahead. Across the 17 series with enough history,
-  the median gap between measured coverage and 80 % drops from 15 to 9 points. Puerto Madryn, Southern blue
-  whiting and shrimp stay below 60 %: they went through regime shifts that no interval anticipates.
+  has the lower *interval score* in an evaluation that never looks ahead. Across the 26 series, the median gap
+  between measured coverage and 80 % drops from 6.9 to 4.5 points. Rawson, shrimp, Southern blue whiting and hoki
+  stay around or below 55 %: they went through regime shifts that no interval anticipates.
 
 ## From model to production
 
@@ -86,6 +90,16 @@ MARARG_MODEL_DIR=build/modelo uv run uvicorn api.main:app  # the API locally, wi
 uv run mararg monitoreo                                    # stores the issue and compares with actuals
 ```
 
+## The website
+
+**[arielgiamportone.github.io/MarArg_Navigating_Data_public](https://arielgiamportone.github.io/MarArg_Navigating_Data_public/)**
+(in Spanish): a static site on GitHub Pages ([`web/`](web)) that reads the JSON files in [`web/datos`](web/datos),
+regenerated every month with `mararg web`, and asks the live API for the forecast (falling back to the published
+one if the API is asleep). Pages: home, history 1989-today, ports, species, fleets, a catalogue of 575 vessels
+(quota per species and holder from Disposición SSPyA 1/2026, AIS identity, length, tonnage and fishing hours), a
+fishing-effort map of the Argentine fleet in the EEZ (0.1° cells, by gear), forecasts, and data and method. Every
+profile has its own link and CSV download, every chart its data table; light and dark mode, mobile-friendly.
+
 ## The app
 
 **[Open the app → mararg.streamlit.app](https://mararg.streamlit.app)**
@@ -103,8 +117,12 @@ uv run streamlit run app/streamlit_app.py
 
 | Period | Source | Detail |
 |---|---|---|
-| 2010-2019 | Ministry of Agriculture, Livestock and Fisheries, on [datos.gob.ar](https://datos.gob.ar/dataset/agroindustria-pesca---desembarques-capturas-maritimas) (CC BY 4.0) | Monthly, by port × fleet × species |
-| 2020-today | [Undersecretariat of Fisheries and Aquaculture (SSPyA)](https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/) | Yearly two-way tables: species × port, species × month, port × month, fleet × month, port × fleet and species × fleet |
+| 1989-1999 | Ministry of Agriculture, Livestock and Fisheries, on [datos.gob.ar](https://datos.gob.ar/dataset/agroindustria-pesca---desembarques-capturas-maritimas) (CC BY 4.0) | Monthly, by port × fleet × species |
+| 2000-2009 | — | No open data: the gap is shown, not filled |
+| 2010-2013 | Ministry, same dataset | National monthly total only (see below) |
+| 2014-today | [Undersecretariat of Fisheries and Aquaculture (SSPyA)](https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/) | Yearly two-way tables: species × port, species × month, port × month, fleet × month, port × fleet and species × fleet |
+| 2026 quotas | [Disposición SSPyA 1/2026](https://www.argentina.gob.ar/normativa/nacional/norma-422675/texto) | Individual transferable quotas per vessel: hake, hoki, toothfish, Southern blue whiting and scallop |
+| 2020-today | [Global Fishing Watch](https://globalfishingwatch.org) (CC BY-NC 4.0) | Apparent fishing (AIS) by Argentine-flagged vessels in the EEZ: per vessel and month, and a 0.1° grid |
 
 ```bash
 uv run mararg datos                          # download what is missing and rebuild data/processed
@@ -115,14 +133,19 @@ uv run mararg datos --refrescar-desde 2025   # re-download 2025 onwards (the SSP
   same figure.
 - **Port, fleet and species names are unified** across both sources. Species published by stock since 2020 (hake,
   anchovy, mackerel) are added up into the species, with the stock kept in a separate column.
-- **2019 is incomplete at the source:** November stops mid-month and December is missing. For the series both
-  months are estimated as the same month of 2018 scaled by the January-October change. The resulting total
-  (771,554 t) is 1.3 % away from the official one (781,336 t).
-- **The two sources classify fleets differently** (for example, «Rada o ría» drops from about 300,000 t a year to
-  about 45,000 t in 2020): before and after 2020 they are different series, and they are modelled from 2020 only.
+- **The Ministry's 2010-2019 breakdown is not reliable.** Its yearly totals match the SSPyA's (2014-2018, less than
+  0.02 % apart), but tonnages are shuffled across rows: it gives 45,000 t of shrimp in 2017 (SSPyA: 243,000 t),
+  102,000 t landed in General Lavalle in 2015 or 41,000 t of grouper in 2018. Port, species and fleet therefore
+  come from the SSPyA from 2014 on, and only the national total is used for 2010-2013. The file also stops in
+  mid-November 2019; the SSPyA has the full year.
+- **Quota annexes are checked against their own totals.** In the hoki annex, per-vessel tonnes add up to 12,155 t
+  while the stated total is 57,545 t (percentages do add up): it is published as is, with a note.
+- **Vessels are matched** between the quota regulation and Global Fishing Watch by normalised name, the 20-character
+  AIS truncation and MMSI: 151 of the 161 vessels with quota have identified activity.
 - **The current month is left out of the calculations**, since the SSPyA publishes up to a cut-off day.
-- A monthly workflow downloads the new tables, rebuilds the data, re-evaluates the models and regenerates the
-  figures (and retrains the published models, see above).
+- A monthly workflow downloads the new tables, rebuilds the data, re-evaluates the models, regenerates the
+  figures, retrains the published models (see above), refreshes the vessels' AIS activity and republishes the
+  website.
 
 `data/raw` keeps the sources as downloaded, with their hashes in `procedencia.json`. `data/processed` keeps the
 clean datasets in Parquet.
@@ -131,7 +154,8 @@ clean datasets in Parquet.
 
 | | 2024 | Now |
 |---|---|---|
-| Data | 2010-2019, an already cleaned CSV | 2010-2026, downloaded from the source and rebuildable |
+| Data | 2010-2019, a CSV whose breakdown was shuffled across rows, undetected | 1989-2026 (without 2000-2009), downloaded from the source, cross-checked against a second source and rebuildable; vessels with quota and AIS activity |
+| Website | — | Own site with port, species, fleet and vessel profiles, an effort map and downloads |
 | Models | Regression, random forest and neural networks with a random split: R² between -0.18 and 0.02, i.e. they did not predict | Descriptive indicators and forecasting with time-based validation against the seasonal naive forecast |
 | App | Pre-rendered maps (a 36 MB HTML file), a section with an unfinished model | Map computed on the fly, port profile, forecasts with their error |
 | Code | A 76 MB notebook | `mararg` package, tests and CI |

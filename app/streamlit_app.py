@@ -28,12 +28,11 @@ MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "
 @st.cache_data
 def cargar():
     m = pd.read_parquet(DATOS / "mensual.parquet")
-    h = pd.read_parquet(DATOS / "desembarques_2010_2019.parquet")
     ep = pd.read_parquet(DATOS / "sspya_especie_puerto.parquet")
     pf = pd.read_parquet(DATOS / "sspya_puerto_flota.parquet")
     pu = pd.read_csv(DATOS / "puertos.csv")
     proc = json.loads((DATOS / "procedencia.json").read_text())
-    return m, h, ep, pf, pu, proc
+    return m, ep, pf, pu, proc
 
 
 @st.cache_data(show_spinner="Evaluando los modelos con origen móvil (36 orígenes × 12 meses)…")
@@ -47,15 +46,17 @@ def t(x: float) -> str:
     return f"{x:,.0f} t".replace(",", ".")
 
 
-m, hist, esp_puerto, puerto_flota, puertos, proc = cargar()
+m, esp_puerto, puerto_flota, puertos, proc = cargar()
 hasta = m[m["completo"]]["fecha"].max()
 
 st.sidebar.title("🐟 MarArg")
 st.sidebar.caption("Desembarques de la pesca marítima argentina, 2010-" + f"{hasta:%m/%Y}")
 pagina = st.sidebar.radio("Sección", ["Panorama", "Puertos", "Especies y flotas", "Pronóstico", "Datos y método"])
+st.sidebar.markdown("[**Web de MarArg →**](https://arielgiamportone.github.io/MarArg_Navigating_Data_public/) "
+                    "con catálogo de buques, mapa de esfuerzo e historia 1989-hoy.")
 st.sidebar.markdown("---")
-st.sidebar.caption("Fuentes: MAGyP (2010-2019, datos.gob.ar, CC BY 4.0) y Subsecretaría de Pesca y Acuicultura "
-                   "(2020 en adelante). Proyecto de [Ariel Luján Giamportone](https://arielgiamportone.github.io).")
+st.sidebar.caption("Fuentes: Subsecretaría de Pesca y Acuicultura (2014 en adelante) y MAGyP (total 2010-2013, "
+                   "datos.gob.ar, CC BY 4.0). Proyecto de [Ariel Luján Giamportone](https://arielgiamportone.github.io).")
 
 
 def _despertar_api() -> None:
@@ -106,8 +107,7 @@ if pagina == "Panorama":
     anual = I.anual(m, "total")["Total"]
     c2.metric(f"Año {anual.index[-1]}", t(anual.iloc[-1]))
     c3.metric("Promedio 2010-2019", t(anual.loc[2010:2019].mean()))
-    st.caption(f"Datos hasta {hasta:%m/%Y}. Noviembre y diciembre de 2019 están estimados (el archivo oficial de "
-               "2019 está incompleto).")
+    st.caption(f"Datos hasta {hasta:%m/%Y}. Puertos, especies y flotas desde 2014; el total, desde 2010.")
     fig = px.line(tot.rename("toneladas").reset_index().rename(columns={"index": "mes"}), x="mes",
                   y="toneladas", labels={"mes": "", "toneladas": "toneladas"})
     fig.update_traces(line_color=COLOR, line_width=1.2, name="mensual", showlegend=True)
@@ -144,7 +144,7 @@ elif pagina == "Puertos":
                " · más bajos: " + ", ".join(MESES[k - 1] for k in e["meses_bajos"]))
     st.plotly_chart(px.bar(y.groupby(y.index.year).sum(), labels={"index": "", "value": "toneladas"})
                     .update_traces(marker_color=COLOR).update_layout(showlegend=False), use_container_width=True)
-    conc = I.concentracion_especies(hist, esp_puerto)
+    conc = I.concentracion_especies(esp_puerto)
     c = conc[conc["puerto"] == puerto].sort_values("anio")
     if len(c):
         st.subheader("¿De cuántas especies depende?")
@@ -224,11 +224,11 @@ elif pagina == "Pronóstico":
 else:
     st.title("Datos y método")
     st.markdown(f"""
-- **2010-2019:** desembarques mensuales por puerto, flota y especie del Ministerio de Agricultura, Ganadería y
-  Pesca ([datos.gob.ar]({proc.get('dataset', '')}), CC BY 4.0). El archivo de 2019 está incompleto: noviembre
-  corta a mitad de mes y no hay diciembre; esos dos meses se estiman con el mismo mes de 2018 escalado por la
-  variación enero-octubre (el total anual estimado, 771.554 t, queda a 1,3 % del oficial de 781.336 t).
-- **2020-hoy:** tablas de la Subsecretaría de Pesca y Acuicultura (especie × puerto, especie × mes, puerto × mes,
+- **2010-2013:** solo el total mensual, del Ministerio de Agricultura, Ganadería y Pesca
+  ([datos.gob.ar]({proc.get('dataset', '')}), CC BY 4.0). El desglose por puerto, flota y especie de ese archivo
+  (2010-2019) no se usa: sus totales anuales coinciden con la Subsecretaría, pero las toneladas están cruzadas
+  entre filas (p. ej. 45.000 t de langostino en 2017 frente a 243.000 t en la Subsecretaría).
+- **2014-hoy:** tablas de la Subsecretaría de Pesca y Acuicultura (especie × puerto, especie × mes, puerto × mes,
   flota × mes, puerto × flota y especie × flota), con cifras sujetas a revisión. Cada tabla se comprueba contra
   su fila «Total» al leerla.
 - **Último dato:** {proc.get('ultimo_mes', '')} (el mes en curso se excluye de los cálculos).

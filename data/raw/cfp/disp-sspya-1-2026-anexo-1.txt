@@ -1,0 +1,240 @@
+Especie      Merluza Común (Merluccius hubbsi )                                                                                  ANEXO I
+
+
+ Matricula                    Buque               CITC      Año 2026                                      Titular
+
+   0607      7 DE DICIEMBRE                       0,53237        1.969,8 MAREA OPTIMA S.A.
+   03086     ACRUX                                0,48091        1.779,4 DE ANGELIS Y LOGGHE S.A.
+   01741     ALDEBARAN                            0,03580         132,5 ESTRELLA PATAGONICA S.A.
+   03277     AMERICANO                            0,41084        1.520,1 PESQUERA VERAZ S.A.
+   0175      ANABELLA M                           1,47459        5.456,0 ESTRELLA PATAGONICA S.A.
+   01065     ANDRES JORGE                         1,88645        6.979,9 MARONTI S.A.
+   03278     ANITA                                1,47400        5.453,8 LUIS SOLIMENO E HIJOS S.A.
+   03217     ANTONIA D                            0,33543        1.241,1 SAFA S.A.
+   0877      ANTONINO                             0,46977        1.738,1 AGLIPESCA S.A.
+   02781     API V                                3,18560       11.786,7 IBERCONSA DE ARGENTINA S.A.
+   03081     API VII                              3,72217       13.772,0 IBERCONSA DE ARGENTINA S.A.
+   0215      ARBUMASA XVI                         0,70136        2.595,0 ARBUMASA S.A.
+   02714     ARGENOVA XXII                        0,07607         281,4 ARGENOVA S.A.
+   02713     ARGENOVA XXIII                       0,08693         321,7 ARGENOVA S.A.
+   0142      ARGENTINO                            0,58416        2.161,4 PESQUERA VERAZ S.A.
+   0540      ARRUFO                               0,04284         158,5 LUIS SOLIMENO E HIJOS S.A.
+   0145      ATREVIDO                             1,12632        4.167,4 PESQUERA VERAZ S.A.
+   02635     BAFFETTA                             0,05147         190,4 BAFFETTA S.A.
+   01842     BEAGLE I                             2,32212        8.591,8 NIETOS DE ANTONIO BALDINO S.A.
+   01398     BELVEDERE                            0,12860         475,8 PRINMAR S.A.
+   01095     BORRASCA                             0,03716         137,5 LUIS SOLIMENO E HIJOS S.A.
+
+
+                                                                                                          IF-2026-04573300-APN-DNCYFP#MEC
+
+
+                                                                                                          Página 1 de 7
+01475   BUENA PESCA                   0,36660    1.356,4 PEDRO MOSCUZZA E HIJOS S.A.
+01483   CABO TRES PUNTAS              0,40108    1.484,0 PUNTA TRES S.A.
+02809   CALIZ                         0,02460       91,0 BERTOSA S.A.
+01406   CAMERIGE                      0,58148    2.151,5 PESQUERA MARGARITA S.A.
+0407    CANAL DE BEAGLE               0,37945    1.404,0 CANAL DE BEAGLE S.R.L.
+0176    CAROLINA P                    2,08480    7.713,7 ESTRELLA PATAGONICA S.A.
+0482    CENTAURO 2000                 0,73201    2.708,4 BUENA PROA S.A.
+01420   CERES                         2,71237   10.035,8 GIORNO S.A.
+0910    CIUDAD FELIZ                  0,37744    1.396,5 PESQUERA CARAVON S.A.
+0790    COALSA SEGUNDO                1,81086    6.700,2 NIETOS DE ANTONIO BALDINO S.A.
+0767    COMANDANTE LUIS PIEDRABUENA   0,27002      999,1 COMANDANTE PIEDRABUENA S.R.L.
+0645    CORAJE                        0,01981      73,3 AGROPEZ S.A.
+0177    DESAFIO                       0,61756    2.285,0 CRESTAS S.A.
+029     DON ANTONIO                   0,02114      78,2 LA ESCALERONA S.A.
+0579    DON CAYETANO                  1,22415    4.529,4 PEDRO MOSCUZZA E HIJOS S.A.
+071     DON GAETANO                   0,58784    2.175,0 ROLAR S.A.
+02241   DON JOSE DI BONA              0,02362       87,4 PROA AL SUR S.R.L.
+01884   DON JUAN D'AMBRA              0,54603    2.020,3 EN TRAMITE TITULARIDAD A FAVOR DE ANTONIO BARILLARI S.A.-ORDEN
+                                                         JUDICIAL
+0748    DON MIGUEL I                  0,03450      127,7 LATITUD 38 SUR S.A.
+01183   DON NATALIO                   0,71944    2.661,9 EN TRAMITE TITULARIDAD A FAVOR DE INDUSTRIA PESQUERA LA
+                                                         FLORENTINA S.A.
+0893    DON NICOLA                    0,35556    1.315,6 LUNISA S.A.
+068     DON PEDRO                     1,72625    6.387,1 PEDRO MOSCUZZA E HIJOS S.A.
+01431   DON RAIMUNDO                  0,13590      502,8 DON RAIMUNDO S.R.L.
+01733   DON SANTIAGO                  0,45164    1.671,1 DAULIAS S.A.
+01540   DON TURI                      0,36248    1.341,2 ARI S.A.
+
+
+                                                                                          IF-2026-04573300-APN-DNCYFP#MEC
+
+
+                                                                                          Página 2 de 7
+0912    EL MARISCO I       0,23306     862,3 EL MARISCO S.A.
+0915    EL MARISCO II      1,18573    4.387,2 EL MARISCO S.A.
+03211   ESPARDEL           0,13100     484,7 BRICEL S.A.
+01887   ESTEIRO            0,25655     949,2 BALDIMAR S.A.
+0529    FEIXA              0,49435    1.829,1 PESQUERA MERIDIONAL S.A.
+0969    FLORIDABLANCA      0,39395    1.457,6 DESAFÍO S.A.
+0920    FONSECA            0,58768    2.174,4 FONSECA S.A.
+01458   FRANCO             0,45864    1.697,0 TINOPESCA S.A.
+0904    GALEMAR            0,43589    1.612,8 PEZ LUNA S.A.
+01421   GEMINIS            2,71288   10.037,7 GIORNO S.A.
+0362    GOLFO SAN MATIAS   0,04043     149,6 AGROPEZ S.A.
+03137   GRACIELA I         1,14560    4.238,7 PEDRO MOSCUZZA E HIJOS S.A.
+01538   GRAN CAPITAN       0,23305     862,3 ORTIGIA S.A.
+01386   GURISES            0,16585     613,6 SOLPESCA EXPORTADORA S.A.
+0554    HUAFENG 815        0,13897     514,2 PESQUERA SAN SALVADOR S.R.L.
+01472   HUAFENG 820        0,01701      62,9 MELIMAR S.A.
+01471   HUAFENG 821        0,01701      62,9 MELIMAR S.A.
+01537   HUAFENG 822        0,31124    1.151,6 COSTA CHUBUT S.A.
+01423   IGLU I             0,02056      76,1 FOOD PARTNERS PATAGONIAS.A.
+0927    ITXAS LUR          1,07955    3.994,3 PEDRO MOSCUZZA E HIJOS S.A.
+03071   JOSE AMERICO       0,17756     657,0 PEDRO MOSCUZZA E HIJOS S.A.
+03230   JOSE LUCIANO       0,49180    1.819,7 PELAGIC S.A.
+03138   JOSE MARCELO       0,61279    2.267,3 PEDRO MOSCUZZA E HIJOS S.A.
+0406    JUPITER II         0,39103    1.446,8 VENUS PESQUERA S.R.L.
+01462   KARINA             0,61592    2.278,9 SANT AGOSTINO S.A.
+
+
+                                                                            IF-2026-04573300-APN-DNCYFP#MEC
+
+
+                                                                            Página 3 de 7
+01181   LANZA SECA           0,13927    515,3 LANZAMAR S.A.
+0143    LEAL                 0,17203    636,5 TESORO MARINO S.A.
+03292   LEONILDA             0,03514    130,0 EXPLOTACION PESQUERA DE LA PATAGONIA S.A.
+03287   LITO                 0,25590    946,8 INSOLITO SOCIEDAD ANONIMA
+0546    LUCA MARIO           2,30234   8.518,7 PESCASOL S.A.
+03121   LUCA SANTINO         0,15566    575,9 CENTOMAR S.A.
+0623    LUCIA LUISA          0,03565    131,9 VUOSO HNOS S.R.L.
+03244   LUIGI                0,14750    545,8 LUIS SOLIMENO E HIJOS S.A.
+01556   MADRE DIVINA         0,03554    131,5 VUOSO HNOS. S.R.L.
+02728   MADRE MARGARITA      0,62529   2.313,6 PESQUERA MARGARITA S.A.
+0487    MAR DEL CHUBUT       0,62400   2.308,8 ROMFIOC S.R.L.
+01073   MARBELLA             0,34871   1.290,2 MAR DE MESSINA S.A.
+0352    MARCALA I            0,44772   1.656,6 ANTONIO BALDINO E HIJOS S.A.
+01107   MAREJADA             0,29184   1.079,8 VICARP S.A.
+0360    MARGOT               0,59440   2.199,3 A.B.H. PESQUERA S.A.
+02126   MARIA DEL VALLE      0,01671     61,8 AMATISTA S.A.
+01173   MARIA EUGENIA        0,56639   2.095,6 PEDRO MOSCUZZA E HIJOS S.A.
+02738   MARIA GLORIA         0,72677   2.689,0 VICARP S.A.
+01174   MARIA LILIANA        0,63046   2.332,7 PEDRO MOSCUZZA E HIJOS S.A.
+01002   MARIANELA            0,46489   1.720,1 AGLIANO S.A.
+03293   MARLENE DEL CARMEN   0,17708    655,2 GAAD GROUP S.A.
+0379    MELLINO I            0,47104   1.742,8 A.B.H. PESQUERA S.A. y OTROS
+0378    MELLINO VI           1,00942   3.734,9 ANTONIO BALDINO E HIJOS S.A.
+0318    MERCEA C             1,38383   5.120,2 ALLELOCCIC S.A.
+01089   MESSINA I            0,23594    873,0 GRINFIN S.A.
+
+
+                                                                              IF-2026-04573300-APN-DNCYFP#MEC
+
+
+                                                                              Página 4 de 7
+0542    NAVEGANTES                  1,26431   4.677,9 PESQUERA COMERCIAL S.A.
+0141    NDDANDDU                    0,27197   1.006,3 LUEZ S.A. - LOCATARIO CON TRANSFERENCIA TEMPORAL
+03171   NINA                        0,17756    657,0 PEDRO MOSCUZZA E HIJOS S.A.
+03194   NIÑO JESUS DE PRAGA         0,59222   2.191,2 RITORNO SALLUSTIO Y CICCIOTTI S.A.
+02854   NONO PASCUAL                0,06600    244,2 CANAL DE BEAGLE S.R.L.
+02634   NUEVA NEPTUNIA I            0,04485    165,9 ORION S.R.L.
+03152   NUEVO QUEQUEN               0,00798     29,5 PISCAL S.A.
+01449   NUEVO VIENTO                0,27760   1.027,1 ALLELOCCIC S.A.
+03275   NUNCA TE DETENGAS PACHACA   0,01906     70,5 PESQUERA DEL SUD S.R.L.
+02822   PADRE PIO                   0,21578    798,4 RITORNO SALLUSTIO Y CICCIOTTI S.A.
+03139   PADRINO                     0,05952    220,2 DESEADO FISH S.A.
+0250    PAKU                        0,03716    137,5 LUIS SOLIMENO E HIJOS S.A.
+0557    PAOLA S                     0,33575   1.242,3 TESORO MARINO S.A.
+0747    PENSACOLA I                 0,14810    548,0 FRANGELA S.A.
+01445   PETREL                      0,31128   1.151,7 R. CALVO E HIJOS S.A.
+0975    PONTE CORUXO                0,35524   1.314,4 CALETAS OLI PAU S.A.
+0244    PONTE DE RANDE              2,12402   7.858,9 COSTA MARINA S.A.
+02699   PORTO BELO I                0,02000     74,0 FARO RECALADA S.A.
+0285    PROMAC                      0,33114   1.225,2 LUIS SOLIMENO E HIJOS S.A.
+01822   PUCARA                      0,02000     74,0 PESQUERA PUCARA S.A.
+02630   PUENTE MAYOR                0,66594   2.464,0 ARBUMASA S.A.
+01401   RAFFAELA                    0,12900    477,3 PESQUERA RAFFAELA S.A.
+02703   RASMUS EFFERSOE             0,21635    800,5 LUIS SOLIMENO E HIJOS S.A.
+01120   REPUNTE                     0,29236   1.081,7 SINIESTRADO-TRANSFERENCIA EN TRAMITE
+01568   ROCIO DEL MAR               0,18310    677,5 ROCIO DEL MAR S.A.
+
+
+                                                                                     IF-2026-04573300-APN-DNCYFP#MEC
+
+
+                                                                                     Página 5 de 7
+01900   SAGRADO CORAZON             0,00140       5,2 SINIESTRADO-TRANSFERENCIA APROBADA A FAVOR DEL BUQUE A
+                                                      INGRESAR
+02755   SALVADOR R                  0,42856   1.585,7 URBIPEZ S.A.
+0569    SAN ANDRES APOSTOL          1,24168   4.594,2 FISHING GROUND MDQ S.R.L.
+01022   SAN CAYETANO I              0,03390    125,4 PATAGONIA & CO S.A.
+0763    SAN GENARO                  0,16963    627,6 LE SAUMON S.A.
+02152   SAN JORGE MARTIR            0,81461   3.014,1 PENSAFLOR S.A.
+0289    SAN MATIAS.                 0,33314   1.232,6 PROPESA PRODUCTOS PESQUEROS S.A.
+0367    SAN PASCUAL                 0,09383    347,2 BALDIMAR S.A.
+0974    SANT' ANTONIO               0,10790    399,2 PENSAFLOR S.A.
+01885   SANTA BARBARA               0,55787   2.064,1 EN TRAMITE TITULARIDAD A FAVOR DE ANTONIO BARILLARI S.A.-ORDEN
+                                                      JUDICIAL
+0425    SANT'ANGELO                 0,03187    117,9 FRANCISCO IACONO E HIJOS S.R.L.
+03331   SANTISIMA TRINIDAD          1,00010   3.700,4 MARONTI S.A.
+01567   SFIDA                       0,02000     74,0 ESFIDA S.A.
+02257   SIEMPRE DON JOSE MOSCUZZA   0,17789    658,2 PEDRO MOSCUZZA E HIJOS S.A.
+0494    SIEMPRE SANTA ROSA          0,00926     34,3 AGROPEZ S.A.
+0936    SIRIUS II                   0,85921   3.179,1 EL MARISCO S.A.
+0926    STELLA MARIS I.             1,61072   5.959,7 PEDRO MOSCUZZA E HIJOS S.A.
+02365   TABEIRON TRES               0,02000     74,0 PESQUERA QUARA S.A.
+01541   TESON                       0,14930    552,4 MAREA OPTIMA S.A.
+01219   TOZUDO                      0,43116   1.595,3 TOZUMAR S.A.
+02904   TRABAJAMOS                  0,10868    402,1 DESEADO FISH S.A.
+02821   TRITON I                    0,02678     99,1 ISLA ESCONDIDA S.R.L.
+0377    UR ERTZA                    0,19832    733,8 ARPES S.A.
+0369    V° MARIA INMACULADA         0,09383    347,2 BALDIMAR S.A.
+0479    VENTARRON 1º                1,60381   5.934,1 ATUNERA ARGENTINA S.A.
+
+
+                                                                                       IF-2026-04573300-APN-DNCYFP#MEC
+
+
+                                                                                       Página 6 de 7
+0144    VERAZ           0,17203       636,5 MARVERAZ SRL
+0174    VERDEL          0,15716       581,5 IBERCONSA DE ARGENTINA S.A.
+0541    VIRGEN MARIA    2,14338     7.930,5 LUIS SOLIMENO E HIJOS S.A.
+01476   WIRON IV        0,46784     1.731,0 B/P SAN PABLO S.A.
+03269   YANI G          0,29969     1.108,9 VICARP S.A.
+                       81,50302   301.561,2
+
+
+
+
+                                                                          IF-2026-04573300-APN-DNCYFP#MEC
+
+
+                                                                          Página 7 de 7
+                                                    República Argentina - Poder Ejecutivo Nacional
+
+
+                                                              Hoja Adicional de Firmas
+                                                                       Anexo
+
+Número: IF-2026-04573300-APN-DNCYFP#MEC
+
+                                                                                                     CIUDAD DE BUENOS AIRES
+                                                                                                        Martes 13 de Enero de 2026
+
+Referencia: EX-2026-01501329- -APN-DGDAGYP#MEC_ ANEXO I
+
+
+El documento fue importado por el sistema GEDO con un total de 7 pagina/s.
+
+
+
+
+Digitally signed by GESTION DOCUMENTAL ELECTRONICA - GDE
+Date: 2026.01.13 16:57:47 -03:00
+
+
+Arturo Idoyaga Molina
+Director Nacional
+Dirección Nacional de Coordinación y Fiscalización Pesquera
+Ministerio de Economía
+
+
+
+
+                                                                                                      Digitally signed by GESTION DOCUMENTAL
+                                                                                                      ELECTRONICA - GDE
+                                                                                                      Date: 2026.01.13 16:57:48 -03:00
+

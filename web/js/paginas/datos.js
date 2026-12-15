@@ -1,0 +1,71 @@
+import { esc, num, mes } from "../util.js";
+
+const ARCHIVOS = [
+  ["series.json", "Series mensuales 2010-hoy: total, puertos, especies y flotas"],
+  ["anual.json", "Toneladas por año, 1989-1999 y 2010-hoy"],
+  ["puertos.json", "Fichas de puertos: indicadores, especies, flotas, concentración"],
+  ["especies.json", "Catálogo de especies: nombre científico, código FAO, indicadores, cuota"],
+  ["flotas.json", "Fichas de flotas"],
+  ["buques.json", "Catálogo de buques: cuotas CITC 2026 e identidad y horas AIS"],
+  ["buques_esfuerzo.json", "Horas de pesca aparente por buque y mes"],
+  ["pronostico.json", "Pronóstico vigente y su evaluación"],
+  ["meta.json", "Fechas, fuentes, licencias, versión del modelo y códigos"],
+];
+
+export async function render(main, { meta }) {
+  const repo = meta.repositorio;
+  const raw = repo.replace("github.com", "raw.githubusercontent.com") + "/main";
+  const obs = meta.buques.cuotas.observaciones ?? [];
+  const anio = new Date().getFullYear();
+  main.innerHTML = `
+  <section class="portada"><h1>Datos y método</h1>
+  <p class="bajada">De dónde sale cada número, con qué licencia, cómo se procesa y cómo descargarlo o consultarlo por API.</p></section>
+  <div class="kpis">
+    <div class="kpi"><span class="etq">Datos de desembarques hasta</span><span class="val" style="font-size:1.2rem">${esc(mes(meta.datos_hasta, true))}</span><span class="det">último mes completo publicado</span></div>
+    <div class="kpi"><span class="etq">Web actualizada el</span><span class="val" style="font-size:1.2rem">${esc(meta.generado)}</span><span class="det">se regenera cada mes</span></div>
+    <div class="kpi"><span class="etq">Modelo de pronóstico</span><span class="val" style="font-size:1.2rem">${esc(meta.modelo?.version ?? "—")}</span><span class="det"><a href="${meta.registro_modelos}">registro de modelos</a></span></div>
+  </div>
+  <section class="tarjeta"><h2>Fuentes y licencias</h2>
+  <div class="envoltura"><table><thead><tr><th>Fuente</th><th>Licencia</th></tr></thead><tbody>
+  ${meta.fuentes.map((f) => `<tr><td><a href="${f.url}">${esc(f.nombre)}</a></td><td>${esc(f.licencia)}</td></tr>`).join("")}
+  </tbody></table></div>
+  <p class="nota">Los datos de Global Fishing Watch tienen licencia CC BY-NC 4.0: pueden reutilizarse con atribución y sin fines comerciales.
+  El código de MarArg tiene licencia MIT. En el catálogo de buques solo se muestran los titulares que figuran en la norma oficial de cuotas.</p></section>
+
+  <div class="rejilla r2 seccion">
+  <section class="tarjeta"><h2>Descargas</h2>
+    <p>Los archivos que usa esta web, en JSON:</p>
+    <ul>${ARCHIVOS.map(([a, d]) => `<li><a href="datos/${a}" download>${a}</a> · ${d}</li>`).join("")}
+    ${(meta.grillas ?? []).map((a) => `<li><a href="datos/esfuerzo_${a}.json" download>esfuerzo_${a}.json</a> · grilla de horas de pesca ${a}, celdas de 0,1°</li>`).join("")}</ul>
+    <p>Las tablas procesadas, en Parquet, en el repositorio: <a href="${repo}/tree/main/data/processed">data/processed</a>
+    (por ejemplo <a href="${raw}/data/processed/mensual.parquet">mensual.parquet</a>,
+    <a href="${raw}/data/processed/buques.parquet">buques.parquet</a>,
+    <a href="${raw}/data/processed/cuotas_citc.parquet">cuotas_citc.parquet</a>). Cada ficha y listado tiene además su botón de descarga en CSV.</p>
+  </section>
+  <section class="tarjeta"><h2>API</h2>
+    <p>Pronósticos y catálogo común de códigos en <a href="${meta.api}/docs">${esc(meta.api)}</a>:</p>
+    <ul><li><code>/forecast?serie=puerto-mar-del-plata&amp;h=12</code></li><li><code>/series</code>: las series disponibles</li>
+    <li><code>/catalog?tabla=especies</code>: especies con nombre científico y código FAO</li><li><code>/model-card</code>: evaluación de cada modelo</li></ul>
+    <p class="nota">Servicio gratuito: si estuvo un rato sin uso, la primera respuesta tarda cerca de un minuto.</p>
+  </section>
+  </div>
+
+  <section class="tarjeta seccion"><h2>Cómo se arma</h2>
+  <ol>
+    <li><strong>Descarga.</strong> Cada mes, GitHub Actions baja los archivos oficiales y guarda su huella (SHA-256), tamaño y fecha.</li>
+    <li><strong>Armonización.</strong> Nombres de puertos, flotas, especies y stocks se normalizan a un catálogo común con códigos estables, nombre científico y código Alfa-3 de la FAO. La integración continua reconstruye todo desde los archivos originales y falla si el resultado cambia.</li>
+    <li><strong>Serie histórica.</strong> 1989-1999 viene del Ministerio (datos.gob.ar); desde 2014, de las tablas de la Subsecretaría, que no publica años anteriores. Para 2010-2013 solo se usa el total del Ministerio. De 2000 a 2009 no hay datos abiertos: los huecos se muestran, no se rellenan. El mes en curso se marca como parcial.</li>
+    <li><strong>Buques.</strong> Las cuotas por buque se leen de los anexos de la ${esc(meta.buques.cuotas.norma)} y se controlan contra los totales de cada anexo. La actividad sale de la API de Global Fishing Watch (pesca aparente de buques de bandera argentina en la ZEE). El cruce es ${esc(meta.buques.cruce)}</li>
+    <li><strong>Pronóstico.</strong> Ingenuo estacional, ETS y SARIMA, evaluados con origen móvil y MASE; se elige el mejor por serie y el intervalo del 80 % se calibra si cubría de menos. Los modelos se publican versionados en Hugging Face y se sirven con una API.</li>
+  </ol></section>
+
+  <section class="tarjeta seccion"><h2>Inconsistencias encontradas en las fuentes</h2>
+  <ul><li><strong>Desembarques 2010-2019 del Ministerio (datos.gob.ar).</strong> Los totales anuales son correctos: coinciden con la Subsecretaría en 2014-2018 con menos de 0,02 % de diferencia. Pero las toneladas están cruzadas entre filas: el archivo da 45.000 t de langostino en 2017 (la Subsecretaría, 243.000 t), 102.000 t en General Lavalle en 2015 o 41.000 t de mero en 2018. Por eso el desglose por especie, puerto y flota se toma de la Subsecretaría desde 2014 y de 2010-2013 solo se usa el total. El archivo de 2019 además corta a mitad de noviembre; la Subsecretaría trae el año completo.</li>
+  ${obs.map((o) => `<li><strong>${esc(o.especie)} (anexo ${o.anexo}).</strong> Las toneladas por buque suman ${num(o.suma_filas_t)} t y el total del anexo dice ${num(o.total_declarado_t)} t; los porcentajes sí cierran (${num(o.citc_total_pct, 4)} %). ${esc(o.nota)}</li>`).join("")}</ul></section>
+
+  <section class="tarjeta seccion"><h2>Cómo citar</h2>
+  <p class="cita">Giamportone, A. L. (${anio}). MarArg: desembarques de la pesca marítima argentina (versión ${esc(meta.modelo?.version ?? "")}). ${esc(repo)}
+Fuentes: Ministerio de Agricultura, Ganadería y Pesca (CC BY 4.0); Subsecretaría de Pesca y Acuicultura; ${esc(meta.buques.cuotas.norma)}; Global Fishing Watch (CC BY-NC 4.0).</p>
+  <p class="nota">También en formato <a href="${repo}/blob/main/CITATION.cff">CITATION.cff</a>. Proyecto de Ariel Giamportone, investigador y líder del proyecto, en el marco de Pesqueros en IA.</p></section>`;
+  return "Datos y método";
+}

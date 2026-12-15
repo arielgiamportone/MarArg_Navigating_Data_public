@@ -27,9 +27,8 @@ from . import indicadores as I
 from . import pronostico as P
 
 LIBRERIAS = ("numpy", "pandas", "scipy", "statsmodels", "joblib")
-# Las dos fuentes no clasifican igual las flotas (p. ej. «Rada o ría» pasa de ~300.000 t/año a ~45.000 t en 2020):
-# antes y después de 2020 son series distintas, así que las flotas se modelan solo con datos de la SSPyA.
-DESDE = {"flota": "2020-01-01"}
+# Todas las series por puerto, especie y flota salen de la SSPyA desde 2014; no hace falta recortar ninguna.
+DESDE: dict[str, str] = {}
 
 
 def _agregado_residual(valor: str) -> bool:
@@ -43,7 +42,7 @@ def slug(dimension: str, valor: str) -> str:
 
 
 def serie_modelable(mensual: pd.DataFrame, dimension: str, valor: str) -> pd.Series:
-    """La serie con la que se entrena y se evalúa (las flotas, recortadas a 2020 en adelante)."""
+    """La serie con la que se entrena y se evalúa."""
     y = P.serie(mensual, dimension, valor)
     if dimension in DESDE:
         imp = y.attrs.get("imputados", [])
@@ -184,15 +183,16 @@ flota. Se reentrenan cada mes en GitHub Actions con los datos oficiales y los si
 
 ## Datos
 
-Desembarques en toneladas, 2010-2019 del Ministerio de Agricultura, Ganadería y Pesca (datos.gob.ar, CC BY 4.0) y
-2020 en adelante de la Subsecretaría de Pesca y Acuicultura. Noviembre y diciembre de 2019 no están completos en
-el archivo oficial y se estiman (mismo mes de 2018 escalado por la variación enero-octubre).
+Desembarques en toneladas de la Subsecretaría de Pesca y Acuicultura desde 2014 (puertos, especies y flotas) y, para
+el total 2010-2013, del Ministerio de Agricultura, Ganadería y Pesca (datos.gob.ar, CC BY 4.0). El desglose del
+archivo del Ministerio 2010-2019 no se usa: sus totales anuales son correctos, pero las toneladas están cruzadas
+entre filas.
 
 ## Cómo se elige el modelo
 
 Para cada serie se comparan tres modelos con origen móvil ({version['origenes_evaluacion']} orígenes, horizonte de
-{version['horizonte']} meses; las flotas, solo con datos desde 2020 porque las dos fuentes las clasifican distinto,
-tienen menos orígenes): ingenuo estacional, ETS amortiguado sobre log y SARIMA(1,0,1)(0,1,1)₁₂ sobre log.
+{version['horizonte']} meses; puertos, especies y flotas con datos desde 2014, el total desde 2010): ingenuo
+estacional, ETS amortiguado sobre log y SARIMA(1,0,1)(0,1,1)₁₂ sobre log.
 La métrica es el MASE: por debajo de 1 mejora a «repetir el mismo mes del año anterior». Se publica el de menor
 MASE, **aunque sea el ingenuo**: en {len(catalogo) - gana} de {len(catalogo)} series ningún modelo lo mejora.
 

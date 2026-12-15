@@ -19,19 +19,12 @@ NOMBRES = {"ingenuo_estacional": "Ingenuo estacional (mismo mes del año anterio
 
 
 def serie(mensual: pd.DataFrame, dimension: str, valor: str) -> pd.Series:
-    """Serie mensual de meses completos. El archivo oficial de 2019 corta a mitad de noviembre y no trae
-    diciembre: esos dos meses se estiman como el mismo mes de 2018 escalado por la variación enero-octubre
-    2019/2018, y quedan listados en ``y.attrs["imputados"]``."""
+    """Serie mensual de meses completos, desde el primer mes con dato de la serie. Ya no se imputa nada (2019
+    sale completo de la SSPyA); ``y.attrs["imputados"]`` queda por compatibilidad."""
     m = mensual[(mensual["dimension"] == dimension) & (mensual["valor"] == valor)]
     y = m[m["completo"]].set_index("fecha")["toneladas"]
     y = y.reindex(pd.date_range(m["fecha"].min(), m[m["completo"]]["fecha"].max(), freq="MS"))
-    imputados = []
-    for hueco in (pd.Timestamp("2019-11-01"), pd.Timestamp("2019-12-01")):
-        if hueco in y.index:
-            a19, a18 = y["2019-01":"2019-10"].sum(), y["2018-01":"2018-10"].sum()
-            base = y.get(hueco - pd.DateOffset(years=1), np.nan)
-            y[hueco] = base * (a19 / a18) if a18 > 0 and not pd.isna(base) else 0.0
-            imputados.append(hueco)
+    imputados: list[pd.Timestamp] = []
     y = y.fillna(0.0)  # un mes sin desembarques en un puerto o especie es 0, no un dato faltante
     y.attrs["imputados"] = imputados
     y.name = valor
@@ -207,7 +200,7 @@ def calibrar_intervalo(y: pd.Series, modelo: str, detalle: pd.DataFrame, h: int 
 
     ``detalle`` es el de ``evaluar`` (se usan sus filas de ``modelo``); se le suman ``calentamiento`` orígenes
     anteriores, con al menos ``minimo_corte`` meses de entrenamiento, para tener errores con los que calibrar.
-    Con menos de ``minimo_prueba`` pronósticos evaluados (flotas, con datos solo desde 2020) la comparación es
+    Con menos de ``minimo_prueba`` pronósticos evaluados (series cortas) la comparación es
     ruido y se queda el intervalo del modelo."""
     d = detalle[detalle["modelo"] == modelo].drop(columns=["ase"], errors="ignore")
     if len(d):

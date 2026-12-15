@@ -36,6 +36,7 @@ _PUERTOS = {
     "san clemente del tuyu": ("San Clemente del Tuyú", "Buenos Aires"),
     "san clemente del tuy": ("San Clemente del Tuyú", "Buenos Aires"),
     "puerto de buenos aires": ("Puerto de Buenos Aires", "Buenos Aires"),
+    "buenos aires": ("Puerto de Buenos Aires", "Buenos Aires"),  # 1989-1999, provincia «CABA»
     "san antonio este": ("San Antonio Este", "Río Negro"),
     "san antonio oeste": ("San Antonio Oeste", "Río Negro"),
     "punta colorada": ("Punta Colorada", "Río Negro"),
@@ -44,12 +45,14 @@ _PUERTOS = {
     "comodoro rivadavia": ("Comodoro Rivadavia", "Chubut"),
     "puerto madryn": ("Puerto Madryn", "Chubut"),
     "pto madryn": ("Puerto Madryn", "Chubut"),
+    "pto madyn": ("Puerto Madryn", "Chubut"),  # errata en las tablas SSPyA 2014-2019
     "rawson": ("Rawson", "Chubut"),
     "caleta olivia / paula": ("Caleta Olivia / Paula", "Santa Cruz"),
     "caleta paula": ("Caleta Olivia / Paula", "Santa Cruz"),
     "puerto deseado": ("Puerto Deseado", "Santa Cruz"),
     "pto deseado": ("Puerto Deseado", "Santa Cruz"),
     "punta quilla": ("Punta Quilla", "Santa Cruz"),
+    "santa cruz": ("Puerto Santa Cruz", "Santa Cruz"),  # 1989-1999; desde 2010 se informa Punta Quilla
     "san julian": ("San Julián", "Santa Cruz"),
     "ushuaia": ("Ushuaia", "Tierra del Fuego"),
     "almanza": ("Almanza", "Tierra del Fuego"),
@@ -84,6 +87,9 @@ _FLOTAS = {
     "tramperos": ("Congeladores", "Tramperos"),
     "trampas": ("Congeladores", "Tramperos"),
     "surimeros": ("Congeladores", "Surimeros"),
+    "de altura": ("Fresqueros", "Altura"),  # 1989-1999
+    "poteros charteados": ("Congeladores", "Poteros charteados"),  # 1989-1999: buques extranjeros fletados
+    "otros": ("Otros", "Otros"),
 }
 
 
@@ -99,20 +105,27 @@ def flota(nombre: str) -> tuple[str, str]:
 # Las variantes por stock se unen en la especie y el stock queda aparte.
 _STOCKS = [
     (r"^merluza hubbsi (.+)$", "Merluza hubbsi"),
-    (r"^anchoita (al (norte|sur) del 41)$", "Anchoíta"),
+    (r"^anchoita (al (norte|sur) del 41|[ns]41)$", "Anchoíta"),
     (r"^anchoa (al (norte|sur) del 41)$", "Anchoíta"),
-    (r"^caballa (al (norte|sur) del 39)$", "Caballa"),
+    (r"^caballa (al (norte|sur) del 39|[ns]39)$", "Caballa"),
 ]
 _STOCK = {
     "s 41": "Sur del 41", "al sur del 41": "Sur del 41", "n 41 zcpau": "Norte del 41 (ZCPAU)",
     "al norte del 41 zeea": "Norte del 41 (ZEEA)", "al norte del 41": "Norte del 41",
     "golfo san matias": "Golfo San Matías", "al sur del 39": "Sur del 39", "al norte del 39": "Norte del 39",
+    # 1989-1999
+    "s41": "Sur del 41", "n41": "Norte del 41", "n41 zeea": "Norte del 41 (ZEEA)", "gsm": "Golfo San Matías",
+    "s39": "Sur del 39", "n39": "Norte del 39",
+    # SSPyA 2014-2019 (CTMFM: la zona común con Uruguay, la misma que la ZCPAU)
+    "n 41 zeea": "Norte del 41 (ZEEA)", "n 41 ctmfm": "Norte del 41 (ZCPAU)",
 }
 _ESPECIES = {
     "almejas nep": "Almejas nep", "anchoita": "Anchoíta", "atun barrilete": "Atún barrilete",
     "atunes nep": "Atunes nep", "bathyraja": "Rayas nep", "brotola": "Brótola", "calamar martialia":
     "Calamar Martialia", "calamar patagonico": "Calamar patagónico", "camaron": "Camarón",
-    "castaneta": "Castañeta", "cazon": "Cazón", "mejillon": "Mejillón", "otros crustaceos":
+    "castaneta": "Castañeta", "castata": "Castañeta", "castaeta": "Castañeta", "centollon": "Centollón",
+    "tiburonbacota": "Tiburón bacota", "tiburon pintarroja": "Tiburón pintaroja", "cazon": "Cazón",
+    "mejillon": "Mejillón", "otros crustaceos":
     "Otras especies de crustáceos", "otras especies de crustac": "Otras especies de crustáceos",
     "otros moluscos": "Otras especies de moluscos", "otras especies de molusco": "Otras especies de moluscos",
     "otras - algas etc": "Otras (algas, etc.)", "pampanito / papafigo": "Pampanito", "pez angel": "Pez ángel",
@@ -135,5 +148,9 @@ def especie(nombre: str) -> tuple[str, str]:
             return canon, _STOCK.get(m.group(1), m.group(1))
     if k in _ESPECIES:
         return _ESPECIES[k], ""
+    m = re.match(r"tibur(?:n|on)? (.+)$", k)  # «Tiburn», «Tibur?», «Tiburón»: la tilde perdida en las tablas viejas
+    if m:
+        resto = _ESPECIES.get(f"tiburon {m.group(1)}", f"Tiburón {m.group(1)}")
+        return resto, ""
     # Por defecto: el nombre tal como viene, con mayúscula inicial (las tildes las conserva la fuente).
     return str(nombre).strip()[0].upper() + str(nombre).strip()[1:], ""

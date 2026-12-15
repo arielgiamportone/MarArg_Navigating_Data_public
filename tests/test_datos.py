@@ -25,6 +25,29 @@ def test_series_por_dimension_suman_el_total():
 def test_meses_incompletos_marcados():
     m = pd.read_parquet(P / "mensual.parquet")
     incompletos = set(m.loc[~m["completo"], "fecha"].dt.strftime("%Y-%m"))
-    assert "2019-11" in incompletos
-    assert len(incompletos) <= 2  # noviembre de 2019 y, como mucho, el mes en curso
-    assert not (m["fecha"].dt.strftime("%Y-%m") == "2019-12").any()  # diciembre de 2019 no existe en la fuente
+    assert len(incompletos) <= 1  # como mucho, el mes en curso (2019 sale completo de la SSPyA)
+
+
+def test_desglose_desde_2014_y_total_desde_2010():
+    """El desglose del MAGyP 2010-2019 está cruzado entre filas: puerto, especie y flota salen de la SSPyA desde
+    2014; el total 2010-2013, del MAGyP, cuyos totales anuales sí coinciden con la SSPyA."""
+    m = pd.read_parquet(P / "mensual.parquet")
+    primero = m.groupby("dimension")["fecha"].min().dt.strftime("%Y-%m")
+    assert primero["total"] == "2010-01" and (primero[["puerto", "especie", "flota"]] == "2014-01").all()
+    e = m[(m["dimension"] == "especie") & (m["fecha"].dt.year == 2017)].groupby("valor")["toneladas"].sum()
+    assert e["Langostino"] > 200_000 and e["Merluza hubbsi"] > 250_000  # en el archivo del MAGyP: ~45.000 y ~57.000
+    h = pd.read_parquet(P / "desembarques_2010_2019.parquet")
+    magyp = h[h["fecha"].dt.year.between(2014, 2018)].groupby(h["fecha"].dt.year)["toneladas"].sum()
+    t = m[m["dimension"] == "total"].groupby(m["fecha"].dt.year)["toneladas"].sum().loc[2014:2018]
+    assert ((magyp - t).abs() / t).max() < 0.001
+
+
+def test_historico_1989_1999_y_serie_anual():
+    d = P
+    a = pd.read_parquet(d / "anual.parquet")
+    t = a[a["dimension"] == "total"].set_index("anio")
+    assert t.loc[1997, "toneladas"] == pytest.approx(1341896, rel=1e-4)  # el máximo histórico
+    assert not set(range(2000, 2010)) & set(t.index)  # el hueco 2000-2009 queda explícito
+    assert t.loc[2019, "completo"] and t.loc[2019, "toneladas"] == pytest.approx(781305, rel=1e-3)
+    h = pd.read_parquet(d / "desembarques_1989_1999.parquet")
+    assert h["fecha"].dt.year.between(1989, 1999).all() and (h["toneladas"] >= 0).all()

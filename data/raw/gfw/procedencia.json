@@ -1,0 +1,9 @@
+{
+ "descargado": "2026-12-15",
+ "api": "https://gateway.api.globalfishingwatch.org/v3",
+ "region_zee": {
+  "dataset": "public-eez-areas",
+  "id": 8466
+ },
+ "licencia": "Global Fishing Watch, CC BY-NC 4.0 (https://globalfishingwatch.org)"
+}

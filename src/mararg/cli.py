@@ -3,6 +3,8 @@
     mararg datos       descarga y reconstruye los conjuntos de datos
     mararg entrenar    entrena y empaqueta los modelos para el registro (Hugging Face Hub)
     mararg monitoreo   guarda la emisión del mes y la compara con lo ya observado
+    mararg buques      catálogo de buques: cuotas (CITC) y actividad AIS de Global Fishing Watch
+    mararg web         exporta los datos a JSON para la web estática (web/datos)
 """
 from __future__ import annotations
 
@@ -30,7 +32,37 @@ def main(argv: list[str] | None = None) -> None:
     mo.add_argument("--datos", type=Path, default=Path("data/processed"))
     mo.add_argument("--modelo", type=Path, default=Path("build/modelo"))
     mo.add_argument("--carpeta", type=Path, default=Path("data/monitoreo"))
+    b = sub.add_parser("buques", help="catálogo de buques (cuotas del régimen federal + Global Fishing Watch)")
+    b.add_argument("--raw", type=Path, default=Path("data/raw"))
+    b.add_argument("--salida", type=Path, default=Path("data/processed"))
+    b.add_argument("--sin-descarga", action="store_true",
+                   help="no consulta Global Fishing Watch; usa lo que ya está en --raw/gfw")
+    w = sub.add_parser("web", help="exporta los datos a JSON para la web estática")
+    w.add_argument("--datos", type=Path, default=Path("data/processed"))
+    w.add_argument("--salida", type=Path, default=Path("web/datos"))
+    w.add_argument("--modelo", type=Path, default=Path("build/modelo"),
+                   help="carpeta de «mararg entrenar»; si no existe, el pronóstico se baja del registro")
+    w.add_argument("--monitoreo", type=Path, default=Path("data/monitoreo"))
     a = p.parse_args(argv)
+    if a.orden == "web":
+        from .web import exportar
+        t = exportar(a.datos, a.salida, a.modelo, a.monitoreo)
+        print("\n".join(f"{k:28s} {v / 1024:8.1f} KB" for k, v in t.items()))
+    if a.orden == "buques":
+        import os
+
+        from . import buques, gfw
+        if not a.sin_descarga:
+            if os.environ.get("GFW_API_KEY"):
+                c = buques.cuotas(a.raw / "cfp")
+                gfw.descargar(a.raw, buscar_nombres=c["buque"].tolist())
+            else:
+                print("Sin GFW_API_KEY: se usa la actividad AIS ya descargada")
+        r = buques.construir(a.raw, a.salida)
+        cat = r["buques"]
+        con = cat[cat["fuente"] == "CITC"]
+        print(f"Catálogo: {len(cat)} buques; {len(con)} con cuota, {con['vesselId'].notna().sum()} de ellos con "
+              f"actividad AIS.")
     if a.orden == "entrenar":
         import pandas as pd
 
@@ -55,7 +87,7 @@ def main(argv: list[str] | None = None) -> None:
             descargar_todo(a.raw, refrescar_desde=a.refrescar_desde)
         res = construir(a.raw, a.salida)
         m = res["mensual"]
-        print(f"Listo: {len(res['historico'])} filas 2010-2019, series mensuales hasta {m['fecha'].max():%Y-%m}.")
+        print(f"Listo: series mensuales hasta {m['fecha'].max():%Y-%m} (desglose desde 2014, total desde 2010).")
 
 
 if __name__ == "__main__":

@@ -39,12 +39,11 @@ def hhi(partes: pd.Series) -> float:
     return float(10_000 * (w**2).sum())
 
 
-def concentracion_especies(hist: pd.DataFrame, especie_puerto: pd.DataFrame) -> pd.DataFrame:
-    """HHI por especie y especie principal de cada puerto y año. 2010-2019 sale del cruce completo; desde 2020,
-    de la tabla especie × puerto de la SSPyA, que solo detalla los puertos principales."""
-    h = hist.assign(anio=hist["fecha"].dt.year).groupby(["anio", "puerto", "especie"])["toneladas"].sum()
-    r = especie_puerto.groupby(["anio", "puerto", "especie"])["toneladas"].sum()
-    x = pd.concat([h, r])
+def concentracion_especies(especie_puerto: pd.DataFrame) -> pd.DataFrame:
+    """HHI por especie y especie principal de cada puerto y año, de la tabla especie × puerto de la SSPyA (2014 en
+    adelante; solo detalla los puertos principales). El cruce del MAGyP 2010-2019 no se usa: sus toneladas están
+    cruzadas entre filas."""
+    x = especie_puerto.groupby(["anio", "puerto", "especie"])["toneladas"].sum()
     filas = []
     for (anio, puerto), s in x.groupby(level=[0, 1]):
         s = s.droplevel([0, 1])

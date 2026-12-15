@@ -1,5 +1,5 @@
 {
- "descargado": "2026-12-13",
+ "descargado": "2026-12-15",
  "dataset": "https://datos.gob.ar/dataset/agroindustria-pesca---desembarques-capturas-maritimas",
  "archivos": [
   {
@@ -13,6 +13,229 @@
    "url": "https://datos.magyp.gob.ar/dataset/e2f12522-4dea-495e-877a-b6d2737ae6bf/resource/77a15b4a-71e1-4b81-9732-ae0b6863c8cc/download/captura-puerto-flota-2019.csv",
    "sha256": "c7cbb937448f2ffc6ae46f3b23492edc8b95678d1fbb04cf095887d4c6448ccd",
    "bytes": 402401
+  },
+  {
+   "archivo": "pesca-captura-1989-1999.csv.gz",
+   "url": "https://datos.magyp.gob.ar/dataset/e2f12522-4dea-495e-877a-b6d2737ae6bf/resource/57ba6d88-3a19-4291-9d6b-272eea1eed0a/download/pesca-captura-1989-1999.csv",
+   "sha256": "4a3d788a0d5e810c38c9dfd0c82922bb4b5524717443166175dc7065b9fdbc9f",
+   "bytes": 27711115,
+   "nota": "guardado con gzip; sha256 y bytes del CSV sin comprimir"
+  },
+  {
+   "archivo": "especie_puerto_2014.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_puerto_2014",
+   "sha256": "81224247739c22161213f79a1934a2c2de078b4dc02a49c4268cbaa4e20bee77",
+   "bytes": 56765
+  },
+  {
+   "archivo": "especie_mes_2014.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_mes_2014",
+   "sha256": "05d4d19f25272cb2c585c2335554f40034adb2e803cee6ee14e58a2d6af97981",
+   "bytes": 56472
+  },
+  {
+   "archivo": "especie_flota_2014.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_flota_2014",
+   "sha256": "8c56142c51b53be594117ef311165727b6ae80803f124730ead2af629dac4e24",
+   "bytes": 50601
+  },
+  {
+   "archivo": "puerto_mes_2014.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_mes_2014",
+   "sha256": "c156e7a3637c49e0553a29e7217ad277e9a3a61da6d4e0e81ba72fc67e0473aa",
+   "bytes": 36726
+  },
+  {
+   "archivo": "puerto_flota_2014.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_flota_2014",
+   "sha256": "e12443e163813ac5e5bddf9f754da412ef6abbf90087e66cfa023b643d3ae966",
+   "bytes": 34374
+  },
+  {
+   "archivo": "flota_mes_2014.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=flota_mes_2014",
+   "sha256": "1dd9b18dfa734c2e3b1ab74842e1e9d60696be422e235e145c0230555f6db22c",
+   "bytes": 29572
+  },
+  {
+   "archivo": "especie_puerto_2015.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_puerto_2015",
+   "sha256": "3652902d703c99d678590d1fdd7c473ffb2e62d024ff42f26b7900e8753b6a40",
+   "bytes": 56764
+  },
+  {
+   "archivo": "especie_mes_2015.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_mes_2015",
+   "sha256": "a7b727f3f45cbdc6bb04eb56676f59edf2411ce715ead667cda5bedd5fc6ec1f",
+   "bytes": 56447
+  },
+  {
+   "archivo": "especie_flota_2015.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_flota_2015",
+   "sha256": "a970cf8f8997bed5214a35b19619b532ede796f42a12babae646cfc101e1c5d1",
+   "bytes": 50622
+  },
+  {
+   "archivo": "puerto_mes_2015.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_mes_2015",
+   "sha256": "6c458a18baa2d179958391d1d7ddff297abe90ed5c99f23f20c0a99294285fc6",
+   "bytes": 35369
+  },
+  {
+   "archivo": "puerto_flota_2015.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_flota_2015",
+   "sha256": "1293eda790c335a2dd53afe5eb8a13c01eead5bdd16fd7fca1febea7aa77c17e",
+   "bytes": 33316
+  },
+  {
+   "archivo": "flota_mes_2015.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=flota_mes_2015",
+   "sha256": "aeb32c2403085abe06f787ac4686f5ebce718e97c7a53adcf13f83b30de27e37",
+   "bytes": 29568
+  },
+  {
+   "archivo": "especie_puerto_2016.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_puerto_2016",
+   "sha256": "9ae5f05bc62576c821f26ce7038d0ae7b70f32a704166a07a0b29802001f2112",
+   "bytes": 56414
+  },
+  {
+   "archivo": "especie_mes_2016.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_mes_2016",
+   "sha256": "c1a87b8ec8f9a61711667042cafcefaa651cd6cc3675ae1f3bcc8e6eba114dcc",
+   "bytes": 56033
+  },
+  {
+   "archivo": "especie_flota_2016.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_flota_2016",
+   "sha256": "b60e73ff5e24963cecd61a2d3c183cf061c7ce571477249fe23a23405541a168",
+   "bytes": 50235
+  },
+  {
+   "archivo": "puerto_mes_2016.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_mes_2016",
+   "sha256": "90fd16a9764030b960a968f00eda4dab2a9518d3d513c1bdd77e7dedf056fbe9",
+   "bytes": 35689
+  },
+  {
+   "archivo": "puerto_flota_2016.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_flota_2016",
+   "sha256": "8891b00ef0ca7c94736be5c480a73954c7a609dd4cbf4c69c128e20d7555fa17",
+   "bytes": 33469
+  },
+  {
+   "archivo": "flota_mes_2016.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=flota_mes_2016",
+   "sha256": "77391ccfdbce80a6f8e58f57572bb5d57d501f5133a8d07e56afd0f3939a4140",
+   "bytes": 29513
+  },
+  {
+   "archivo": "especie_puerto_2017.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_puerto_2017",
+   "sha256": "36db3a8c0e94f574e7bc3300a5924c902116ec6d41c97f6ee7cb184755b623b2",
+   "bytes": 56002
+  },
+  {
+   "archivo": "especie_mes_2017.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_mes_2017",
+   "sha256": "96e78db3a17d719bc869f6953404debaf99911940e3831b7b1601b71d4e0ff3d",
+   "bytes": 55230
+  },
+  {
+   "archivo": "especie_flota_2017.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_flota_2017",
+   "sha256": "800103fe5e5816b959092b696f5a03772c8eec0280465c85b7cef0e75ca8dd1f",
+   "bytes": 49614
+  },
+  {
+   "archivo": "puerto_mes_2017.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_mes_2017",
+   "sha256": "056e45cc1e1e24325b5f6891f1154a1ec5d9a957b6ff5e0136e2e77338a971bd",
+   "bytes": 35626
+  },
+  {
+   "archivo": "puerto_flota_2017.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_flota_2017",
+   "sha256": "0f58ad3be4bbc552e82328a368897a1e8ece34c8d4c9419d2266326a9bd9a958",
+   "bytes": 33498
+  },
+  {
+   "archivo": "flota_mes_2017.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=flota_mes_2017",
+   "sha256": "dbfd146d85e321bf56f67c2289d77990d238c6e558fc8acda665a820d83e4c03",
+   "bytes": 29528
+  },
+  {
+   "archivo": "especie_puerto_2018.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_puerto_2018",
+   "sha256": "2363cb9ee92139b9ddc39822ea7cb3184d5eb0bf90be3647c9dceffbd322ed67",
+   "bytes": 57231
+  },
+  {
+   "archivo": "especie_mes_2018.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_mes_2018",
+   "sha256": "ef9254bc64cbcb182f8c8b7a586e85314b8ab7f3fe34e053173be7c7aa6ef236",
+   "bytes": 56786
+  },
+  {
+   "archivo": "especie_flota_2018.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_flota_2018",
+   "sha256": "e3da1f2b34c8a7ffccef0b678c9e19c5da28c27a00bfbf7544d9044f34f2c765",
+   "bytes": 50898
+  },
+  {
+   "archivo": "puerto_mes_2018.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_mes_2018",
+   "sha256": "0f784fc21d9add3599af6df614695cb20a33df9f1c4a634892396522cfde8c97",
+   "bytes": 36098
+  },
+  {
+   "archivo": "puerto_flota_2018.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_flota_2018",
+   "sha256": "b6143c57e485226c7a2c491860a0cb218d5162f30e486f18fbb8b004d8ddc735",
+   "bytes": 33825
+  },
+  {
+   "archivo": "flota_mes_2018.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=flota_mes_2018",
+   "sha256": "f8ffeebc673f57c3a6977d6ef85de3ae47274949778396c9a6c701409b9a0df7",
+   "bytes": 29521
+  },
+  {
+   "archivo": "especie_puerto_2019.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_puerto_2019",
+   "sha256": "f809bb1c976a460d2d8d07c7a8cc8458e6d42ea19e1b446bbe2db6aca2acaa5d",
+   "bytes": 60030
+  },
+  {
+   "archivo": "especie_mes_2019.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_mes_2019",
+   "sha256": "e27864589469a250573f28b8409649720c23387cb4a7d75af33609c22ac46536",
+   "bytes": 59600
+  },
+  {
+   "archivo": "especie_flota_2019.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=especie_flota_2019",
+   "sha256": "3e5c325d186643be33254b21c14a4d8954e8a3d87593f1814e9fbf64fd321369",
+   "bytes": 53185
+  },
+  {
+   "archivo": "puerto_mes_2019.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_mes_2019",
+   "sha256": "1d77073d38327ef803f23bc8dd5b47a2d2f744f6b3fa3e9db15dfbd8d7d38da7",
+   "bytes": 35680
+  },
+  {
+   "archivo": "puerto_flota_2019.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=puerto_flota_2019",
+   "sha256": "aba7559cb932e8775be59993810412973438b30357bcbaee311b9abc9e875c0e",
+   "bytes": 33553
+  },
+  {
+   "archivo": "flota_mes_2019.html",
+   "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla=flota_mes_2019",
+   "sha256": "420b9ec5692997648394a4c7db0be159de9fca7b8692c6fe6cd25dd0646e8a11",
+   "bytes": 29540
   },
   {
    "archivo": "especie_puerto_2020.html",
