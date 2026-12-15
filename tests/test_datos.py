@@ -28,3 +28,14 @@ def test_meses_incompletos_marcados():
     assert "2019-11" in incompletos
     assert len(incompletos) <= 2  # noviembre de 2019 y, como mucho, el mes en curso
     assert not (m["fecha"].dt.strftime("%Y-%m") == "2019-12").any()  # diciembre de 2019 no existe en la fuente
+
+
+def test_historico_1989_1999_y_serie_anual():
+    d = P
+    a = pd.read_parquet(d / "anual.parquet")
+    t = a[a["dimension"] == "total"].set_index("anio")
+    assert t.loc[1997, "toneladas"] == pytest.approx(1341896, rel=1e-4)  # el máximo histórico
+    assert not set(range(2000, 2010)) & set(t.index)  # el hueco 2000-2009 queda explícito
+    assert not t.loc[2019, "completo"]  # el archivo oficial de 2019 está incompleto
+    h = pd.read_parquet(d / "desembarques_1989_1999.parquet")
+    assert h["fecha"].dt.year.between(1989, 1999).all() and (h["toneladas"] >= 0).all()

@@ -1,0 +1,36 @@
+{
+ "cuotas": {
+  "norma": "Disposición SSPyA 1/2026",
+  "url": "https://www.argentina.gob.ar/normativa/nacional/norma-422675/texto",
+  "anio": 2026,
+  "anexos": {
+   "1": "Merluza hubbsi",
+   "2": "Merluza de cola",
+   "3": "Merluza negra",
+   "4": "Polaca",
+   "5": "Vieira patagónica"
+  },
+  "observaciones": [
+   {
+    "anexo": 2,
+    "especie": "Merluza de cola",
+    "suma_filas_t": 12155.0,
+    "total_declarado_t": 57545.0,
+    "citc_total_pct": 81.0306,
+    "t_por_punto_filas": 150.0,
+    "t_por_punto_total": 710.2,
+    "nota": "Las toneladas por buque no suman el total del propio anexo; los porcentajes sí. Se publican las cifras por buque tal como figuran."
+   }
+  ]
+ },
+ "gfw": {
+  "descargado": "2026-12-15",
+  "api": "https://gateway.api.globalfishingwatch.org/v3",
+  "region_zee": {
+   "dataset": "public-eez-areas",
+   "id": 8466
+  },
+  "licencia": "Global Fishing Watch, CC BY-NC 4.0 (https://globalfishingwatch.org)"
+ },
+ "cruce": "por nombre del buque normalizado (y el corte de 20 caracteres del AIS); si no, por el MMSI que el buscador de GFW asocia al nombre con bandera argentina. Una identidad AIS no se asigna a dos matrículas."
+}

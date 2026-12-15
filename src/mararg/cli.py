@@ -3,6 +3,7 @@
     mararg datos       descarga y reconstruye los conjuntos de datos
     mararg entrenar    entrena y empaqueta los modelos para el registro (Hugging Face Hub)
     mararg monitoreo   guarda la emisión del mes y la compara con lo ya observado
+    mararg buques      catálogo de buques: cuotas (CITC) y actividad AIS de Global Fishing Watch
 """
 from __future__ import annotations
 
@@ -30,7 +31,27 @@ def main(argv: list[str] | None = None) -> None:
     mo.add_argument("--datos", type=Path, default=Path("data/processed"))
     mo.add_argument("--modelo", type=Path, default=Path("build/modelo"))
     mo.add_argument("--carpeta", type=Path, default=Path("data/monitoreo"))
+    b = sub.add_parser("buques", help="catálogo de buques (cuotas del régimen federal + Global Fishing Watch)")
+    b.add_argument("--raw", type=Path, default=Path("data/raw"))
+    b.add_argument("--salida", type=Path, default=Path("data/processed"))
+    b.add_argument("--sin-descarga", action="store_true",
+                   help="no consulta Global Fishing Watch; usa lo que ya está en --raw/gfw")
     a = p.parse_args(argv)
+    if a.orden == "buques":
+        import os
+
+        from . import buques, gfw
+        if not a.sin_descarga:
+            if os.environ.get("GFW_API_KEY"):
+                c = buques.cuotas(a.raw / "cfp")
+                gfw.descargar(a.raw, buscar_nombres=c["buque"].tolist())
+            else:
+                print("Sin GFW_API_KEY: se usa la actividad AIS ya descargada")
+        r = buques.construir(a.raw, a.salida)
+        cat = r["buques"]
+        con = cat[cat["fuente"] == "CITC"]
+        print(f"Catálogo: {len(cat)} buques; {len(con)} con cuota, {con['vesselId'].notna().sum()} de ellos con "
+              f"actividad AIS.")
     if a.orden == "entrenar":
         import pandas as pd
 
