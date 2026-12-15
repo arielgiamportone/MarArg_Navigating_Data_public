@@ -3,9 +3,13 @@
 Salidas en ``data/processed``:
 
 - ``desembarques_1989_1999.parquet``: lo mismo para 1989-1999 (MAGyP; el MAGyP no publica 2000-2009).
-- ``desembarques_2010_2019.parquet``: mensual por puerto × flota × especie (toneladas).
-- ``sspya_<cruce>.parquet``: las tablas de la SSPyA 2020 en adelante, en formato largo.
-- ``mensual.parquet``: series mensuales 2010-hoy por puerto, especie, flota y total, uniendo las dos fuentes.
+- ``desembarques_2010_2019.parquet``: el archivo del MAGyP 2010-2019 tal como viene, normalizado. **Su desglose por
+  puerto, flota y especie no es confiable**: los totales anuales coinciden con la SSPyA (2014-2018, diferencia menor
+  al 0,02 %), pero las toneladas están cruzadas entre filas (p. ej. 45.000 t de langostino en 2017 frente a 243.000
+  t en la SSPyA, o 102.000 t en General Lavalle en 2015). Solo se usa para el total 2010-2013 y las coordenadas.
+- ``sspya_<cruce>.parquet``: las tablas de la SSPyA 2014 en adelante (no publica años anteriores), en formato largo.
+- ``mensual.parquet``: series mensuales por puerto, especie y flota desde 2014 (SSPyA) y total desde 2010 (MAGyP
+  hasta 2013, SSPyA desde 2014).
 - ``anual.parquet``: toneladas por año 1989-1999 y 2010-hoy por puerto, especie, flota y total, con el hueco
   2000-2009 explícito (el año en curso queda marcado como incompleto).
 - ``puertos.csv``: puertos con provincia y coordenadas.
@@ -24,7 +28,7 @@ from . import normalizar as nz
 from .sspya import MESES, leer
 
 _MES = {m: i + 1 for i, m in enumerate(MESES)}
-INCOMPLETOS_2019 = [pd.Timestamp("2019-11-01")]
+DESDE_SSPYA = pd.Timestamp("2014-01-01")
 
 
 def historico(raw: Path) -> pd.DataFrame:
@@ -79,8 +83,8 @@ _CATEGORIA_8999 = {"PEZ": "Peces", "OTROPEZ": "Peces", "MOLU": "Moluscos", "OTRO
 
 
 def anual(h8999: pd.DataFrame, m: pd.DataFrame) -> pd.DataFrame:
-    """Toneladas por año y dimensión. 2010-hoy sale de ``mensual``; ``completo`` es falso si al año le falta algún
-    mes completo: 2019 (el archivo oficial corta a mitad de noviembre) y el año en curso."""
+    """Toneladas por año y dimensión. 2010-hoy sale de ``mensual`` (el desglose, desde 2014); ``completo`` es falso
+    si al año le falta algún mes completo (el año en curso)."""
     partes = []
     for dim in ("puerto", "especie", "flota"):
         x = h8999.groupby([h8999["fecha"].dt.year.rename("anio"), dim], as_index=False)["toneladas"].sum()
@@ -90,7 +94,7 @@ def anual(h8999: pd.DataFrame, m: pd.DataFrame) -> pd.DataFrame:
     viejo = pd.concat(partes, ignore_index=True).assign(fuente="MAGyP 1989-1999", completo=True)
     nuevo = m.assign(anio=m["fecha"].dt.year).groupby(["dimension", "valor", "anio", "fuente"], as_index=False)
     nuevo = nuevo.agg(toneladas=("toneladas", "sum"), meses=("completo", "sum"))
-    nuevo["completo"] = nuevo["meses"] == 12  # 2019 (archivo oficial incompleto) y el año en curso quedan en falso
+    nuevo["completo"] = nuevo["meses"] == 12  # el año en curso queda en falso
     a = pd.concat([viejo, nuevo.drop(columns="meses")], ignore_index=True)
     return a[["anio", "dimension", "valor", "toneladas", "fuente", "completo"]].sort_values(
         ["dimension", "valor", "anio"]).reset_index(drop=True)
@@ -99,7 +103,7 @@ def anual(h8999: pd.DataFrame, m: pd.DataFrame) -> pd.DataFrame:
 def sspya(raw: Path) -> tuple[dict[str, pd.DataFrame], list[dict]]:
     tablas: dict[str, list[pd.DataFrame]] = {}
     meta = []
-    for f in sorted(glob.glob(str(raw / "*_20[2-9][0-9].html"))):
+    for f in sorted(glob.glob(str(raw / "*_20[1-9][0-9].html"))):
         nombre = Path(f).stem
         cruce, anio = nombre.rsplit("_", 1)
         t = leer(Path(f).read_text(encoding="latin-1"), cruce, int(anio))
@@ -138,23 +142,21 @@ def _normalizar_sspya(cruce: str, d: pd.DataFrame) -> pd.DataFrame:
 
 def mensual(hist: pd.DataFrame, ss: dict[str, pd.DataFrame], corte: pd.Timestamp) -> pd.DataFrame:
     """Series mensuales largas: (fecha, dimension, valor, toneladas, fuente, completo), dimensión ∈
-    total/puerto/especie/flota. ``completo`` es falso en el mes en curso (la SSPyA publica hasta el día de corte).
-    El archivo oficial de 2019 corta a mitad de noviembre (94 registros frente a ~300 de un mes normal) y no trae
-    diciembre: noviembre queda como incompleto y diciembre no existe. Aquí no se rellena nada."""
+    total/puerto/especie/flota. Puerto, especie y flota salen solo de la SSPyA (2014 en adelante); el total, del
+    MAGyP para 2010-2013 y de la SSPyA desde 2014. ``completo`` es falso en el mes en curso (la SSPyA publica hasta
+    el día de corte)."""
     partes = []
     for dim, cruce in (("puerto", "puerto_mes"), ("especie", "especie_mes"), ("flota", "flota_mes")):
-        h = hist.groupby(["fecha", dim], as_index=False)["toneladas"].sum()
-        r = ss[cruce].groupby(["fecha", dim], as_index=False)["toneladas"].sum()
-        x = pd.concat([h, r], ignore_index=True).rename(columns={dim: "valor"})
+        x = ss[cruce].groupby(["fecha", dim], as_index=False)["toneladas"].sum().rename(columns={dim: "valor"})
         x.insert(1, "dimension", dim)
         partes.append(x)
-    tot = pd.concat([hist.groupby("fecha", as_index=False)["toneladas"].sum(),
-                     ss["flota_mes"].groupby("fecha", as_index=False)["toneladas"].sum()], ignore_index=True)
+    viejo = hist[hist["fecha"] < DESDE_SSPYA].groupby("fecha", as_index=False)["toneladas"].sum()
+    tot = pd.concat([viejo, ss["flota_mes"].groupby("fecha", as_index=False)["toneladas"].sum()], ignore_index=True)
     tot.insert(1, "dimension", "total")
     tot.insert(2, "valor", "Total")
     m = pd.concat(partes + [tot], ignore_index=True).sort_values(["dimension", "valor", "fecha"])
-    m["fuente"] = m["fecha"].dt.year.map(lambda y: "MAGyP 2010-2019" if y < 2020 else "SSPyA")
-    m["completo"] = (m["fecha"] + pd.offsets.MonthEnd(0) <= corte) & ~m["fecha"].isin(INCOMPLETOS_2019)
+    m["fuente"] = (m["fecha"] < DESDE_SSPYA).map({True: "MAGyP 2010-2013", False: "SSPyA"})
+    m["completo"] = m["fecha"] + pd.offsets.MonthEnd(0) <= corte
     return m.reset_index(drop=True)
 
 

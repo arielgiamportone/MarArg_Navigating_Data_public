@@ -45,6 +45,7 @@ _PUERTOS = {
     "comodoro rivadavia": ("Comodoro Rivadavia", "Chubut"),
     "puerto madryn": ("Puerto Madryn", "Chubut"),
     "pto madryn": ("Puerto Madryn", "Chubut"),
+    "pto madyn": ("Puerto Madryn", "Chubut"),  # errata en las tablas SSPyA 2014-2019
     "rawson": ("Rawson", "Chubut"),
     "caleta olivia / paula": ("Caleta Olivia / Paula", "Santa Cruz"),
     "caleta paula": ("Caleta Olivia / Paula", "Santa Cruz"),
@@ -115,12 +116,16 @@ _STOCK = {
     # 1989-1999
     "s41": "Sur del 41", "n41": "Norte del 41", "n41 zeea": "Norte del 41 (ZEEA)", "gsm": "Golfo San Matías",
     "s39": "Sur del 39", "n39": "Norte del 39",
+    # SSPyA 2014-2019 (CTMFM: la zona común con Uruguay, la misma que la ZCPAU)
+    "n 41 zeea": "Norte del 41 (ZEEA)", "n 41 ctmfm": "Norte del 41 (ZCPAU)",
 }
 _ESPECIES = {
     "almejas nep": "Almejas nep", "anchoita": "Anchoíta", "atun barrilete": "Atún barrilete",
     "atunes nep": "Atunes nep", "bathyraja": "Rayas nep", "brotola": "Brótola", "calamar martialia":
     "Calamar Martialia", "calamar patagonico": "Calamar patagónico", "camaron": "Camarón",
-    "castaneta": "Castañeta", "cazon": "Cazón", "mejillon": "Mejillón", "otros crustaceos":
+    "castaneta": "Castañeta", "castata": "Castañeta", "castaeta": "Castañeta", "centollon": "Centollón",
+    "tiburonbacota": "Tiburón bacota", "tiburon pintarroja": "Tiburón pintaroja", "cazon": "Cazón",
+    "mejillon": "Mejillón", "otros crustaceos":
     "Otras especies de crustáceos", "otras especies de crustac": "Otras especies de crustáceos",
     "otros moluscos": "Otras especies de moluscos", "otras especies de molusco": "Otras especies de moluscos",
     "otras - algas etc": "Otras (algas, etc.)", "pampanito / papafigo": "Pampanito", "pez angel": "Pez ángel",
@@ -143,5 +148,9 @@ def especie(nombre: str) -> tuple[str, str]:
             return canon, _STOCK.get(m.group(1), m.group(1))
     if k in _ESPECIES:
         return _ESPECIES[k], ""
+    m = re.match(r"tibur(?:n|on)? (.+)$", k)  # «Tiburn», «Tibur?», «Tiburón»: la tilde perdida en las tablas viejas
+    if m:
+        resto = _ESPECIES.get(f"tiburon {m.group(1)}", f"Tiburón {m.group(1)}")
+        return resto, ""
     # Por defecto: el nombre tal como viene, con mayúscula inicial (las tildes las conserva la fuente).
     return str(nombre).strip()[0].upper() + str(nombre).strip()[1:], ""

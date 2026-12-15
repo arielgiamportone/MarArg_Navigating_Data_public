@@ -29,10 +29,10 @@ from .registro import slug
 
 REPO_MODELOS = "ArielGiamportone/mararg-forecast"
 FUENTES = [
-    {"id": "magyp", "nombre": "Desembarques 1989-1999 y 2010-2019, Ministerio de Agricultura, Ganadería y Pesca",
+    {"id": "magyp", "nombre": "Desembarques 1989-1999 y total 2010-2013, Ministerio de Agricultura, Ganadería y Pesca",
      "url": "https://datos.gob.ar/dataset/agroindustria-pesca---desembarques-capturas-maritimas",
      "licencia": "CC BY 4.0"},
-    {"id": "sspya", "nombre": "Desembarques 2020 en adelante, Subsecretaría de Pesca y Acuicultura",
+    {"id": "sspya", "nombre": "Desembarques 2014 en adelante, Subsecretaría de Pesca y Acuicultura",
      "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/", "licencia": "Datos públicos"},
     {"id": "citc", "nombre": "Cuotas Individuales Transferibles de Captura 2026, Disposición SSPyA 1/2026",
      "url": "https://www.argentina.gob.ar/normativa/nacional/norma-422675/texto", "licencia": "Norma pública"},
@@ -87,7 +87,8 @@ def series(m: pd.DataFrame) -> dict:
 
 
 def anual(a: pd.DataFrame) -> dict:
-    out: dict = {"incompletos": sorted({int(x) for x in a.loc[~a["completo"], "anio"]}), "series": {}}
+    tot = a[a["dimension"] == "total"]
+    out: dict = {"incompletos": sorted({int(x) for x in tot.loc[~tot["completo"], "anio"]}), "series": {}}
     for (dim, val), g in a.groupby(["dimension", "valor"]):
         out["series"].setdefault(dim, {})[val] = {str(int(r.anio)): _r(r.toneladas) for r in g.itertuples()}
     return out
@@ -114,9 +115,9 @@ def _u12(m: pd.DataFrame, dim: str) -> pd.DataFrame:
     return I.ultimos_12(m, dim)
 
 
-def puertos(m, tabla, esp_puerto, puerto_flota, hist) -> list[dict]:
+def puertos(m, tabla, esp_puerto, puerto_flota) -> list[dict]:
     u = _u12(m, "puerto")
-    conc = I.concentracion_especies(hist, esp_puerto)
+    conc = I.concentracion_especies(esp_puerto)
     ultimo = int(esp_puerto["anio"].max())
     salida = []
     for r in tabla.itertuples():
@@ -284,7 +285,6 @@ def exportar(datos: Path, salida: Path, modelo: Path | None = None, monitoreo: P
     salida.mkdir(parents=True, exist_ok=True)
     m = pd.read_parquet(datos / "mensual.parquet")
     a = pd.read_parquet(datos / "anual.parquet")
-    hist = pd.read_parquet(datos / "desembarques_2010_2019.parquet")
     ep = pd.read_parquet(datos / "sspya_especie_puerto.parquet")
     pf = pd.read_parquet(datos / "sspya_puerto_flota.parquet")
     ef = pd.read_parquet(datos / "sspya_especie_flota.parquet")
@@ -305,7 +305,7 @@ def exportar(datos: Path, salida: Path, modelo: Path | None = None, monitoreo: P
     pico = completos["toneladas"].idxmax()
     tamanos["series.json"] = _escribir(salida, "series.json", series(m))
     tamanos["anual.json"] = _escribir(salida, "anual.json", anual(a))
-    tamanos["puertos.json"] = _escribir(salida, "puertos.json", _limpiar(puertos(m, tp, ep, pf, hist)))
+    tamanos["puertos.json"] = _escribir(salida, "puertos.json", _limpiar(puertos(m, tp, ep, pf)))
     tamanos["especies.json"] = _escribir(salida, "especies.json", _limpiar(
         especies(m, comun["especies"], ep, ef, cuotas, comun["equivalencias"])))
     tamanos["flotas.json"] = _escribir(salida, "flotas.json", _limpiar(flotas(m, ef, pf)))
@@ -332,7 +332,7 @@ def exportar(datos: Path, salida: Path, modelo: Path | None = None, monitoreo: P
             "t12": _r(tot["toneladas_12m"]), "var12": _r(tot["variacion_pct"]),
             "anio_actual": int(an.index.max()), "t_anio_actual": _r(an["toneladas"].iloc[-1]),
             "anio_actual_completo": bool(an["completo"].iloc[-1]),
-            "promedio_2010_2018": _r(an.loc[2010:2018, "toneladas"].mean()),
+            "promedio_2010_2019": _r(an.loc[2010:2019, "toneladas"].mean()),
             "pico": {"anio": int(pico), "t": _r(completos.loc[pico, "toneladas"])},
             "buques_citc": int(cuotas["matricula"].nunique()),
             "buques_ais": int(cat_b["vesselId"].notna().sum()),

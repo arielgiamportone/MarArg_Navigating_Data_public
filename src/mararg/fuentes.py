@@ -22,7 +22,7 @@ HISTORICO = {
 HISTORICO_8999 = ("pesca-captura-1989-1999.csv.gz", f"{_BASE_MAGYP}/57ba6d88-3a19-4291-9d6b-272eea1eed0a/download/"
                   "pesca-captura-1989-1999.csv")
 SSPYA = "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/lectura.php?imp=1&tabla={cruce}_{anio}"
-PRIMER_ANIO_SSPYA = 2020
+PRIMER_ANIO_SSPYA = 2014
 _CABECERAS = {"User-Agent": "mararg (https://github.com/arielgiamportone/MarArg_Navigating_Data_public)"}
 
 
@@ -55,7 +55,7 @@ def _descargar_gz(url: str, destino: Path) -> dict:
 
 
 def descargar_todo(raw: Path, hasta: int | None = None, refrescar_desde: int | None = None) -> list[dict]:
-    """Descarga el histórico 2010-2019 y las tablas de la SSPyA desde 2020 hasta ``hasta`` (por defecto, el año
+    """Descarga el histórico del MAGyP y las tablas de la SSPyA desde 2014 hasta ``hasta`` (por defecto, el año
     actual). Las tablas de ``refrescar_desde`` en adelante se vuelven a bajar aunque estén en caché, porque la
     SSPyA corrige las cifras recientes."""
     hasta = hasta or dt.date.today().year

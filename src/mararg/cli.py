@@ -87,7 +87,7 @@ def main(argv: list[str] | None = None) -> None:
             descargar_todo(a.raw, refrescar_desde=a.refrescar_desde)
         res = construir(a.raw, a.salida)
         m = res["mensual"]
-        print(f"Listo: {len(res['historico'])} filas 2010-2019, series mensuales hasta {m['fecha'].max():%Y-%m}.")
+        print(f"Listo: series mensuales hasta {m['fecha'].max():%Y-%m} (desglose desde 2014, total desde 2010).")
 
 
 if __name__ == "__main__":
