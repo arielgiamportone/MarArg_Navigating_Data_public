@@ -164,8 +164,8 @@ The original repository remains private: it holds models and experiment logs tha
 
 ## Integration with other projects
 
-MarArg is part of the Fisheries Data Portal proposed to UTN, together with CFP Audit Intelligence and Trawl
-Design Lab. [`portal.yaml`](portal.yaml) states the current version, which endpoints are stable and which
+MarArg is part of the Fisheries Data Portal, a proposal in preparation, together with CFP Audit Intelligence
+and Trawl Design Lab. [`portal.yaml`](portal.yaml) states the current version, which endpoints are stable and which
 projects share codes with the common catalog; [`CHANGELOG.md`](CHANGELOG.md) says what changed (in Spanish). A
 test checks both against the code.
 

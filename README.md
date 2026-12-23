@@ -178,8 +178,8 @@ El repo original sigue siendo privado: contiene modelos y registros de experimen
 
 ## Integración con otros proyectos
 
-MarArg forma parte del Portal de datos pesqueros que se propone a la UTN, junto con CFP Audit Intelligence y
-Trawl Design Lab. [`portal.yaml`](portal.yaml) dice qué versión hay, qué endpoints son estables y con qué
+MarArg forma parte del Portal de datos pesqueros, una propuesta en preparación, junto con CFP Audit
+Intelligence y Trawl Design Lab. [`portal.yaml`](portal.yaml) dice qué versión hay, qué endpoints son estables y con qué
 proyectos se cruzan los códigos del catálogo común; [`CHANGELOG.md`](CHANGELOG.md) dice qué cambió. Una prueba
 comprueba que ambos coinciden con el código.
 
