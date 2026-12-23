@@ -1,4 +1,4 @@
-# Manifiesto para el Portal de datos pesqueros (UTN) y los demás proyectos del ecosistema.
+# Manifiesto para el Portal de datos pesqueros y los demás proyectos del ecosistema.
 # Formato «manifiesto-portal» v1: cada repositorio que se integra al portal publica este archivo en su raíz.
 # El portal lo lee de la rama principal (raw.githubusercontent.com) para saber qué versión hay, qué ofrece
 # y qué cambió, sin despertar servicios dormidos. Se actualiza en el mismo PR que cambia la versión;
