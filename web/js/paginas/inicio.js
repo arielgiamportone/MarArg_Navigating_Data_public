@@ -2,6 +2,16 @@ import { datos, num, ton, delta, mes, esc, tablaPlegable } from "../util.js";
 import { lineaMensual, barrasAnuales, colores } from "../graficos.js";
 import { crearMapa } from "../mapa.js";
 
+/** Promedio de los 12 meses completos que terminan en cada mes (nulo si falta alguno). */
+export function mediaMovil(valores, fechas, incompletos) {
+  return valores.map((_, i) => {
+    if (i < 11) return null;
+    const v = valores.slice(i - 11, i + 1);
+    if (v.some((x, j) => x == null || incompletos.includes(fechas[i - 11 + j]))) return null;
+    return Math.round(v.reduce((a, b) => a + b, 0) / 12 * 10) / 10;
+  });
+}
+
 export async function render(main, { meta }) {
   const [series, anual, puertos, pron] = await Promise.all([
     datos("series.json"), datos("anual.json"), datos("puertos.json"), datos("pronostico.json").catch(() => null)]);
@@ -24,7 +34,7 @@ export async function render(main, { meta }) {
   <div class="rejilla r2">
     <section class="tarjeta">
       <h2>Desembarques mensuales y pronóstico</h2>
-      <p class="nota">Toneladas por mes, total del país. Pronóstico a 12 meses con intervalo del 80 % (modelo ${esc(pron?.version ?? "—")}). Arrastre la barra inferior para ver desde 2010.</p>
+      <p class="nota">Toneladas por mes, total del país, con la media móvil de 12 meses. Pronóstico a 12 meses con intervalo del 80 % (modelo ${esc(pron?.version ?? "—")}). Arrastre la barra inferior para ver desde 2010.</p>
       <div class="grafico alto" id="g-mensual" role="img" aria-label="Línea de desembarques mensuales desde 2010 con el pronóstico de los próximos 12 meses"></div>
       <div id="t-mensual"></div>
     </section>
@@ -50,8 +60,11 @@ export async function render(main, { meta }) {
   // mensual + pronóstico del total
   const tot = series.series.total.Total;
   const f = pron?.series?.["total-total"]?.f ?? null;
+  const c0 = colores();
   lineaMensual(main.querySelector("#g-mensual"), {
-    fechas: series.fechas, series: [{ nombre: "Desembarques", valores: tot }], pronostico: f,
+    fechas: series.fechas, pronostico: f,
+    series: [{ nombre: "Desembarques", valores: tot, color: c0.s1 },
+      { nombre: "Media móvil 12 meses", valores: mediaMovil(tot, series.fechas, series.incompletos), color: c0.s3 }],
     incompletos: series.incompletos, zoomDesde: "2019-01",
   });
   const ult = series.fechas.map((d, i) => [d, tot[i]]).filter((x) => x[1] !== null).slice(-24);

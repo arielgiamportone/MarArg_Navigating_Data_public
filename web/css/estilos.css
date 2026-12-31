@@ -16,6 +16,7 @@
   --s1: #257de0;
   --s2: #f47230;
   --s3: #00b894;
+  --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
   --div-pos: #257de0;
   --div-neg: #ec4647;
   --div-medio: #efefef;
@@ -35,6 +36,7 @@
     --texto: #efefef; --texto-2: #a6abb3; --enlace: #84b9f3; --acento: #84b9f3;
     --grilla: #2c2e33; --eje: #7d838c;
     --s1: #338ced; --s2: #e76624; --s3: #00a888;
+    --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
     --div-pos: #338ced; --div-neg: #eb6263; --div-medio: #383838;
     --texto-bueno: #4fd666; --texto-critico: #ff8a80;
     --sombra: none;
@@ -46,6 +48,7 @@
   --texto: #efefef; --texto-2: #a6abb3; --enlace: #84b9f3; --acento: #84b9f3;
   --grilla: #2c2e33; --eje: #7d838c;
   --s1: #338ced; --s2: #e76624; --s3: #00a888;
+    --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
   --div-pos: #338ced; --div-neg: #eb6263; --div-medio: #383838;
   --texto-bueno: #4fd666; --texto-critico: #ff8a80;
   --sombra: none;
@@ -118,6 +121,11 @@ main:focus, main:focus-visible { outline: none; }
 .mapa { width: 100%; height: 440px; border-radius: 8px; border: 1px solid var(--borde); z-index: 0; }
 .mapa.alto { height: min(72vh, 640px); }
 .leyenda { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .86rem; color: var(--texto-2); margin: .4rem 0; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; }
+.chip { display: inline-flex; align-items: center; gap: .4rem; border: 1px solid var(--borde); border-radius: 999px; padding: .2rem .3rem .2rem .7rem; font-size: .88rem; background: var(--superficie); }
+.chip i { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
+.chip button { border: 0; background: none; color: var(--texto-2); cursor: pointer; font-size: 1rem; min-width: 28px; min-height: 28px; border-radius: 999px; }
+.chip button:hover { background: var(--superficie-2); color: var(--texto); }
 .leyenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: .35rem; vertical-align: -1px; }
 .leyenda .rampa { width: 140px; height: 10px; border-radius: 3px; display: inline-block; vertical-align: middle; margin: 0 .35rem; }
 details.tabla-datos { margin-top: .5rem; font-size: .88rem; }

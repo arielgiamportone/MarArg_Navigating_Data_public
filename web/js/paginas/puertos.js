@@ -1,5 +1,5 @@
 import { datos, num, ton, pct, esc, h, tablaOrdenable, descargarCSV, tablaPlegable } from "../util.js";
-import { colores, barrasSimples } from "../graficos.js";
+import { colores, barrasSimples, barrasApiladas } from "../graficos.js";
 import { crearMapa } from "../mapa.js";
 import { kpisFicha, bloquesSerie, ranking, noEncontrado } from "./comun.js";
 
@@ -55,6 +55,9 @@ async function ficha(main, meta, puertos, codigo) {
     <section class="tarjeta" id="r-especies"></section>
     <section class="tarjeta" id="r-flotas"></section>
   </div>
+  <section class="tarjeta seccion" id="b-flotas-anual"><h2>Flotas que descargan aquí, año por año</h2>
+    <p class="nota">Toneladas por tipo de flota desde 2014 (Subsecretaría de Pesca y Acuicultura). Cada flota tiene el mismo color en todos los puertos.</p>
+    <div class="grafico alto" id="g-flotas-anual" role="img" aria-label="Barras apiladas de toneladas por flota y año"></div><div id="t-flotas-anual"></div></section>
   <div class="rejilla r2 seccion">
     <section class="tarjeta" id="b-hhi"><h2>Concentración por especie</h2>
     <p class="nota">Índice de Herfindahl-Hirschman (0 a 10.000): cuanto más alto, más depende el puerto de pocas especies. Por encima de 2.500 se considera muy concentrado.</p>
@@ -64,6 +67,17 @@ async function ficha(main, meta, puertos, codigo) {
   await bloquesSerie(main, meta, "puerto", p.nombre, p.estacionalidad);
   ranking(main.querySelector("#r-especies"), { items: p.especies.top, dim: "especie", meta, titulo: `Especies desembarcadas en ${p.especies.anio}`, nota: p.especies.anio === meta.portada.anio_actual ? "Año en curso, hasta el último mes publicado." : "" });
   ranking(main.querySelector("#r-flotas"), { items: p.flotas.top, dim: "flota", meta, titulo: `Flotas en ${p.flotas.anio}` });
+  const anios = Object.keys(p.flotas_anual ?? {}).sort();
+  if (anios.length) {
+    const flotas = await datos("flotas.json");
+    const nacional = [...flotas].sort((a, b) => b.t12 - a.t12).map((f) => f.nombre); // orden fijo de colores
+    const c = colores();
+    const presentes = nacional.filter((f) => anios.some((a) => p.flotas_anual[a][f]));
+    const series = presentes.map((f) => ({ nombre: f, color: c.cat[nacional.indexOf(f)] ?? c.eje, valores: anios.map((a) => p.flotas_anual[a][f] ?? 0) }));
+    barrasApiladas(main.querySelector("#g-flotas-anual"), { categorias: anios, series });
+    main.querySelector("#t-flotas-anual").innerHTML = tablaPlegable(["Año", ...presentes.map((f) => ({ t: f, num: true }))],
+      anios.map((a) => [a + (Number(a) === meta.portada.anio_actual ? " (en curso)" : ""), ...presentes.map((f) => num(p.flotas_anual[a][f]))]));
+  } else main.querySelector("#b-flotas-anual").remove();
   if (p.hhi.length) {
     barrasSimples(main.querySelector("#g-hhi"), { categorias: p.hhi.map((x) => String(x[0])), valores: p.hhi.map((x) => x[1]), formato: (v) => num(v), etiqueta: "(HHI)" });
     main.querySelector("#t-hhi").innerHTML = tablaPlegable(["Año", { t: "HHI", num: true }, "Especie principal", { t: "Peso", num: true }],

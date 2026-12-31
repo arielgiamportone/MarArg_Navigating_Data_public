@@ -10,17 +10,13 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
 authors = [{ name = "Ariel Luján Giamportone" }]
-keywords = ["fisheries", "argentina", "landings", "open-data", "forecasting", "streamlit"]
+keywords = ["fisheries", "argentina", "landings", "open-data", "forecasting", "vessels"]
 dependencies = [
   "pandas>=2.2",
   "pyarrow>=15",
   "lxml>=5.0",
   "statsmodels>=0.14",
   "requests>=2.31",
-  # la app (Streamlit Community Cloud instala desde uv.lock, sin extras)
-  "streamlit>=1.40",
-  "plotly>=5.22",
-  "pydeck>=0.9",
   # registro de modelos
   "joblib>=1.4",
   "huggingface-hub>=0.26",
@@ -49,5 +45,4 @@ testpaths = ["tests"]
 pythonpath = ["."]
 
 [tool.ruff.lint.per-file-ignores]
-"app/streamlit_app.py" = ["E402"]  # la app añade src/ al path antes de importar el paquete
 "scripts/*" = ["E402", "E501", "E701", "E702"]  # scripts de figuras, estilo compacto

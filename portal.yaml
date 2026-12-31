@@ -31,7 +31,6 @@ interfaces:
       - {ruta: /model-card, estabilidad: experimental}
   web: https://arielgiamportone.github.io/MarArg_Navigating_Data_public/   # GitHub Pages, JSON en web/datos
   registro_modelos: https://huggingface.co/ArielGiamportone/mararg-forecast
-  app: https://mararg.streamlit.app
   catalogo_comun: src/mararg/referencia/   # especies (Alfa-3 FAO), puertos, flotas, equivalencias
 
 # Con qué proyectos se cruzan los códigos (tabla de equivalencias del catálogo común).
