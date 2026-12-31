@@ -42,3 +42,21 @@ def test_exportacion_web(m201):
     total = sum(b["anual"]["2025"] for b in m["banderas"])
     assert total == pytest.approx(m["total"]["anual"]["2025"], rel=1e-6)
     assert len(m["top_buques"]) == 100 and m["grilla"]["anio"] == 2025
+
+
+def test_temporada_de_calamar(m201):
+    import pandas as pd
+
+    P = RAIZ / "data" / "processed"
+    c = web.calamar(pd.read_parquet(P / "mensual.parquet"), pd.read_parquet(P / "desembarques_1989_1999.parquet"),
+                    pd.read_parquet(P / "buques.parquet"), pd.read_parquet(P / "gfw_esfuerzo.parquet"),
+                    pd.read_parquet(P / "gfw_grilla.parquet"), m201)
+    d = c["desembarques"]
+    assert sum(d["1997"]) == pytest.approx(411698, rel=1e-3)  # récord de la serie
+    assert "2005" not in d and all(len(v) == 12 for v in d.values())
+    e = c["esfuerzo"]
+    assert len(e["fechas"]) == len(e["zee_argentina"]) == len(e["alta_mar"])
+    # en la alta mar los poteros trabajan de diciembre a mayo: casi nada en agosto-octubre
+    meses = pd.Series(e["alta_mar"], index=pd.to_datetime([f + "-01" for f in e["fechas"]]))
+    assert meses[meses.index.month.isin([8, 9, 10])].sum() < 0.02 * meses.sum()
+    assert c["poteros_argentinos"] and c["poteros_alta_mar"] and set(c["grillas"]) >= {"2025"}

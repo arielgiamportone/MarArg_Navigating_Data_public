@@ -9,6 +9,10 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 ## [Sin publicar]
 
 ### Añadido
+- **Temporada de calamar Illex**: desembarques acumulados de cada año frente al anterior, al promedio 2014-2025 y al
+  récord (1997); horas de los poteros argentinos en la ZEE y de los poteros de todas las banderas en la Milla 201; mapa
+  de poteros dentro y fuera de la ZEE; pronóstico a 12 meses y buques con más horas. La descarga de la Milla 201
+  suma las horas por arte (por mes y en grilla) para separar a los poteros.
 - **Milla 201**: la pesca de todas las banderas en la alta mar al este de la ZEE argentina (38,5°S-47,5°S, hasta
   50°O), con datos de Global Fishing Watch desde 2020: horas por bandera y mes, buques, artes y una grilla de 0,1°.
   En 2025, 666.736 horas de pesca aparente de 579 buques de 16 banderas; el 59 % de bandera china. Página nueva en la

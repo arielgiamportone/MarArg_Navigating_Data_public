@@ -328,6 +328,58 @@ def milla201(m: dict[str, pd.DataFrame], esfuerzo_arg: pd.DataFrame | None, desc
     })
 
 
+def calamar(m: pd.DataFrame, h8999: pd.DataFrame, cat: pd.DataFrame, esfuerzo: pd.DataFrame | None,
+            grilla_arg: pd.DataFrame | None, m201: dict[str, pd.DataFrame], especie: str = "Calamar Illex") -> dict:
+    """Temporada de calamar: desembarques mensuales por año, horas de los poteros dentro de la ZEE (flota argentina)
+    y en la Milla 201 (todas las banderas), grilla de poteros y buques con más horas."""
+    d = m[(m["dimension"] == "especie") & (m["valor"] == especie)]
+    viejos = h8999[h8999["especie"] == especie].groupby("fecha")["toneladas"].sum()
+    por_anio = {}
+    for serie, completos in ((viejos, None), (d.set_index("fecha")["toneladas"], d.set_index("fecha")["completo"])):
+        for f, t in serie.items():
+            ok = True if completos is None else bool(completos.get(f, True))
+            por_anio.setdefault(int(f.year), [None] * 12)[f.month - 1] = _r(t) if ok else None
+    hasta = d.loc[d["completo"], "fecha"].max()
+    potera_arg = None
+    if esfuerzo is not None and len(esfuerzo):
+        ids = set(cat.loc[cat["arte"] == "Potera", "vesselId"].dropna())
+        e = esfuerzo[esfuerzo["vesselId"].isin(ids)].groupby("fecha")["horas"].sum()
+        potera_arg = e
+    art = m201.get("artes")
+    potera_alta = art[art["arte"] == "Potera"].groupby("fecha")["horas"].sum() if art is not None and len(art) else None
+    fechas = pd.date_range("2020-01-01", max(x.index.max() for x in (potera_arg, potera_alta) if x is not None),
+                           freq="MS") if (potera_arg is not None or potera_alta is not None) else []
+    esf = {"fechas": [f"{f:%Y-%m}" for f in fechas],
+           "zee_argentina": [_r(potera_arg.get(f, 0), 0) for f in fechas] if potera_arg is not None else None,
+           "alta_mar": [_r(potera_alta.get(f, 0), 0) for f in fechas] if potera_alta is not None else None}
+    grillas = {}
+    gra = m201.get("grilla_artes")
+    for anio in sorted(set(grilla_arg["anio"]) if grilla_arg is not None and len(grilla_arg) else []):
+        celdas = [[_r(r.lat, 2), _r(r.lon, 2), 0, _r(r.horas, 1), int(r.buques or 0)]
+                  for r in grilla_arg[(grilla_arg["anio"] == anio) & (grilla_arg["arte"] == "Potera")].itertuples()]
+        if gra is not None and len(gra):
+            celdas += [[_r(r.lat, 2), _r(r.lon, 2), 1, _r(r.horas, 1), int(r.buques or 0)]
+                       for r in gra[(gra["anio"] == anio) & (gra["arte"] == "Potera")].itertuples()]
+        grillas[str(int(anio))] = celdas
+    anios_horas = sorted(c[6:] for c in cat.columns if c.startswith("horas_") and c[6:].isdigit())
+    pot = cat[cat["arte"] == "Potera"].copy()
+    ref = str(hasta.year - 1) if hasta.month < 12 else str(hasta.year)
+    col = f"horas_{ref}" if f"horas_{ref}" in pot else f"horas_{anios_horas[-1]}"
+    pot = pot.sort_values(col, ascending=False).head(25)
+    flota_arg = [{"id": f"m{r.matricula}" if isinstance(r.matricula, str) and r.fuente == "CITC" else f"g{r.vesselId}",
+                  "nombre": r.buque if isinstance(r.buque, str) else r.nombre, "horas": _r(getattr(r, col), 0),
+                  "eslora": _r(r.eslora_m)} for r in pot.itertuples()]
+    buq = m201.get("buques")
+    alta = []
+    if buq is not None and len(buq):
+        u = buq[(buq["arte"] == "Potera") & (buq["anio"] == int(ref))].sort_values("horas", ascending=False).head(25)
+        alta = [{"nombre": r.nombre, "bandera": r.bandera, "pais": BANDERAS.get(r.bandera, r.bandera),
+                 "horas": _r(r.horas, 0), "gfw": r.vesselId} for r in u.itertuples()]
+    return _limpiar({"especie": especie, "datos_hasta": f"{hasta:%Y-%m}", "anio_referencia": int(ref),
+                     "desembarques": {str(a): v for a, v in sorted(por_anio.items())},
+                     "esfuerzo": esf, "grillas": grillas, "poteros_argentinos": flota_arg, "poteros_alta_mar": alta})
+
+
 def pronostico(modelo: Path | None) -> dict | None:
     """El pronóstico vigente del registro: de ``modelo`` (carpeta de ``mararg entrenar``) o del Hub."""
     try:
@@ -395,6 +447,10 @@ def exportar(datos: Path, salida: Path, modelo: Path | None = None, monitoreo: P
     mm = milla201(m201, esf, (bproc.get("gfw") or {}).get("descargado")) if m201 else None
     if mm:
         tamanos["milla201.json"] = _escribir(salida, "milla201.json", mm)
+    m201c = {n: pd.read_parquet(datos / f"milla201_{n}.parquet") for n in ("artes", "buques", "grilla_artes")
+             if (datos / f"milla201_{n}.parquet").exists()}
+    h8999 = pd.read_parquet(datos / "desembarques_1989_1999.parquet")
+    tamanos["calamar.json"] = _escribir(salida, "calamar.json", calamar(m, h8999, cat_b, esf, gri, m201c))
     pr = pronostico(modelo)
     if pr:
         tamanos["pronostico.json"] = _escribir(salida, "pronostico.json", pr)
