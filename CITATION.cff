@@ -1,19 +1,22 @@
 cff-version: 1.2.0
 message: "Si usás estos datos o este código, citalo así. If you use this data or code, please cite it as below."
 type: software
-title: "MarArg: desembarques de la pesca marítima argentina 2010-2026"
+title: "MarArg: plataforma de datos de la pesca marítima argentina, 1989-2026"
 abstract: >-
-  Datos oficiales de desembarques de la pesca marítima argentina (2010-2026) descargados y armonizados de forma
-  reproducible, indicadores por puerto, especie y flota, pronóstico mensual con validación temporal e intervalo
-  calibrado por serie, y un catálogo común de códigos de especies, puertos y flotas.
+  Desembarques oficiales de la pesca marítima argentina (1989-1999 y 2010-2026) descargados y armonizados de forma
+  reproducible y controlados entre fuentes; indicadores por puerto, especie y flota; catálogo de buques con las
+  cuotas individuales de captura 2026 cruzadas con su actividad AIS; esfuerzo pesquero; pronóstico mensual con
+  validación temporal e intervalo calibrado por serie; catálogo común de códigos de especies, puertos y flotas; y una
+  web propia que lo publica.
 authors:
   - family-names: Giamportone
     given-names: Ariel Luján
     orcid: "https://orcid.org/0009-0000-1607-9743"
-version: 2.1.0
-date-released: "2026-12-13"
+version: 2.2.0
+date-released: "2026-12-31"
 license: MIT
 repository-code: "https://github.com/arielgiamportone/MarArg_Navigating_Data_public"
+url: "https://arielgiamportone.github.io/MarArg_Navigating_Data_public/"
 keywords: [fisheries, Argentina, landings, open data, forecasting, vessels, fishing effort]
 references:
   - type: data
@@ -27,3 +30,14 @@ references:
     authors:
       - name: "Subsecretaría de Pesca y Acuicultura"
     url: "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/"
+  - type: legal-document
+    title: "Disposición 1/2026 de la Subsecretaría de Pesca y Acuicultura (CITC 2026)"
+    authors:
+      - name: "Subsecretaría de Pesca y Acuicultura"
+    url: "https://www.argentina.gob.ar/normativa/nacional/norma-422675/texto"
+  - type: data
+    title: "Apparent fishing effort (AIS)"
+    authors:
+      - name: "Global Fishing Watch"
+    url: "https://globalfishingwatch.org"
+    license: CC-BY-NC-4.0

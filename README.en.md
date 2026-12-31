@@ -164,7 +164,7 @@ Every GitHub release is archived on [Zenodo](https://zenodo.org) with its own DO
 points to the latest one). The metadata live in [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json);
 GitHub shows the ready-made citation under "Cite this repository".
 
-> Giamportone, A. L. (2026). *MarArg: desembarques de la pesca marítima argentina 2010-2026* (v2.1.0) [Software].
+> Giamportone, A. L. (2026). *MarArg: plataforma de datos de la pesca marítima argentina, 1989-2026* (v2.2.0) [Software].
 > Zenodo.
 
 If you use the data, please also cite its sources: Ministerio de Agricultura, Ganadería y Pesca, on datos.gob.ar
