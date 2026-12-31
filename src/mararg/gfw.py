@@ -8,6 +8,9 @@ Qué se baja (``data/raw/gfw``, JSON comprimido):
 - ``identidad.json.gz``: eslora y arqueo de registro de cada buque, cuando GFW los tiene.
 - ``busquedas.json.gz``: para los buques con cuota cuyo nombre no aparece en el esfuerzo (nombres AIS con errores
   de tipeo, cambios de nombre), el MMSI que devuelve el buscador de GFW para ese nombre con bandera argentina.
+- ``milla201_*``: la actividad de **todas las banderas** en la franja de alta mar al este de la ZEE («Milla 201»,
+  ``referencia/milla201.geojson``): horas por bandera y mes (``milla201_banderas_<año>``), por buque y año
+  (``milla201_buques_<año>``) y en celdas de 0,1° por bandera (``milla201_grilla_<año>``, dos últimos años).
 
 Las horas son una estimación de GFW a partir de las señales AIS: un buque sin AIS, o que lo apaga, no aparece. Los
 datos de GFW se publican con licencia CC BY-NC 4.0 (uso no comercial, citando la fuente).
@@ -62,6 +65,80 @@ def _reporte(s: requests.Session, anio: int, hasta: dt.date, **params) -> list[d
          "filters[0]": "flag in ('ARG')", "format": "JSON", **params}
     d = _pedir(s, "POST", "/4wings/report", params=q, json={"region": ZEE_ARGENTINA})
     return next(iter(d["entries"][0].values())) if d["entries"] else []
+
+
+FRANJA_MILLA201 = Path(__file__).with_name("referencia") / "milla201.geojson"
+
+
+def _reporte_franja(s: requests.Session, anio: int, hasta: dt.date, **params) -> list[dict]:
+    """Como ``_reporte``, pero en la franja de alta mar y sin filtrar la bandera."""
+    fin = min(dt.date(anio + 1, 1, 1), hasta)
+    q = {"spatial-resolution": "LOW", "datasets[0]": ESFUERZO, "date-range": f"{anio}-01-01,{fin:%Y-%m-%d}",
+         "format": "JSON", **params}
+    geo = json.loads(FRANJA_MILLA201.read_text())
+    d = _pedir(s, "POST", "/4wings/report", params=q, json={"geojson": geo})
+    return next(iter(d["entries"][0].values())) if d["entries"] else []
+
+
+def descargar_milla201(raw: Path, hasta: dt.date | None = None, refrescar_desde: int | None = None) -> None:
+    """Horas de pesca aparente de todas las banderas en la franja «Milla 201», desde 2020. Como en ``descargar``,
+    los años anteriores a ``refrescar_desde`` (por defecto, el año pasado) no se vuelven a pedir si ya están."""
+    hasta = hasta or dt.date.today()
+    refrescar_desde = refrescar_desde or hasta.year - 1
+    s = _sesion()
+    carpeta = raw / "gfw"
+    for anio in range(PRIMER_ANIO, hasta.year + 1):
+        if anio < refrescar_desde and (carpeta / f"milla201_banderas_{anio}.json.gz").exists() \
+                and (carpeta / f"milla201_buques_{anio}.json.gz").exists():
+            continue
+        filas = _reporte_franja(s, anio, hasta, **{"temporal-resolution": "MONTHLY", "spatial-aggregation": "true",
+                                                   "group-by": "FLAG"})
+        _guardar(carpeta / f"milla201_banderas_{anio}.json.gz",
+                 [{"mes": f["date"], "bandera": f["flag"], "horas": round(f["hours"], 2), "buques": f.get("vesselIDs")}
+                  for f in filas])
+        filas = _reporte_franja(s, anio, hasta, **{"temporal-resolution": "YEARLY", "spatial-aggregation": "true",
+                                                   "group-by": "VESSEL_ID"})
+        _guardar(carpeta / f"milla201_buques_{anio}.json.gz",
+                 [{k: f.get(k) for k in ("vesselId", "shipName", "mmsi", "imo", "callsign", "geartype", "flag")}
+                  | {"horas": round(f["hours"], 2)} for f in filas])
+    for anio in (hasta.year - 1, hasta.year):
+        ruta = carpeta / f"milla201_grilla_{anio}.json.gz"
+        if ruta.exists() and anio < refrescar_desde:
+            continue
+        celdas = _reporte_franja(s, anio, hasta, **{"temporal-resolution": "YEARLY", "group-by": "FLAG"})
+        _guardar(ruta, [{"lat": c["lat"], "lon": c["lon"], "bandera": c["flag"], "horas": round(c["hours"], 2),
+                         "buques": c.get("vesselIDs")} for c in celdas])
+    (carpeta / "milla201_procedencia.json").write_text(json.dumps(
+        {"descargado": dt.date.today().isoformat(), "api": API, "region": "referencia/milla201.geojson",
+         "licencia": LICENCIA}, ensure_ascii=False, indent=1))
+
+
+def construir_milla201(raw: Path) -> dict[str, pd.DataFrame]:
+    """Tablas de la franja: horas por bandera y mes, por buque y año, y grilla por bandera."""
+    carpeta = raw / "gfw"
+    ban = [pd.DataFrame(leer(p)) for p in sorted(carpeta.glob("milla201_banderas_*.json.gz"))]
+    ban = pd.concat(ban, ignore_index=True) if ban else pd.DataFrame(columns=["mes", "bandera", "horas", "buques"])
+    if len(ban):
+        ban["fecha"] = pd.to_datetime(ban.pop("mes") + "-01")
+        ban = ban.groupby(["fecha", "bandera"], as_index=False).agg(horas=("horas", "sum"), buques=("buques", "sum"))
+    filas = []
+    for p in sorted(carpeta.glob("milla201_buques_*.json.gz")):
+        anio = int(p.name.split("_")[-1].split(".")[0])
+        filas += [f | {"anio": anio} for f in leer(p)]
+    buq = pd.DataFrame(filas)
+    if len(buq):
+        buq = buq.rename(columns={"shipName": "nombre", "callsign": "indicativo", "flag": "bandera"})
+        buq["arte"] = buq["geartype"].map(arte)
+        buq = buq.drop(columns="geartype").groupby(
+            ["vesselId", "anio", "nombre", "mmsi", "imo", "indicativo", "bandera", "arte"], dropna=False,
+            as_index=False)["horas"].sum()
+    gri = []
+    for p in sorted(carpeta.glob("milla201_grilla_*.json.gz")):
+        d = pd.DataFrame(leer(p))
+        d.insert(0, "anio", int(p.name.split("_")[-1].split(".")[0]))
+        gri.append(d)
+    gri = pd.concat(gri, ignore_index=True) if gri else pd.DataFrame()
+    return {"banderas": ban, "buques": buq, "grilla": gri}
 
 
 def _guardar(ruta: Path, datos) -> None:

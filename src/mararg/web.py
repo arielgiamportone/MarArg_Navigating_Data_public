@@ -257,6 +257,77 @@ def grilla(g: pd.DataFrame) -> dict[int, dict]:
     return out
 
 
+BANDERAS = {"ARG": "Argentina", "CHN": "China", "ESP": "España", "VUT": "Vanuatu", "KOR": "Corea del Sur",
+            "TWN": "Taiwán", "FLK": "Islas Malvinas (registro FLK)", "PRT": "Portugal", "RUS": "Rusia",
+            "CMR": "Camerún", "URY": "Uruguay", "EST": "Estonia", "JPN": "Japón", "PAN": "Panamá", "BLZ": "Belice",
+            "LBR": "Liberia", "MHL": "Islas Marshall", "GBR": "Reino Unido", "NOR": "Noruega", "CHL": "Chile",
+            "BRA": "Brasil", "SHN": "Santa Elena (registro SHN)", "MLT": "Malta", "POL": "Polonia", "LTU": "Lituania",
+            "UKR": "Ucrania", "NAM": "Namibia", "ZAF": "Sudáfrica", "TGO": "Togo", "BOL": "Bolivia", "KNA":
+            "San Cristóbal y Nieves", "SLE": "Sierra Leona", "COM": "Comoras", "CYP": "Chipre", "IDN": "Indonesia",
+            "TZA": "Tanzania", "SEN": "Senegal", "GHA": "Ghana", "VCT": "San Vicente y las Granadinas", "PER": "Perú",
+            "ECU": "Ecuador", "MEX": "México", "USA": "Estados Unidos", "FRA": "Francia", "NLD": "Países Bajos",
+            "": "Sin bandera conocida"}
+
+
+def milla201(m: dict[str, pd.DataFrame], esfuerzo_arg: pd.DataFrame | None, descargado: str | None = None,
+             n_banderas: int = 5) -> dict | None:
+    """Franja de alta mar al este de la ZEE: horas por bandera y mes, por año, buques y grilla del último año."""
+    ban, buq, gri = m.get("banderas"), m.get("buques"), m.get("grilla")
+    if ban is None or not len(ban):
+        return None
+    fechas = pd.date_range(ban["fecha"].min(), ban["fecha"].max(), freq="MS")
+    tot = ban.groupby("bandera")["horas"].sum().sort_values(ascending=False)
+    principales = [b for b in tot.index if b][:n_banderas]  # la bandera vacía (sin dato) va a «Otras»
+    anios = sorted(ban["fecha"].dt.year.unique().tolist())
+
+    def serie(d):
+        return [_r(v, 0) for v in d.groupby("fecha")["horas"].sum().reindex(fechas).fillna(0)]
+
+    banderas = []
+    for b in principales + ["OTRAS"]:
+        d = ban[ban["bandera"] == b] if b != "OTRAS" else ban[~ban["bandera"].isin(principales)]
+        por_anio = d.groupby(d["fecha"].dt.year)["horas"].sum()
+        n_buq = buq[buq["bandera"] == b].groupby("anio")["vesselId"].nunique() if b != "OTRAS" else \
+            buq[~buq["bandera"].isin(principales)].groupby("anio")["vesselId"].nunique()
+        banderas.append({"codigo": b, "nombre": BANDERAS.get(b, b) if b != "OTRAS" else "Otras banderas",
+                         "mensual": serie(d), "anual": {str(a): _r(por_anio.get(a, 0), 0) for a in anios},
+                         "buques": {str(a): int(n_buq.get(a, 0)) for a in anios}})
+    # un año está completo si terminó antes de la descarga (GFW publica con unos días de demora)
+    hoy = pd.Timestamp(descargado) if descargado else pd.Timestamp.today()
+    ultimo_completo = max(a for a in anios if a < hoy.year)
+    u = buq[buq["anio"] == ultimo_completo].sort_values("horas", ascending=False)
+    por_buque = buq.pivot_table(index="vesselId", columns="anio", values="horas", aggfunc="sum").fillna(0)
+    top = [{"nombre": r.nombre, "bandera": r.bandera, "pais": BANDERAS.get(r.bandera, r.bandera), "arte": r.arte,
+            "mmsi": r.mmsi, "imo": r.imo, "gfw": r.vesselId, "horas": _r(r.horas, 0),
+            "por_anio": {str(a): _r(por_buque.loc[r.vesselId].get(a, 0), 0) for a in anios}}
+           for r in u.head(100).itertuples()]
+    artes = u.groupby("arte")["horas"].sum().sort_values(ascending=False)
+    grilla = None
+    if gri is not None and len(gri):
+        anio_g = ultimo_completo if ultimo_completo in set(gri["anio"]) else gri["anio"].max()
+        g = gri[gri["anio"] == anio_g]
+        codigos = principales + ["OTRAS"]
+        idx = {c: i for i, c in enumerate(codigos)}
+        g = g.assign(b=g["bandera"].where(g["bandera"].isin(principales), "OTRAS"))
+        g = g.groupby(["lat", "lon", "b"], as_index=False).agg(horas=("horas", "sum"), buques=("buques", "sum"))
+        grilla = {"anio": int(anio_g),
+                  "banderas": codigos, "celdas": [[_r(r.lat, 2), _r(r.lon, 2), idx[r.b], _r(r.horas, 1),
+                                                   int(r.buques or 0)] for r in g.itertuples()]}
+    arg_zee = None
+    if esfuerzo_arg is not None and len(esfuerzo_arg):
+        e = esfuerzo_arg.groupby(esfuerzo_arg["fecha"].dt.year)["horas"].sum()
+        arg_zee = {str(a): _r(e.get(a, 0), 0) for a in anios}
+    return _limpiar({
+        "fechas": [f"{f:%Y-%m}" for f in fechas], "anios": anios, "ultimo_completo": int(ultimo_completo),
+        "total": {"mensual": serie(ban), "anual": {str(a): _r(ban[ban["fecha"].dt.year == a]["horas"].sum(), 0)
+                                                     for a in anios},
+                  "buques": {str(a): int(buq[buq["anio"] == a]["vesselId"].nunique()) for a in anios},
+                  "banderas": {str(a): int(ban[ban["fecha"].dt.year == a]["bandera"].nunique()) for a in anios}},
+        "banderas": banderas, "artes": [[k, _r(v, 0)] for k, v in artes.items()], "top_buques": top,
+        "grilla": grilla, "argentina_en_zee": arg_zee,
+    })
+
+
 def pronostico(modelo: Path | None) -> dict | None:
     """El pronóstico vigente del registro: de ``modelo`` (carpeta de ``mararg entrenar``) o del Hub."""
     try:
@@ -319,6 +390,11 @@ def exportar(datos: Path, salida: Path, modelo: Path | None = None, monitoreo: P
         for anio, g in grilla(gri).items():
             tamanos[f"esfuerzo_{anio}.json"] = _escribir(salida, f"esfuerzo_{anio}.json", g)
             anios_grilla.append(anio)
+    m201 = {n: pd.read_parquet(datos / f"milla201_{n}.parquet") for n in ("banderas", "buques", "grilla")
+            if (datos / f"milla201_{n}.parquet").exists()}
+    mm = milla201(m201, esf, (bproc.get("gfw") or {}).get("descargado")) if m201 else None
+    if mm:
+        tamanos["milla201.json"] = _escribir(salida, "milla201.json", mm)
     pr = pronostico(modelo)
     if pr:
         tamanos["pronostico.json"] = _escribir(salida, "pronostico.json", pr)
@@ -342,6 +418,9 @@ def exportar(datos: Path, salida: Path, modelo: Path | None = None, monitoreo: P
                                                   "horas"].sum(), 0) if esf is not None else None,
         },
         "buques": bproc, "grillas": anios_grilla,
+        "milla201": {"region": "src/mararg/referencia/milla201.geojson",
+                     "descripcion": "Alta mar al este de la ZEE argentina, entre 38,5°S y 47,5°S, hasta 50°O",
+                     "ultimo_completo": mm["ultimo_completo"] if mm else None} if mm else None,
         "modelo": {"version": pr.get("version"), "datos_hasta": pr.get("datos_hasta")} if pr else None,
         "evaluacion": evaluacion.round(4).to_dict(orient="records") if evaluacion is not None else None,
         "monitoreo": mon,

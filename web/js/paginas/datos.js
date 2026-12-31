@@ -8,6 +8,8 @@ const ARCHIVOS = [
   ["flotas.json", "Fichas de flotas"],
   ["buques.json", "Catálogo de buques: cuotas CITC 2026 e identidad y horas AIS"],
   ["buques_esfuerzo.json", "Horas de pesca aparente por buque y mes"],
+  ["milla201.json", "Milla 201: horas por bandera y mes, buques y grilla en la alta mar junto a la ZEE"],
+  ["zee_contorno.json", "Contorno de la ZEE argentina (MarineRegions) y de la franja Milla 201"],
   ["pronostico.json", "Pronóstico vigente y su evaluación"],
   ["meta.json", "Fechas, fuentes, licencias, versión del modelo y códigos"],
 ];
@@ -58,6 +60,7 @@ export async function render(main, { meta }) {
     <li><strong>Armonización.</strong> Nombres de puertos, flotas, especies y stocks se normalizan a un catálogo común con códigos estables, nombre científico y código Alfa-3 de la FAO. La integración continua reconstruye todo desde los archivos originales y falla si el resultado cambia.</li>
     <li><strong>Serie histórica.</strong> 1989-1999 viene del Ministerio (datos.gob.ar); desde 2014, de las tablas de la Subsecretaría, que no publica años anteriores. Para 2010-2013 solo se usa el total del Ministerio. De 2000 a 2009 no hay datos abiertos: los huecos se muestran, no se rellenan. El mes en curso se marca como parcial.</li>
     <li><strong>Buques.</strong> Las cuotas por buque se leen de los anexos de la ${esc(meta.buques.cuotas.norma)} y se controlan contra los totales de cada anexo. La actividad sale de la API de Global Fishing Watch (pesca aparente de buques de bandera argentina en la ZEE). El cruce es ${esc(meta.buques.cruce)}</li>
+    <li><strong>Milla 201.</strong> La franja de alta mar al este del límite de la ZEE (contorno de MarineRegions) entre 38,5°S y 47,5°S, hasta 50°O, se calcula una vez y se le pide a Global Fishing Watch la pesca aparente de todas las banderas, por bandera y mes, por buque y en celdas de 0,1°.</li>
     <li><strong>Pronóstico.</strong> Ingenuo estacional, ETS y SARIMA, evaluados con origen móvil y MASE; se elige el mejor por serie y el intervalo del 80 % se calibra si cubría de menos. Los modelos se publican versionados en Hugging Face y se sirven con una API.</li>
   </ol></section>
 

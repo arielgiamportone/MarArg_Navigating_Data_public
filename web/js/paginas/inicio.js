@@ -51,9 +51,10 @@ export async function render(main, { meta }) {
     <div class="mapa" id="m-puertos" role="region" aria-label="Mapa de puertos pesqueros"></div>
     <div id="t-puertos"></div>
   </section>
-  <section class="seccion rejilla r3">
+  <section class="seccion rejilla r2">
     <a class="item" href="#/buques"><span class="t">Catálogo de buques</span><br><span class="s">Cuotas por especie, titular, eslora, arte y horas de pesca de cada buque.</span></a>
     <a class="item" href="#/especies"><span class="t">Especies</span><br><span class="s">Más de 100 especies con nombre científico, código FAO, estacionalidad y puertos.</span></a>
+    <a class="item" href="#/milla201"><span class="t">Milla 201</span><br><span class="s">La pesca de otras banderas en la alta mar junto a la ZEE: horas, buques y mapa.</span></a>
     <a class="item" href="#/pronostico"><span class="t">Pronósticos evaluados</span><br><span class="s">26 series con su error contra el pronóstico ingenuo y cobertura real del intervalo.</span></a>
   </section>`;
 
