@@ -9,6 +9,7 @@ const ARCHIVOS = [
   ["buques.json", "Catálogo de buques: cuotas CITC 2026 e identidad y horas AIS"],
   ["buques_esfuerzo.json", "Horas de pesca aparente por buque y mes"],
   ["milla201.json", "Milla 201: horas por bandera y mes, buques y grilla en la alta mar junto a la ZEE"],
+  ["cuotas.json", "Cuota y actividad: CITC de merluza hubbsi por buque y titular frente a las horas de pesca del año"],
   ["calamar.json", "Temporada de calamar Illex: desembarques mensuales por año, horas de poteros dentro y fuera de la ZEE, grilla y buques"],
   ["zee_contorno.json", "Contorno de la ZEE argentina (MarineRegions) y de la franja Milla 201"],
   ["costa.json", "Costa y límites de países para el fondo de los mapas (Natural Earth, dominio público)"],

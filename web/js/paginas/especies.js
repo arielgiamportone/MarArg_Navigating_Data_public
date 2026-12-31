@@ -101,5 +101,6 @@ async function bloqueCitc(el, e, meta) {
   <div class="envoltura"><table><thead><tr><th>Buque</th><th>Titular</th><th class="num">CITC %</th>${vieira ? "" : '<th class="num">Toneladas 2026</th>'}</tr></thead><tbody>
   ${top.map((b) => `<tr><td><a href="#/buques/${b.id}">${esc(b.nombre)}</a></td><td>${esc(b.titular ?? "—")}</td><td class="num">${num(b.pct, 3)}</td>${vieira ? "" : `<td class="num">${num(b.t, 1)}</td>`}</tr>`).join("")}
   </tbody></table></div>
-  <p><a class="boton" href="#/buques?especie=${encodeURIComponent(e.citc.especie)}">Ver los ${num(lista.length)} buques</a></p></section>`;
+  <p><a class="boton" href="#/buques?especie=${encodeURIComponent(e.citc.especie)}">Ver los ${num(lista.length)} buques</a>
+  ${e.citc.especie === "Merluza hubbsi" ? ' <a class="boton" href="#/cuotas">Cuota frente a actividad</a>' : ""}</p></section>`;
 }

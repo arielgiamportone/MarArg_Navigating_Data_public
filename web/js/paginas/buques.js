@@ -89,13 +89,14 @@ export async function render(main, { meta, params }) {
 
   // concentración de la cuota de merluza por titular
   const porTitular = new Map();
-  for (const b of conCuota) for (const c of b.cuotas) if (c.especie === "Merluza hubbsi") porTitular.set(b.titular, (porTitular.get(b.titular) ?? 0) + c.pct);
+  for (const b of conCuota) for (const c of b.cuotas) if (c.especie === "Merluza hubbsi" && b.titular) porTitular.set(b.titular, (porTitular.get(b.titular) ?? 0) + c.pct);
   const tit = [...porTitular.entries()].sort((a, b) => b[1] - a[1]);
   const total = tit.reduce((s, x) => s + x[1], 0);
   const top10 = tit.slice(0, 10).reduce((s, x) => s + x[1], 0);
   const bt = main.querySelector("#b-titulares");
   bt.innerHTML = `<h2>Quién tiene la cuota de merluza</h2><p class="nota">Porcentaje de la CITC de merluza hubbsi por titular, sumando sus buques. ${num(tit.length)} titulares; los 10 primeros reúnen el ${num(top10 / total * 100, 1)} % de lo asignado.</p><div></div>` +
-    tablaPlegable(["Titular", { t: "CITC %", num: true }], tit.map(([k, v]) => [esc(k), num(v, 3)]), "Ver todos los titulares");
+    tablaPlegable(["Titular", { t: "CITC %", num: true }], tit.map(([k, v]) => [esc(k), num(v, 3)]), "Ver todos los titulares") +
+    `<p><a class="boton" href="#/cuotas">Cuota frente a actividad: quién pesca su cuota</a></p>`;
   barrasRanking(bt.querySelector("div"), { items: tit.slice(0, 10).map(([k, v]) => [k, Math.round(v * 1000) / 1000]), formato: (v) => `${num(v, 2)} %` });
 
   // horas de pesca por año, todos los buques argentinos con AIS
@@ -121,6 +122,7 @@ async function ficha(main, meta, buques, id) {
   <div class="rejilla r2 seccion">
     <section class="tarjeta"><h2>Identidad</h2><dl class="datos">
       ${b.titular ? `<dt>Titular de la cuota</dt><dd>${esc(b.titular)}</dd>` : ""}
+      ${b.estado ? `<dt>Estado (según la norma)</dt><dd>${esc(b.estado)}</dd>` : ""}
       ${b.matricula ? `<dt>Matrícula</dt><dd>${esc(b.matricula)}</dd>` : ""}
       ${b.nombre_ais && b.nombre_ais !== b.nombre ? `<dt>Nombre en AIS</dt><dd>${esc(b.nombre_ais)}</dd>` : ""}
       ${b.mmsi ? `<dt>MMSI</dt><dd>${esc(b.mmsi)}</dd>` : ""}

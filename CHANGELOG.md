@@ -9,6 +9,14 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 ## [Sin publicar]
 
 ### Añadido
+- **Cuota y actividad (merluza hubbsi)**: la CITC de cada buque para el año frente a sus horas de pesca aparente
+  (AIS), y lo mismo por titular, con un índice de pesca proporcional a la cuota. En 2026, 26 buques con cuota no
+  registran pesca (12,5 % de la cuota), 8 de ellos desde 2023 o antes. La página advierte que horas no son capturas
+  y que la cuota es transferible.
+
+### Corregido
+- En los anexos de cuotas, el texto «SINIESTRADO-TRANSFERENCIA…» de la columna del titular pasa a una columna
+  `estado`: no es una empresa y ya no cuenta en la concentración de la cuota por titular.
 - **Temporada de calamar Illex**: desembarques acumulados de cada año frente al anterior, al promedio 2014-2025 y al
   récord (1997); horas de los poteros argentinos en la ZEE y de los poteros de todas las banderas en la Milla 201; mapa
   de poteros dentro y fuera de la ZEE; pronóstico a 12 meses y buques con más horas. La descarga de la Milla 201

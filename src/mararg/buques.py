@@ -141,8 +141,13 @@ def cuotas(carpeta: Path) -> pd.DataFrame:
     d.attrs["observaciones"] = observaciones
     d["clave_buque"] = d["buque"].map(clave_buque)
     d["anio"] = DISPOSICION["anio"]
-    return d[["anio", "especie", "nombre_cientifico", "matricula", "buque", "clave_buque", "titular", "citc_pct",
-              "toneladas", "unidad", "anexo"]]
+    # En la columna del titular, algunos anexos ponen el estado del buque («SINIESTRADO-TRANSFERENCIA EN TRAMITE»):
+    # no es una empresa. Pasa a ``estado`` y el titular queda vacío.
+    estado = d["titular"].str.upper().str.startswith("SINIESTRADO")
+    d["estado"] = d["titular"].where(estado, "")
+    d["titular"] = d["titular"].where(~estado, None)
+    return d[["anio", "especie", "nombre_cientifico", "matricula", "buque", "clave_buque", "titular", "estado",
+              "citc_pct", "toneladas", "unidad", "anexo"]]
 
 
 def clave_buque(nombre: str) -> str:
@@ -170,6 +175,7 @@ def catalogo(cuotas_: pd.DataFrame, gfw: pd.DataFrame | None = None,
     orden = cuotas_.sort_values("anexo")
     base = orden.groupby("matricula", as_index=False).agg(
         buque=("buque", "first"), clave_buque=("clave_buque", "first"), titular=("titular", "first"),
+        estado=("estado", "first"),
         especies_citc=("especie", lambda s: sorted(set(s))),
         toneladas_citc=("toneladas", lambda s: float(s.sum(skipna=True))))
     anchas = cuotas_.pivot_table(index="matricula", columns="especie", values="citc_pct", aggfunc="sum")
