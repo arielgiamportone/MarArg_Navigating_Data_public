@@ -5,6 +5,7 @@
 <a href="https://github.com/arielgiamportone/MarArg_Navigating_Data_public/actions/workflows/ci.yml"><img src="https://github.com/arielgiamportone/MarArg_Navigating_Data_public/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/data-1989--2026-22d3ee?style=flat-square&labelColor=0b1120" alt="Data 1989-2026">
 <a href="https://huggingface.co/ArielGiamportone/mararg-forecast"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20model-mararg--forecast-22d3ee?style=flat-square&labelColor=0b1120" alt="Model on Hugging Face"></a>
+<a href="https://doi.org/10.5281/zenodo.25835598"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25835598.svg" alt="DOI 10.5281/zenodo.25835598"></a>
 <img src="https://img.shields.io/badge/license-MIT-22d3ee?style=flat-square&labelColor=0b1120" alt="MIT">
 </p>
 <p align="center"><a href="README.md">Español</a> · <b>English</b></p>
@@ -165,7 +166,7 @@ points to the latest one). The metadata live in [`CITATION.cff`](CITATION.cff) a
 GitHub shows the ready-made citation under "Cite this repository".
 
 > Giamportone, A. L. (2026). *MarArg: plataforma de datos de la pesca marítima argentina, 1989-2026* (v2.2.0) [Software].
-> Zenodo.
+> Zenodo. https://doi.org/10.5281/zenodo.25835598
 
 If you use the data, please also cite its sources: Ministerio de Agricultura, Ganadería y Pesca, on datos.gob.ar
 (CC BY 4.0), and Subsecretaría de Pesca y Acuicultura.
