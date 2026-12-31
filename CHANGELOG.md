@@ -15,6 +15,11 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
   web, con el límite de la ZEE dibujado también en el mapa de esfuerzo. La franja se calcula una vez con
   `scripts/franja_milla201.py` (`referencia/milla201.geojson`); `mararg buques` la descarga y la procesa cada mes.
 
+### Cambiado
+- **Mapas sin rótulos ni teselas externas**: la tierra firme y los límites se dibujan con Natural Earth (dominio
+  público, `web/datos/costa.json`, generado con `scripts/fondo_mapas.py`), coloreados con el tema claro u oscuro.
+  Ningún servidor externo decide qué nombres se muestran.
+
 ## [2.2.0] - 2026-12-31
 
 Primera versión publicada como release de GitHub y archivada en Zenodo: DOI [10.5281/zenodo.25835598](https://doi.org/10.5281/zenodo.25835598).
