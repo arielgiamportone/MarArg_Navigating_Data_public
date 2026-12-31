@@ -10,6 +10,7 @@ const ARCHIVOS = [
   ["buques_esfuerzo.json", "Horas de pesca aparente por buque y mes"],
   ["milla201.json", "Milla 201: horas por bandera y mes, buques y grilla en la alta mar junto a la ZEE"],
   ["zee_contorno.json", "Contorno de la ZEE argentina (MarineRegions) y de la franja Milla 201"],
+  ["costa.json", "Costa y límites de países para el fondo de los mapas (Natural Earth, dominio público)"],
   ["pronostico.json", "Pronóstico vigente y su evaluación"],
   ["meta.json", "Fechas, fuentes, licencias, versión del modelo y códigos"],
 ];
@@ -32,7 +33,7 @@ export async function render(main, { meta }) {
   ${meta.fuentes.map((f) => `<tr><td><a href="${f.url}">${esc(f.nombre)}</a></td><td>${esc(f.licencia)}</td></tr>`).join("")}
   </tbody></table></div>
   <p class="nota">Los datos de Global Fishing Watch tienen licencia CC BY-NC 4.0: pueden reutilizarse con atribución y sin fines comerciales.
-  El código de MarArg tiene licencia MIT. En el catálogo de buques solo se muestran los titulares que figuran en la norma oficial de cuotas.</p></section>
+  El código de MarArg tiene licencia MIT. El fondo de los mapas usa los contornos de Natural Earth (dominio público), sin rótulos. En el catálogo de buques solo se muestran los titulares que figuran en la norma oficial de cuotas.</p></section>
 
   <div class="rejilla r2 seccion">
   <section class="tarjeta"><h2>Descargas</h2>
