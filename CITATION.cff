@@ -13,6 +13,11 @@ authors:
     given-names: Ariel Luján
     orcid: "https://orcid.org/0009-0000-1607-9743"
 version: 2.2.0
+doi: 10.5281/zenodo.25835598
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25835598
+    description: "Versión 2.2.0 archivada en Zenodo"
 date-released: "2026-12-31"
 license: MIT
 repository-code: "https://github.com/arielgiamportone/MarArg_Navigating_Data_public"

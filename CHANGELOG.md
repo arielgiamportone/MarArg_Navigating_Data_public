@@ -10,7 +10,7 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 
 ## [2.2.0] - 2026-12-31
 
-Primera versión publicada como release de GitHub y archivada en Zenodo con DOI.
+Primera versión publicada como release de GitHub y archivada en Zenodo: DOI [10.5281/zenodo.25835598](https://doi.org/10.5281/zenodo.25835598).
 
 ### Cambiado
 - **La web en GitHub Pages reemplaza a la app de Streamlit.** La web suma lo que solo tenía la app: comparar
