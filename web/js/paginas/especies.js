@@ -71,6 +71,7 @@ async function ficha(main, meta, especies, codigo) {
   </div>
   <div class="rejilla r2 seccion" id="extras"></div>`;
   if (e.citc) await bloqueCitc(main.querySelector("#bloque-citc"), e, meta);
+  if (e.codigo === "calamar-illex") main.querySelector("#bloque-citc").innerHTML = `<div class="aviso info"><strong>Temporada.</strong>Esta especie tiene su propia página de seguimiento: desembarques acumulados frente a otros años, poteros dentro y fuera de la ZEE y pronóstico. <a href="#/calamar">Ver la temporada de calamar</a>.</div>`;
   await bloquesSerie(main, meta, "especie", e.nombre, e.estacionalidad);
   ranking(main.querySelector("#r-puertos"), { items: e.puertos.top, dim: "puerto", meta, titulo: `Puertos de desembarque en ${e.puertos.anio}`, nota: "Solo los puertos que la Subsecretaría detalla por especie." });
   ranking(main.querySelector("#r-flotas"), { items: e.flotas.top, dim: "flota", meta, titulo: `Flotas en ${e.flotas.anio}` });

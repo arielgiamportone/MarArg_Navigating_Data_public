@@ -97,7 +97,8 @@ uv run mararg monitoreo                                    # stores the issue an
 regenerated every month with `mararg web`, and asks the live API for the forecast (falling back to the published
 one if the API is asleep). Pages: home, history 1989-today, ports, species, fleets, a catalogue of 575 vessels
 (quota per species and holder from Disposición SSPyA 1/2026, AIS identity, length, tonnage and fishing hours), a
-fishing-effort map of the Argentine fleet in the EEZ (0.1° cells, by gear), «Milla 201» (fishing by every flag on
+fishing-effort map of the Argentine fleet in the EEZ (0.1° cells, by gear), a squid (Illex) season page (cumulative landings against other years, squid jiggers inside and outside the EEZ,
+map and forecast), «Milla 201» (fishing by every flag on
 the high seas next to the EEZ, 38.5°S-47.5°S: hours by flag and month, vessels, gear and a map), forecasts, and data and method. Every
 profile has its own link and CSV download, every chart its data table; light and dark mode, mobile-friendly.
 
