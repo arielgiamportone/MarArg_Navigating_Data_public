@@ -243,3 +243,34 @@ export function barrasApiladas(el, { categorias, series, formato = ton }) {
       itemStyle: { color: s.color, borderColor: c.superficie, borderWidth: 1, borderRadius: i === series.length - 1 ? [4, 4, 0, 0] : 0 } })),
   });
 }
+
+/**
+ * Dispersión con eje X logarítmico opcional, hasta 3 grupos (colores validados para todos los pares) y una recta de
+ * referencia opcional (y = pendiente · x). puntos: {nombre, x, y, etiqueta}.
+ */
+export function dispersion(el, { grupos, etiquetaX, etiquetaY, formatoX = (v) => num(v), formatoY = (v) => num(v), logX = false, referencia = null, alClic = null }) {
+  const c = colores();
+  const series = grupos.map((g, i) => ({
+    name: g.nombre, type: "scatter", symbolSize: 9, itemStyle: { color: [c.s1, c.s2, c.s3][i], borderColor: c.superficie, borderWidth: 1 },
+    data: g.puntos.map((p) => ({ value: [p.x, p.y], nombre: p.etiqueta, id: p.id })), emphasis: { scale: 1.6 },
+  }));
+  if (referencia) {
+    const xs = grupos.flatMap((g) => g.puntos.map((p) => p.x)).filter((v) => v > 0);
+    const [a, b] = [Math.min(...xs), Math.max(...xs)];
+    // en escala logarítmica la recta y = k·x es una curva: se dibuja con muchos puntos, espaciados en log
+    const n = 60, puntos = Array.from({ length: n + 1 }, (_, i) => (logX ? a * (b / a) ** (i / n) : a + (b - a) * (i / n)));
+    series.push({ name: referencia.nombre, type: "line", data: puntos.map((x) => [x, x * referencia.pendiente]), smooth: false,
+      showSymbol: false, silent: true, lineStyle: { color: c.eje, width: 1.5, type: [6, 4] }, itemStyle: { color: c.eje }, tooltip: { show: false } });
+  }
+  const g = crear(el, {
+    ...base(c),
+    legend: { top: 0, left: 0, textStyle: { color: c.texto2 } },
+    grid: { left: 36, right: 24, top: 40, bottom: 28, containLabel: true },
+    xAxis: eje(c, { type: logX ? "log" : "value", name: etiquetaX, nameLocation: "middle", nameGap: 28, nameTextStyle: { color: c.texto2 }, axisLabel: { color: c.texto2, formatter: (v) => formatoX(v) } }),
+    yAxis: eje(c, { type: "value", name: etiquetaY, nameLocation: "middle", nameRotate: 90, nameGap: 52, nameTextStyle: { color: c.texto2 }, axisLabel: { color: c.texto2, formatter: (v) => formatoY(v) } }),
+    tooltip: { ...base(c).tooltip, trigger: "item", formatter: (p) => `<b>${esc(p.data.nombre ?? "")}</b><br>${esc(etiquetaX)}: ${formatoX(p.value[0])}<br>${esc(etiquetaY)}: ${formatoY(p.value[1])}` },
+    series,
+  });
+  if (alClic) g.on("click", (p) => p.data?.id && alClic(p.data.id));
+  return g;
+}

@@ -224,7 +224,8 @@ def buques(cat: pd.DataFrame, cuotas: pd.DataFrame, esfuerzo: pd.DataFrame | Non
         lista.append(_limpiar({
             "id": f"m{mat}" if tiene_cuota else f"g{vid}",
             "nombre": nombre, "matricula": mat if tiene_cuota else None,
-            "titular": d.get("titular") if tiene_cuota else None,
+            "titular": d.get("titular") if tiene_cuota and isinstance(d.get("titular"), str) else None,
+            "estado": d.get("estado") or None if tiene_cuota else None,
             "cuotas": cuotas_b, "t_citc": _r(d.get("toneladas_citc")) if tiene_cuota else None,
             "gfw": vid if isinstance(vid, str) else None,
             "nombre_ais": d.get("nombre") if isinstance(vid, str) else None,
@@ -380,6 +381,61 @@ def calamar(m: pd.DataFrame, h8999: pd.DataFrame, cat: pd.DataFrame, esfuerzo: p
                      "esfuerzo": esf, "grillas": grillas, "poteros_argentinos": flota_arg, "poteros_alta_mar": alta})
 
 
+def cuota_actividad(cuotas: pd.DataFrame, cat: pd.DataFrame, anio: int, especie: str = "Merluza hubbsi",
+                    umbral_inactivo: float = 50.0) -> dict:
+    """La cuota de cada buque (CITC del año) frente a sus horas de pesca aparente (AIS) en ese mismo año, y lo mismo
+    sumado por titular, porque la cuota es transferible entre los buques de una empresa."""
+    q = cuotas[cuotas["especie"] == especie][["matricula", "buque", "titular", "estado", "citc_pct", "toneladas"]]
+    col, prev = f"horas_{anio}", f"horas_{anio - 1}"
+    cols_h = sorted(c for c in cat.columns if c.startswith("horas_") and c[6:].isdigit())
+    x = q.merge(cat[["matricula", "vesselId", "arte", "eslora_m", *cols_h, "ultima_transmision"]], on="matricula",
+                how="left")
+    x["ultimo_anio_pesca"] = [max((int(c[6:]) for c in cols_h if (getattr(r, c) or 0) >= umbral_inactivo), default=None)
+                              for r in x.itertuples()]
+
+    def situacion(r):
+        if isinstance(r.estado, str) and r.estado:
+            return "siniestrado"
+        if not isinstance(r.vesselId, str):
+            return "sin_ais"
+        return "inactivo" if (getattr(r, col) or 0) < umbral_inactivo else "activo"
+
+    x["situacion"] = [situacion(r) for r in x.itertuples()]
+    con_ais = x[x["situacion"].isin(["activo", "inactivo"])]
+    tot_t, tot_h = con_ais["toneladas"].sum(), con_ais[col].sum()
+    act = x[x["situacion"] == "activo"]
+    hpt = (act[col] / act["toneladas"]).median()
+    buques = [{"id": f"m{r.matricula}", "buque": r.buque, "titular": r.titular if isinstance(r.titular, str) else None,
+               "estado": r.estado or None, "t": _r(r.toneladas), "pct": _r(r.citc_pct, 4), "eslora": _r(r.eslora_m),
+               "horas": _r(getattr(r, col), 0), "horas_prev": _r(getattr(r, prev), 0), "situacion": r.situacion,
+               "indice": _r((getattr(r, col) / tot_h) / (r.toneladas / tot_t), 2)
+               if r.situacion in ("activo", "inactivo") and tot_h else None,
+               "ultima_ais": r.ultima_transmision if isinstance(r.ultima_transmision, str) else None,
+               "ultimo_anio_pesca": int(r.ultimo_anio_pesca) if pd.notna(r.ultimo_anio_pesca) else None}
+              for r in x.sort_values("toneladas", ascending=False).itertuples()]
+    t = x[x["titular"].notna()].groupby("titular").agg(
+        buques=("matricula", "nunique"), t=("toneladas", "sum"),
+        con_ais=("situacion", lambda s: int(s.isin(["activo", "inactivo"]).sum())),
+        inactivos=("situacion", lambda s: int((s == "inactivo").sum())),
+        sin_ais=("situacion", lambda s: int((s == "sin_ais").sum())), horas=(col, "sum"))
+    t_ais = con_ais[con_ais["titular"].notna()].groupby("titular")["toneladas"].sum()
+    total_q = q["toneladas"].sum()
+    titulares = [{"titular": k, "buques": int(r.buques), "t": _r(r.t), "pct_cuota": _r(r.t / total_q * 100, 2),
+                  "horas": _r(r.horas, 0), "pct_horas": _r(r.horas / tot_h * 100, 2) if tot_h else None,
+                  "indice": _r((r.horas / tot_h) / (t_ais.get(k, 0) / tot_t), 2) if t_ais.get(k, 0) and tot_h else None,
+                  "con_ais": int(r.con_ais), "inactivos": int(r.inactivos), "sin_ais": int(r.sin_ais)}
+                 for k, r in t.sort_values("t", ascending=False).iterrows()]
+    from scipy.stats import spearmanr
+
+    rho = spearmanr(act["toneladas"], act[col]).statistic if len(act) > 5 else None
+    resumen = {s: {"buques": int((x["situacion"] == s).sum()), "t": _r(x.loc[x["situacion"] == s, "toneladas"].sum())}
+               for s in ("activo", "inactivo", "sin_ais", "siniestrado")}
+    return _limpiar({"especie": especie, "anio": anio, "umbral_inactivo_h": umbral_inactivo, "total_t": _r(total_q),
+                     "resumen": resumen, "horas_por_tonelada_mediana": _r(hpt, 2), "spearman": _r(rho, 2),
+                     "horas_por_tonelada_total": _r(tot_h / tot_t, 3) if tot_t else None,
+                     "buques": buques, "titulares": titulares})
+
+
 def pronostico(modelo: Path | None) -> dict | None:
     """El pronóstico vigente del registro: de ``modelo`` (carpeta de ``mararg entrenar``) o del Hub."""
     try:
@@ -451,6 +507,9 @@ def exportar(datos: Path, salida: Path, modelo: Path | None = None, monitoreo: P
              if (datos / f"milla201_{n}.parquet").exists()}
     h8999 = pd.read_parquet(datos / "desembarques_1989_1999.parquet")
     tamanos["calamar.json"] = _escribir(salida, "calamar.json", calamar(m, h8999, cat_b, esf, gri, m201c))
+    anio_cuota = int(bproc["cuotas"]["anio"])
+    if f"horas_{anio_cuota}" in cat_b:
+        tamanos["cuotas.json"] = _escribir(salida, "cuotas.json", cuota_actividad(cuotas, cat_b, anio_cuota))
     pr = pronostico(modelo)
     if pr:
         tamanos["pronostico.json"] = _escribir(salida, "pronostico.json", pr)

@@ -29,9 +29,11 @@ def test_la_inconsistencia_de_merluza_de_cola_queda_registrada(cuotas):
     assert obs[0]["suma_filas_t"] == pytest.approx(12155.0) and obs[0]["total_declarado_t"] == 57545.0
 
 
-def test_titular_en_dos_lineas(cuotas):
-    t = cuotas.loc[cuotas["buque"] == "SAGRADO CORAZON", "titular"].iloc[0]
-    assert t.endswith("A INGRESAR")
+def test_titular_en_dos_lineas_y_estado(cuotas):
+    # el texto sigue en la línea siguiente; y como es un estado del buque, no una empresa, va a «estado»
+    f = cuotas.loc[cuotas["buque"] == "SAGRADO CORAZON"].iloc[0]
+    assert f["estado"].endswith("A INGRESAR") and f["estado"].startswith("SINIESTRADO") and pd.isna(f["titular"])
+    assert not cuotas["titular"].dropna().str.upper().str.startswith("SINIESTRADO").any()
 
 
 @pytest.mark.parametrize("a,b", [("VENTARRON 1º", "VENTARRON I"), ("**COALSA SEGUNDO**", "COALSA SEGUNDO"),
