@@ -8,6 +8,10 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 
 ## [Sin publicar]
 
+## [2.2.0] - 2026-12-31
+
+Primera versión publicada como release de GitHub y archivada en Zenodo con DOI.
+
 ### Cambiado
 - **La web en GitHub Pages reemplaza a la app de Streamlit.** La web suma lo que solo tenía la app: comparar
   varias especies o flotas en un gráfico (por año desde 1989 o por mes desde 2014), la media móvil de 12 meses, las
