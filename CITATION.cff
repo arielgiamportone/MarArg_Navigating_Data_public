@@ -14,7 +14,7 @@ version: 2.1.0
 date-released: "2026-12-13"
 license: MIT
 repository-code: "https://github.com/arielgiamportone/MarArg_Navigating_Data_public"
-keywords: [fisheries, Argentina, landings, open data, forecasting, Streamlit]
+keywords: [fisheries, Argentina, landings, open data, forecasting, vessels, fishing effort]
 references:
   - type: data
     title: "Desembarques de capturas marítimas"

@@ -84,3 +84,55 @@ export function noEncontrado(main, seccion, texto) {
   main.innerHTML = `<p class="migas"><a href="#/${seccion}">${texto}</a></p><h1>No encontrado</h1><p>No hay una ficha con ese código. <a href="#/${seccion}">Ver el listado</a>.</p>`;
   return "No encontrado";
 }
+
+/**
+ * Comparador: hasta 4 especies o flotas en un mismo gráfico, mensual (desde 2014) o anual (desde 1989).
+ * Cada entidad toma el primer color libre y lo conserva mientras está elegida (el color sigue a la entidad).
+ */
+export async function comparador(el, { dim, meta, nombres, defecto }) {
+  const [series, anual] = await Promise.all([datos("series.json"), datos("anual.json")]);
+  const { lineas, colores } = await import("../graficos.js");
+  const MAX = 4;
+  const plural = dim === "especie" ? "especies" : "flotas";
+  let vista = "anual";
+  const elegidos = new Map(); // nombre → índice de color
+  el.innerHTML = `<h2>Comparar ${plural}</h2>
+    <p class="nota">Hasta ${MAX} a la vez. Anual: desde 1989 (sin 2000-2013 por ${dim}); mensual: desde 2014.</p>
+    <div class="filtros"><label>Agregar<select><option value="">Elegí…</option>${nombres.map((n) => `<option>${esc(n)}</option>`).join("")}</select></label><span class="vista"></span></div>
+    <div class="chips" aria-live="polite"></div>
+    <div class="grafico alto" role="img" aria-label="Comparación de ${plural}"></div><div class="tabla"></div>`;
+  const sel = el.querySelector("select");
+  const chips = el.querySelector(".chips");
+  const g = el.querySelector(".grafico");
+  const { segmentado } = await import("../util.js");
+  el.querySelector(".vista").append(segmentado([["anual", "Por año"], ["mensual", "Por mes"]], vista, (v) => { vista = v; pintar(); }, "Vista"));
+  let grafico = null;
+  function agregar(n) {
+    if (!n || elegidos.has(n) || elegidos.size >= MAX) return;
+    const usados = new Set(elegidos.values());
+    elegidos.set(n, [0, 1, 2, 3].find((i) => !usados.has(i)));
+  }
+  function pintar() {
+    const c = colores();
+    chips.innerHTML = [...elegidos].map(([n, i]) => `<span class="chip"><i style="background:${c.cat[i]}"></i>${esc(n)}<button type="button" aria-label="Quitar ${esc(n)}" data-n="${esc(n)}">×</button></span>`).join("")
+      || `<span class="nota">Elegí al menos una.</span>`;
+    chips.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { elegidos.delete(b.dataset.n); pintar(); }));
+    sel.disabled = elegidos.size >= MAX;
+    grafico?.dispose();
+    let x, filas;
+    if (vista === "anual") {
+      x = []; for (let a = 1989; a <= meta.portada.anio_actual; a++) x.push(String(a));
+      filas = [...elegidos].map(([n, i]) => ({ nombre: n, color: c.cat[i], valores: x.map((a) => (Number(a) >= 2000 && Number(a) <= 2013) ? null : (anual.series[dim]?.[n]?.[a] ?? null)) }));
+    } else {
+      const desde = series.fechas.indexOf("2014-01");
+      x = series.fechas.slice(desde);
+      filas = [...elegidos].map(([n, i]) => ({ nombre: n, color: c.cat[i], valores: (series.series[dim]?.[n] ?? []).slice(desde).map((v, j) => (series.incompletos.includes(x[j]) ? null : v)) }));
+    }
+    grafico = filas.length ? lineas(g, { x, series: filas, formatoX: vista === "anual" ? (v) => v : (v) => (v.endsWith("-01") ? v.slice(0, 4) : ""), etiquetaX: vista === "anual" ? (v) => v : (v) => mes(v, true) }) : null;
+    el.querySelector(".tabla").innerHTML = filas.length ? tablaPlegable([vista === "anual" ? "Año" : "Mes", ...filas.map((f) => ({ t: f.nombre, num: true }))],
+      x.map((a, j) => [vista === "anual" ? a : mes(a), ...filas.map((f) => num(f.valores[j]))]).filter((r) => r.slice(1).some((v) => v !== "—"))) : "";
+  }
+  sel.addEventListener("change", () => { agregar(sel.value); sel.value = ""; pintar(); });
+  defecto.forEach(agregar);
+  pintar();
+}

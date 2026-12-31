@@ -1,5 +1,5 @@
 import { datos, num, ton, delta, esc } from "../util.js";
-import { kpisFicha, bloquesSerie, ranking, noEncontrado } from "./comun.js";
+import { kpisFicha, bloquesSerie, ranking, noEncontrado, comparador } from "./comun.js";
 
 const DESCRIPCION = {
   Altura: "Buques fresqueros de altura: conservan la captura en hielo y operan lejos de la costa, sobre todo sobre merluza.",
@@ -26,7 +26,10 @@ export async function render(main, { meta, params }) {
     <span class="val" style="font-size:1.25rem;font-weight:700">${ton(f.t12)}</span><br>
     <span class="s">${delta(f.var12, "")} · ${num(f.part, 1)} % del total</span><br>
     <span class="s">${esc(DESCRIPCION[f.nombre] ?? "")}</span></a>`).join("")}</div>`).join("")}
+  <section class="tarjeta seccion" id="comparar"></section>
   <p class="nota seccion">El listado de buques por arte está en el <a href="#/buques">catálogo de buques</a>.</p>`;
+  const orden = [...flotas].sort((a, b) => b.t12 - a.t12).map((f) => f.nombre);
+  await comparador(main.querySelector("#comparar"), { dim: "flota", meta, nombres: orden, defecto: orden.slice(0, 3) });
   return "Flotas";
 }
 

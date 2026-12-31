@@ -2,7 +2,6 @@
 
 <p align="center">
 <a href="https://arielgiamportone.github.io/MarArg_Navigating_Data_public/"><img src="https://img.shields.io/badge/web-MarArg-22d3ee?style=flat-square&labelColor=0b1120" alt="Website"></a>
-<a href="https://mararg.streamlit.app"><img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Live app"></a>
 <a href="https://github.com/arielgiamportone/MarArg_Navigating_Data_public/actions/workflows/ci.yml"><img src="https://github.com/arielgiamportone/MarArg_Navigating_Data_public/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/data-1989--2026-22d3ee?style=flat-square&labelColor=0b1120" alt="Data 1989-2026">
 <a href="https://huggingface.co/ArielGiamportone/mararg-forecast"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20model-mararg--forecast-22d3ee?style=flat-square&labelColor=0b1120" alt="Model on Hugging Face"></a>
@@ -51,7 +50,7 @@ The result is mixed and is published as it is:
 - They **improve little or not at all** for shrimp, Rawson, Puerto Madryn, Caleta Olivia / Paula and whitemouth
   croaker: the error stays above that of an in-sample naive forecast (MASE above 1). Management decisions (area
   openings and closures, quotas), which the landings history cannot anticipate, probably weigh in.
-- The app picks, for each series, the model that did best in that evaluation, and says so when none beats the
+- The website and the API publish, for each series, the model that did best in that evaluation, and says so when none beats the
   naive forecast.
 - The **80 % interval** is also chosen per series: the model's own or one calibrated on observed errors, whichever
   has the lower *interval score* in an evaluation that never looks ahead. Across the 26 series, the median gap
@@ -60,7 +59,7 @@ The result is mixed and is published as it is:
 
 ## From model to production
 
-The forecast does not live only inside the app: it is trained, versioned, served and monitored like a production
+The forecast does not live only inside the website: it is trained, versioned, served and monitored like a production
 model, using free services: GitHub Actions, the Hugging Face Hub and Render.
 
 ```mermaid
@@ -68,7 +67,7 @@ flowchart LR
   A[GitHub Actions<br/>monthly] -->|new data| B[Retrain<br/>26 series]
   B -->|version YYYY.MM| C[(Registry<br/>Hugging Face Hub)]
   C --> D[FastAPI API<br/>Docker on Render]
-  D --> E[Streamlit app]
+  D --> E[Website on GitHub Pages]
   B --> F[Monitoring<br/>issued vs actual]
 ```
 
@@ -77,7 +76,7 @@ flowchart LR
 | Training | [`datos.yml`](.github/workflows/datos.yml), monthly | Rebuilds the data, evaluates the three models on 26 series (total, 8 ports, 8 species and 9 fleets) and fits the one with the lowest MASE |
 | Registry | [`ArielGiamportone/mararg-forecast`](https://huggingface.co/ArielGiamportone/mararg-forecast) | One model per series, a model card with the metrics, a tagged version (`v2026.11`) and the exact library versions |
 | Serving | [Render](https://mararg-api-dogx.onrender.com/docs) ([`render.yaml`](render.yaml)) | FastAPI in Docker: `/health`, `/series`, `/forecast`, `/catalog`, `/docs`. Render rebuilds it when the code changes, and it loads each new registry version by itself (checked hourly) |
-| Consumption | The app | Requests the forecast from the API and shows which version served it; if the API does not answer (the free plan sleeps when idle), it computes the forecast itself |
+| Consumption | The website | Requests the forecast from the API and shows which version served it; if the API does not answer (the free plan sleeps when idle), it shows the forecast published in `web/datos` |
 | Shared catalogue | [`catalogo.py`](src/mararg/catalogo.py), published with the model and at `/catalog` | One code per species, port and fleet (the series' own), with scientific name and FAO Alpha-3 code from the [official SSPyA list](https://magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/_evolucion/Listado3.pdf) and ASFIS; `equivalencias.csv` maps it to other projects' identifiers |
 | Monitoring | [`data/monitoreo/`](data/monitoreo) | Each monthly issue is stored and never rewritten; once the data arrives, it is compared with the actual value and with the seasonal naive forecast |
 
@@ -100,18 +99,8 @@ one if the API is asleep). Pages: home, history 1989-today, ports, species, flee
 fishing-effort map of the Argentine fleet in the EEZ (0.1° cells, by gear), forecasts, and data and method. Every
 profile has its own link and CSV download, every chart its data table; light and dark mode, mobile-friendly.
 
-## The app
-
-**[Open the app → mararg.streamlit.app](https://mararg.streamlit.app)**
-
-Five sections: national overview with a map, port profile (trend, seasonality, dependence on a single species
-measured with the HHI, and the fleets that land there), species and fleets, forecasting with its evaluation, and
-data and method (with a CSV download). The interface is in Spanish.
-
-```bash
-uv sync
-uv run streamlit run app/streamlit_app.py
-```
+The Streamlit app (mararg.streamlit.app) that came with the 2.x versions has been replaced by this website; that
+address stays up and redirects here, so old links do not break.
 
 ## The data
 
@@ -157,7 +146,7 @@ clean datasets in Parquet.
 | Data | 2010-2019, a CSV whose breakdown was shuffled across rows, undetected | 1989-2026 (without 2000-2009), downloaded from the source, cross-checked against a second source and rebuildable; vessels with quota and AIS activity |
 | Website | — | Own site with port, species, fleet and vessel profiles, an effort map and downloads |
 | Models | Regression, random forest and neural networks with a random split: R² between -0.18 and 0.02, i.e. they did not predict | Descriptive indicators and forecasting with time-based validation against the seasonal naive forecast |
-| App | Pre-rendered maps (a 36 MB HTML file), a section with an unfinished model | Map computed on the fly, port profile, forecasts with their error |
+| App | Pre-rendered maps (a 36 MB HTML file), a section with an unfinished model | Replaced by the website: maps computed on the fly, profiles with their own link, forecasts with their error |
 | Code | A 76 MB notebook | `mararg` package, tests and CI |
 
 The original repository remains private: it holds models and experiment logs that add nothing here.

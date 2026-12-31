@@ -1,4 +1,4 @@
-import { esc, num, mes } from "../util.js";
+import { esc, num, mes, datos, descargarCSV } from "../util.js";
 
 const ARCHIVOS = [
   ["series.json", "Series mensuales 2010-hoy: total, puertos, especies y flotas"],
@@ -34,6 +34,8 @@ export async function render(main, { meta }) {
 
   <div class="rejilla r2 seccion">
   <section class="tarjeta"><h2>Descargas</h2>
+    <p><button class="boton" type="button" id="csv-todo">Descargar todas las series mensuales (CSV)</button>
+    <span class="nota">Formato largo: mes, dimensión, serie, toneladas y si el mes está completo.</span></p>
     <p>Los archivos que usa esta web, en JSON:</p>
     <ul>${ARCHIVOS.map(([a, d]) => `<li><a href="datos/${a}" download>${a}</a> · ${d}</li>`).join("")}
     ${(meta.grillas ?? []).map((a) => `<li><a href="datos/esfuerzo_${a}.json" download>esfuerzo_${a}.json</a> · grilla de horas de pesca ${a}, celdas de 0,1°</li>`).join("")}</ul>
@@ -67,5 +69,15 @@ export async function render(main, { meta }) {
   <p class="cita">Giamportone, A. L. (${anio}). MarArg: desembarques de la pesca marítima argentina (versión ${esc(meta.modelo?.version ?? "")}). ${esc(repo)}
 Fuentes: Ministerio de Agricultura, Ganadería y Pesca (CC BY 4.0); Subsecretaría de Pesca y Acuicultura; ${esc(meta.buques.cuotas.norma)}; Global Fishing Watch (CC BY-NC 4.0).</p>
   <p class="nota">También en formato <a href="${repo}/blob/main/CITATION.cff">CITATION.cff</a>. Proyecto de Ariel Giamportone, investigador y líder del proyecto, en el marco de Pesqueros en IA.</p></section>`;
+  main.querySelector("#csv-todo").addEventListener("click", async () => {
+    const s = await datos("series.json");
+    const filas = [];
+    for (const [dim, vals] of Object.entries(s.series)) {
+      for (const [valor, v] of Object.entries(vals)) {
+        v.forEach((t, i) => { if (t != null) filas.push({ mes: s.fechas[i], dimension: dim, serie: valor, toneladas: t, completo: !s.incompletos.includes(s.fechas[i]) }); });
+      }
+    }
+    descargarCSV(`mararg_series_mensuales_${meta.datos_hasta}.csv`, filas);
+  });
   return "Datos y método";
 }

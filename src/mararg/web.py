@@ -125,8 +125,8 @@ def puertos(m, tabla, esp_puerto, puerto_flota) -> list[dict]:
         fila = u.loc[nombre] if nombre in u.index else None
         ep = esp_puerto[(esp_puerto["puerto"] == nombre) & (esp_puerto["anio"] == ultimo)]
         ep = ep.groupby("especie")["toneladas"].sum().sort_values(ascending=False)
-        pf = puerto_flota[(puerto_flota["puerto"] == nombre) & (puerto_flota["anio"] == ultimo)]
-        pf = pf.groupby("flota")["toneladas"].sum().sort_values(ascending=False)
+        pfa = puerto_flota[puerto_flota["puerto"] == nombre].groupby(["anio", "flota"])["toneladas"].sum()
+        pf = pfa.loc[ultimo].sort_values(ascending=False) if ultimo in pfa.index.get_level_values(0) else pfa.iloc[:0]
         c = conc[conc["puerto"] == nombre].sort_values("anio")
         salida.append({
             "codigo": C.codigo("puerto", nombre), "nombre": nombre, "provincia": r.provincia,
@@ -137,6 +137,8 @@ def puertos(m, tabla, esp_puerto, puerto_flota) -> list[dict]:
             "estacionalidad": _estacionalidad(_serie(m, "puerto", nombre)),
             "especies": {"anio": ultimo, "top": [[k, _r(v)] for k, v in ep.head(10).items()]},
             "flotas": {"anio": ultimo, "top": [[k, _r(v)] for k, v in pf.items()]},
+            "flotas_anual": {str(int(a)): {f: _r(v) for f, v in g.droplevel(0).items() if v > 0}
+                             for a, g in pfa.groupby(level=0)},
             "hhi": [[int(x.anio), _r(x.hhi, 0), x.especie_principal, _r(x.peso_principal_pct)] for x in c.itertuples()],
         })
     return salida

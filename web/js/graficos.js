@@ -11,6 +11,7 @@ export function colores() {
   return {
     texto: v("--texto"), texto2: v("--texto-2"), grilla: v("--grilla"), eje: v("--eje"), superficie: v("--superficie"),
     borde: v("--borde"), s1: v("--s1"), s2: v("--s2"), s3: v("--s3"), pos: v("--div-pos"), neg: v("--div-neg"),
+    cat: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => v(`--s${i}`)),
     seq: [v("--seq-100"), v("--seq-250"), v("--seq-400"), v("--seq-550"), v("--seq-700")],
   };
 }
@@ -202,5 +203,43 @@ export function barrasSimples(el, { categorias, valores, color, formato = (v) =>
     yAxis: eje(c, { type: "value", splitNumber: 4, axisLabel: { color: c.texto2, formatter: (v) => num(v) } }),
     tooltip: { ...base(c).tooltip, trigger: "axis", axisPointer: { type: "shadow" }, formatter: (ps) => `<b>${ps[0].name}</b><br>${formato(ps[0].value)} ${etiqueta}` },
     series: [{ type: "bar", data: valores, barMaxWidth: 26, itemStyle: { color: color || c.s1, borderRadius: [4, 4, 0, 0] } }],
+  });
+}
+
+/** Varias series sobre un eje de categorías (meses o años), una línea y un color por entidad, con leyenda. */
+export function lineas(el, { x, series, formatoX = (v) => v, etiquetaX = (v) => v, nulosComoHueco = true }) {
+  const c = colores();
+  return crear(el, {
+    ...base(c),
+    legend: { top: 0, left: 0, textStyle: { color: c.texto2 }, itemWidth: 16, itemHeight: 3 },
+    grid: { left: 8, right: 16, top: 34, bottom: 8, containLabel: true },
+    xAxis: eje(c, { type: "category", data: x, boundaryGap: false, splitLine: { show: false }, axisLabel: { color: c.texto2, formatter: formatoX, hideOverlap: true } }),
+    yAxis: ejeTon(c),
+    tooltip: {
+      ...base(c).tooltip, trigger: "axis", axisPointer: { type: "line", lineStyle: { color: c.eje } },
+      formatter: (ps) => `<b>${esc(etiquetaX(ps[0].axisValue))}</b><br>` + ps.filter((p) => p.value != null)
+        .sort((a, b) => b.value - a.value).map((p) => `${p.marker} ${esc(p.seriesName)}: <b>${ton(p.value)}</b>`).join("<br>"),
+    },
+    series: series.map((s) => ({ name: s.nombre, type: "line", data: s.valores, showSymbol: false, symbolSize: 8, connectNulls: !nulosComoHueco,
+      lineStyle: { width: 2, color: s.color, type: s.punteada ? [6, 4] : "solid" }, itemStyle: { color: s.color }, emphasis: { focus: "series" } })),
+  });
+}
+
+/** Barras apiladas por año (2 px de superficie entre segmentos), con leyenda. */
+export function barrasApiladas(el, { categorias, series }) {
+  const c = colores();
+  return crear(el, {
+    ...base(c),
+    legend: { top: 0, left: 0, textStyle: { color: c.texto2 }, itemWidth: 12, itemHeight: 12 },
+    grid: { left: 8, right: 16, top: 56, bottom: 8, containLabel: true },
+    xAxis: eje(c, { type: "category", data: categorias, splitLine: { show: false } }),
+    yAxis: ejeTon(c),
+    tooltip: {
+      ...base(c).tooltip, trigger: "axis", axisPointer: { type: "shadow" },
+      formatter: (ps) => `<b>${ps[0].axisValue}</b><br>` + ps.filter((p) => p.value).reverse()
+        .map((p) => `${p.marker} ${esc(p.seriesName)}: <b>${ton(p.value)}</b>`).join("<br>"),
+    },
+    series: series.map((s, i) => ({ name: s.nombre, type: "bar", stack: "t", data: s.valores, barMaxWidth: 26,
+      itemStyle: { color: s.color, borderColor: c.superficie, borderWidth: 1, borderRadius: i === series.length - 1 ? [4, 4, 0, 0] : 0 } })),
   });
 }

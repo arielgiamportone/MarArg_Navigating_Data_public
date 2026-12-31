@@ -8,6 +8,12 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 
 ## [Sin publicar]
 
+### Cambiado
+- **La web en GitHub Pages reemplaza a la app de Streamlit.** La web suma lo que solo tenía la app: comparar
+  varias especies o flotas en un gráfico (por año desde 1989 o por mes desde 2014), la media móvil de 12 meses, las
+  flotas de cada puerto año por año y la descarga de todas las series mensuales en un CSV. mararg.streamlit.app
+  queda como una redirección a la web; el paquete ya no depende de Streamlit, Plotly ni pydeck.
+
 ### Añadido
 - **Web propia** en GitHub Pages (`web/`): inicio, historia 1989-hoy, fichas de puertos, especies y flotas,
   catálogo de buques, mapa de esfuerzo pesquero, pronóstico (en vivo desde la API, con respaldo) y datos y método.

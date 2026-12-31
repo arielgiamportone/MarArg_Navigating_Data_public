@@ -1,5 +1,5 @@
 import { datos, num, ton, pct, esc, h, normal, tablaOrdenable, descargarCSV, tablaPlegable, segmentado } from "../util.js";
-import { kpisFicha, bloquesSerie, ranking, noEncontrado } from "./comun.js";
+import { kpisFicha, bloquesSerie, ranking, noEncontrado, comparador } from "./comun.js";
 
 const PROYECTOS = {
   "cfp-audit-intelligence": ["CFP Audit Intelligence", "https://github.com/arielgiamportone/cfp-audit-intelligence"],
@@ -18,7 +18,8 @@ export async function render(main, { meta, params }) {
     <div class="filtros" id="filtros"><label>Buscar<input type="search" id="q" placeholder="Nombre común, científico o código FAO"></label></div>
     <div id="tabla"></div>
     <p><button class="boton" type="button" id="csv">Descargar el catálogo (CSV)</button></p>
-  </section>`;
+  </section>
+  <section class="tarjeta seccion" id="comparar"></section>`;
   let grupo = "", soloCuota = false, conDatos = true;
   const f = main.querySelector("#filtros");
   f.append(segmentado([["", "Todos los grupos"], ...grupos.map((g) => [g, g])], grupo, (g) => { grupo = g; filtrar(); }, "Grupo"));
@@ -47,6 +48,8 @@ export async function render(main, { meta, params }) {
   main.querySelector("#csv").addEventListener("click", () => descargarCSV("mararg_especies.csv", especies.map((e) => ({
     codigo: e.codigo, nombre: e.nombre, nombre_cientifico: e.cientifico, alfa3: e.alfa3, ingles: e.ingles, grupo: e.grupo,
     toneladas_12m: e.t12, variacion_pct: e.var12, participacion_pct: e.part, citc_buques: e.citc?.buques ?? null, citc_toneladas: e.citc?.toneladas ?? null }))));
+  const orden = especies.filter((e) => e.t12 && !e.agregado).sort((a, b) => b.t12 - a.t12).map((e) => e.nombre);
+  await comparador(main.querySelector("#comparar"), { dim: "especie", meta, nombres: orden, defecto: orden.slice(0, 3) });
   return "Especies";
 }
 

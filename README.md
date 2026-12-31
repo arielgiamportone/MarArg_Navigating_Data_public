@@ -2,7 +2,6 @@
 
 <p align="center">
 <a href="https://arielgiamportone.github.io/MarArg_Navigating_Data_public/"><img src="https://img.shields.io/badge/web-MarArg-22d3ee?style=flat-square&labelColor=0b1120" alt="Web"></a>
-<a href="https://mararg.streamlit.app"><img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="App en vivo"></a>
 <a href="https://github.com/arielgiamportone/MarArg_Navigating_Data_public/actions/workflows/ci.yml"><img src="https://github.com/arielgiamportone/MarArg_Navigating_Data_public/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/datos-1989--2026-22d3ee?style=flat-square&labelColor=0b1120" alt="Datos 1989-2026">
 <a href="https://huggingface.co/ArielGiamportone/mararg-forecast"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20modelo-mararg--forecast-22d3ee?style=flat-square&labelColor=0b1120" alt="Modelo en Hugging Face"></a>
@@ -50,7 +49,7 @@ El resultado es mixto y se publica tal cual:
 - **Mejoran poco o nada** en el langostino, Rawson, Puerto Madryn, Caleta Olivia / Paula y la corvina: el error
   sigue por encima del de un pronóstico ingenuo dentro de la muestra (MASE mayor que 1). Probablemente pesan las
   decisiones de gestión (aperturas y cierres de zonas, cupos), que la historia de los desembarques no anticipa.
-- La app elige en cada serie el modelo que mejor resultó en esa evaluación, y avisa cuando ninguno supera al
+- La web y la API publican en cada serie el modelo que mejor resultó en esa evaluación, y avisa cuando ninguno supera al
   ingenuo.
 - El **intervalo del 80 %** también se elige por serie: el del modelo o uno calibrado con los errores observados,
   el que tenga menor *interval score* en una evaluación que no mira el futuro. En las 26 series, la distancia
@@ -59,7 +58,7 @@ El resultado es mixto y se publica tal cual:
 
 ## Del modelo a producción
 
-El pronóstico no vive solo dentro de la app: se entrena, se versiona, se sirve y se vigila como un modelo en
+El pronóstico no vive solo dentro de la web: se entrena, se versiona, se sirve y se vigila como un modelo en
 producción, con servicios gratuitos: GitHub Actions, el Hub de Hugging Face y Render.
 
 ```mermaid
@@ -67,7 +66,7 @@ flowchart LR
   A[GitHub Actions<br/>cada mes] -->|datos nuevos| B[Reentrenar<br/>26 series]
   B -->|versión AAAA.MM| C[(Registro<br/>Hugging Face Hub)]
   C --> D[API FastAPI<br/>Docker en Render]
-  D --> E[App Streamlit]
+  D --> E[Web en GitHub Pages]
   B --> F[Monitoreo<br/>emitido vs observado]
 ```
 
@@ -76,7 +75,7 @@ flowchart LR
 | Entrenamiento | [`datos.yml`](.github/workflows/datos.yml), cada mes | Reconstruye los datos, evalúa los tres modelos en 26 series (total, 8 puertos, 8 especies y 9 flotas) y ajusta el de menor MASE |
 | Registro | [`ArielGiamportone/mararg-forecast`](https://huggingface.co/ArielGiamportone/mararg-forecast) | Un modelo por serie, ficha del modelo con las métricas, versión etiquetada (`v2026.11`) y versiones exactas de las librerías |
 | Servicio | [Render](https://mararg-api-dogx.onrender.com/docs) ([`render.yaml`](render.yaml)) | API FastAPI en Docker: `/health`, `/series`, `/forecast`, `/catalog`, `/docs`. Render la reconstruye al cambiar el código y ella misma carga cada versión nueva del registro (lo comprueba cada hora) |
-| Consumo | La app | Pide el pronóstico a la API y dice qué versión lo sirvió; si la API no responde (el plan gratuito se duerme sin uso), lo calcula ella misma |
+| Consumo | La web | Pide el pronóstico a la API y dice qué versión lo sirvió; si la API no responde (el plan gratuito se duerme sin uso), muestra el pronóstico publicado en `web/datos` |
 | Catálogo común | [`catalogo.py`](src/mararg/catalogo.py), publicado con el modelo y en `/catalog` | Un código por especie, puerto y flota (el de las series), con nombre científico y código Alfa-3 FAO del [listado oficial de la SSPyA](https://magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/_evolucion/Listado3.pdf) y la lista ASFIS; `equivalencias.csv` lo traduce a los identificadores de otros proyectos |
 | Monitoreo | [`data/monitoreo/`](data/monitoreo) | Cada emisión mensual se guarda sin reescribirse y, cuando llega el dato, se compara con lo observado y con el ingenuo estacional |
 
@@ -114,18 +113,8 @@ uv run mararg web                       # regenera web/datos
 python3 -m http.server -d web 8000      # la web en local
 ```
 
-## La app
-
-**[Abrir la app → mararg.streamlit.app](https://mararg.streamlit.app)**
-
-Cinco secciones: panorama nacional con mapa, ficha por puerto (evolución, estacionalidad, dependencia de una
-especie con el índice HHI y flotas que descargan), especies y flotas, pronóstico con su evaluación, y datos y
-método (con descarga en CSV).
-
-```bash
-uv sync
-uv run streamlit run app/streamlit_app.py
-```
+La app de Streamlit (mararg.streamlit.app) que acompañó a las versiones 2.x quedó reemplazada por esta web; esa
+dirección sigue activa y redirige aquí, para que los enlaces viejos no se rompan.
 
 ## Los datos
 
@@ -171,7 +160,7 @@ los conjuntos limpios en Parquet.
 | Datos | 2010-2019, un CSV con el desglose cruzado entre filas sin detectar | 1989-2026 (sin 2000-2009), descargados de la fuente, controlados contra otra fuente y reconstruibles; buques con cuota y actividad AIS |
 | Web | — | Sitio propio con fichas de puertos, especies, flotas y buques, mapa de esfuerzo y descargas |
 | Modelos | Regresión, bosque aleatorio y redes con partición aleatoria: R² entre -0,18 y 0,02, es decir, no predecían | Indicadores descriptivos y pronóstico con validación temporal contra el ingenuo estacional |
-| App | Mapas pregenerados (un HTML de 36 MB), una sección con el modelo sin terminar | Mapa calculado al vuelo, ficha por puerto, pronóstico con su error |
+| App | Mapas pregenerados (un HTML de 36 MB), una sección con el modelo sin terminar | Reemplazada por la web: mapas calculados al vuelo, fichas con enlace propio, pronóstico con su error |
 | Código | Notebook de 76 MB | Paquete `mararg`, pruebas y CI |
 
 El repo original sigue siendo privado: contiene modelos y registros de experimentos que no aportan aquí.
@@ -201,7 +190,8 @@ Si usás los datos, citá también sus fuentes: Ministerio de Agricultura, Ganad
 src/mararg/   sspya.py (lector de tablas) · normalizar.py · fuentes.py · construir.py · indicadores.py · pronostico.py
               registro.py (entrenar y empaquetar) · monitoreo.py
 api/          main.py (FastAPI) · Dockerfile (desplegada en Render con render.yaml)
-app/          streamlit_app.py
+web/          index.html · css/ · js/ · datos/ (JSON de `mararg web`)
+app/          streamlit_app.py (solo redirige mararg.streamlit.app a la web)
 data/         raw/ (fuentes) · processed/ (Parquet, evaluacion.csv, procedencia.json)
 scripts/      evaluar.py · figuras.py · figura_banner.py
 tests/        lector, nombres, datos y pronóstico

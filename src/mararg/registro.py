@@ -177,7 +177,7 @@ flota. Se reentrenan cada mes en GitHub Actions con los datos oficiales y los si
 (https://mararg-api-dogx.onrender.com/docs), que carga cada versión nueva de este registro.
 
 - **Código:** https://github.com/arielgiamportone/MarArg_Navigating_Data_public
-- **App:** https://mararg.streamlit.app
+- **Web:** https://arielgiamportone.github.io/MarArg_Navigating_Data_public/
 - **Versión:** {version['version']} · datos hasta {version['datos_hasta']} · entrenado {version['entrenado']}
 - **Commit:** `{version['commit']}`
 

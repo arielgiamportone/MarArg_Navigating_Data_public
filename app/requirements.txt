@@ -1,0 +1,2 @@
+# Streamlit Community Cloud: la app es solo una redirección a la web
+streamlit>=1.50
