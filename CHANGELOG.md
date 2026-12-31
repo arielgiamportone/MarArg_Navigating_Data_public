@@ -8,6 +8,13 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 
 ## [Sin publicar]
 
+### Añadido
+- **Milla 201**: la pesca de todas las banderas en la alta mar al este de la ZEE argentina (38,5°S-47,5°S, hasta
+  50°O), con datos de Global Fishing Watch desde 2020: horas por bandera y mes, buques, artes y una grilla de 0,1°.
+  En 2025, 666.736 horas de pesca aparente de 579 buques de 16 banderas; el 59 % de bandera china. Página nueva en la
+  web, con el límite de la ZEE dibujado también en el mapa de esfuerzo. La franja se calcula una vez con
+  `scripts/franja_milla201.py` (`referencia/milla201.geojson`); `mararg buques` la descarga y la procesa cada mes.
+
 ## [2.2.0] - 2026-12-31
 
 Primera versión publicada como release de GitHub y archivada en Zenodo: DOI [10.5281/zenodo.25835598](https://doi.org/10.5281/zenodo.25835598).

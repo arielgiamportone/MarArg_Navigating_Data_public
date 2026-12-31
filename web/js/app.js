@@ -8,10 +8,11 @@ import * as especies from "./paginas/especies.js";
 import * as flotas from "./paginas/flotas.js";
 import * as buques from "./paginas/buques.js";
 import * as esfuerzo from "./paginas/esfuerzo.js";
+import * as milla201 from "./paginas/milla201.js";
 import * as pronostico from "./paginas/pronostico.js";
 import * as metodo from "./paginas/datos.js";
 
-const RUTAS = { "": inicio, historia, puertos, especies, flotas, buques, esfuerzo, pronostico, datos: metodo };
+const RUTAS = { "": inicio, historia, puertos, especies, flotas, buques, esfuerzo, milla201, pronostico, datos: metodo };
 const main = document.getElementById("contenido");
 let mapas = [];
 

@@ -226,18 +226,18 @@ export function lineas(el, { x, series, formatoX = (v) => v, etiquetaX = (v) => 
 }
 
 /** Barras apiladas por año (2 px de superficie entre segmentos), con leyenda. */
-export function barrasApiladas(el, { categorias, series }) {
+export function barrasApiladas(el, { categorias, series, formato = ton }) {
   const c = colores();
   return crear(el, {
     ...base(c),
     legend: { top: 0, left: 0, textStyle: { color: c.texto2 }, itemWidth: 12, itemHeight: 12 },
     grid: { left: 8, right: 16, top: 56, bottom: 8, containLabel: true },
     xAxis: eje(c, { type: "category", data: categorias, splitLine: { show: false } }),
-    yAxis: ejeTon(c),
+    yAxis: eje(c, { type: "value", splitNumber: 4, axisLabel: { color: c.texto2, formatter: (v) => formato(v, true) } }),
     tooltip: {
       ...base(c).tooltip, trigger: "axis", axisPointer: { type: "shadow" },
       formatter: (ps) => `<b>${ps[0].axisValue}</b><br>` + ps.filter((p) => p.value).reverse()
-        .map((p) => `${p.marker} ${esc(p.seriesName)}: <b>${ton(p.value)}</b>`).join("<br>"),
+        .map((p) => `${p.marker} ${esc(p.seriesName)}: <b>${formato(p.value)}</b>`).join("<br>"),
     },
     series: series.map((s, i) => ({ name: s.nombre, type: "bar", stack: "t", data: s.valores, barMaxWidth: 26,
       itemStyle: { color: s.color, borderColor: c.superficie, borderWidth: 1, borderRadius: i === series.length - 1 ? [4, 4, 0, 0] : 0 } })),

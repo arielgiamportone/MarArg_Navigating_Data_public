@@ -19,7 +19,7 @@ export async function render(main, { meta }) {
     <div class="filtros" id="filtros"></div>
     <div class="mapa alto" id="mapa" role="region" aria-label="Mapa de horas de pesca por celda"></div>
     <div class="leyenda" id="leyenda"></div>
-    <p class="nota" id="hover" aria-live="polite">Pase el cursor o toque una celda para ver sus horas.</p>
+    <p class="nota" id="hover" aria-live="polite">Línea: límite de la ZEE argentina (MarineRegions). Pase el cursor o toque una celda para ver sus horas. La pesca de otras banderas fuera de la ZEE está en <a href="#/milla201">Milla 201</a>.</p>
   </section>
   <div class="rejilla r2 seccion">
     <section class="tarjeta" id="resumen"></section>
@@ -37,6 +37,9 @@ export async function render(main, { meta }) {
   const c = colores();
   const rampa = oscuro() ? [...c.seq].reverse() : c.seq;
   const m = crearMapa(main.querySelector("#mapa"), { centro: [-44, -61], zoom: 5, extra: ' · Pesca aparente: <a href="https://globalfishingwatch.org">Global Fishing Watch</a> (CC BY-NC 4.0)' });
+  datos("zee_contorno.json").then((zee) => {
+    for (const anillo of zee.anillos) L.polyline(anillo.map(([lon, lat]) => [lat, lon]), { color: c.texto, weight: 1.5, opacity: 0.7, interactive: false }).addTo(m);
+  }).catch(() => {});
   let capa = null;
   let indice = new Map();
   const hover = main.querySelector("#hover");

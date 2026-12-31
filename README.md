@@ -103,6 +103,7 @@ ningún servicio esté despierto.
 | Puertos, especies, flotas | Ficha de cada uno: serie, estacionalidad, rankings cruzados, concentración (HHI), stocks, nombre científico y código FAO, cuota y proyectos relacionados |
 | Buques | Catálogo de 575 buques: cuota por especie y titular (Disposición SSPyA 1/2026), identidad AIS, eslora, arqueo y horas de pesca; concentración de la cuota de merluza por titular |
 | Mapa de esfuerzo | Horas de pesca aparente de la flota argentina en la ZEE, en celdas de 0,1°, por arte y año |
+| Milla 201 | La pesca de todas las banderas en la alta mar junto a la ZEE (38,5°S-47,5°S): horas por bandera y mes, buques, artes y mapa |
 | Pronóstico | Las 26 series, con el error de cada modelo y la cobertura real del intervalo |
 | Datos y método | Fuentes, licencias, descargas, inconsistencias encontradas en las fuentes, cómo citar |
 

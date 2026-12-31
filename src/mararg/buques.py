@@ -209,7 +209,8 @@ def _corte20(nombre: str) -> str:
 
 def construir(raw: Path, salida: Path) -> dict[str, pd.DataFrame]:
     """Escribe en ``salida``: ``cuotas_citc.parquet`` (buque × especie), ``buques.parquet`` (catálogo),
-    ``gfw_esfuerzo.parquet`` (buque × mes), ``gfw_grilla.parquet`` (celdas de 0,1° por arte y año) y
+    ``gfw_esfuerzo.parquet`` (buque × mes), ``gfw_grilla.parquet`` (celdas de 0,1° por arte y año),
+    ``milla201_*.parquet`` (todas las banderas en la franja de alta mar: bandera × mes, buque × año y grilla) y
     ``buques_procedencia.json`` (fuentes, licencias y observaciones sobre los documentos oficiales)."""
     import json
 
@@ -225,6 +226,10 @@ def construir(raw: Path, salida: Path) -> dict[str, pd.DataFrame]:
     if g:
         g["esfuerzo"].to_parquet(salida / "gfw_esfuerzo.parquet", index=False)
         g["grilla"].to_parquet(salida / "gfw_grilla.parquet", index=False)
+    m201 = gfw.construir_milla201(raw)
+    for nombre, d in m201.items():
+        if len(d):
+            d.to_parquet(salida / f"milla201_{nombre}.parquet", index=False)
     proc_gfw = raw / "gfw" / "procedencia.json"
     (salida / "buques_procedencia.json").write_text(json.dumps({
         "cuotas": {**DISPOSICION, "anexos": {n: v[0] for n, v in ANEXOS.items()},
@@ -235,4 +240,4 @@ def construir(raw: Path, salida: Path) -> dict[str, pd.DataFrame]:
                  "matrículas.",
     }, ensure_ascii=False, indent=1, default=float))
     return {"cuotas": c, "buques": cat, "gfw_buques": g.get("buques"), "esfuerzo": g.get("esfuerzo"),
-            "grilla": g.get("grilla")}
+            "grilla": g.get("grilla"), "milla201": m201}

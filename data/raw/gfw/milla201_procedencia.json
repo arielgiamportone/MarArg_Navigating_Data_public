@@ -1,0 +1,6 @@
+{
+ "descargado": "2026-12-31",
+ "api": "https://gateway.api.globalfishingwatch.org/v3",
+ "region": "referencia/milla201.geojson",
+ "licencia": "Global Fishing Watch, CC BY-NC 4.0 (https://globalfishingwatch.org)"
+}

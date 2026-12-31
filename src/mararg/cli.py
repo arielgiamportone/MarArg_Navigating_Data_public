@@ -56,6 +56,7 @@ def main(argv: list[str] | None = None) -> None:
             if os.environ.get("GFW_API_KEY"):
                 c = buques.cuotas(a.raw / "cfp")
                 gfw.descargar(a.raw, buscar_nombres=c["buque"].tolist())
+                gfw.descargar_milla201(a.raw)
             else:
                 print("Sin GFW_API_KEY: se usa la actividad AIS ya descargada")
         r = buques.construir(a.raw, a.salida)
@@ -63,6 +64,9 @@ def main(argv: list[str] | None = None) -> None:
         con = cat[cat["fuente"] == "CITC"]
         print(f"Catálogo: {len(cat)} buques; {len(con)} con cuota, {con['vesselId'].notna().sum()} de ellos con "
               f"actividad AIS.")
+        m = r["milla201"]["banderas"]
+        if len(m):
+            print(f"Milla 201: {m['bandera'].nunique()} banderas, {m['horas'].sum():,.0f} h de pesca desde 2020.")
     if a.orden == "entrenar":
         import pandas as pd
 
