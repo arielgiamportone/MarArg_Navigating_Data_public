@@ -5,7 +5,7 @@ import { fotosEspecies, icono } from "./visual.js";
 
 const SECCIONES = [
   ["Inicio", "#/"], ["Resumen del mes", "#/resumen"], ["Historia desde 1989", "#/historia"], ["Puertos", "#/puertos"],
-  ["Especies", "#/especies"], ["Temporada de calamar", "#/calamar"], ["Temporada de langostino", "#/langostino"],
+  ["Especies", "#/especies"], ["Temporada de calamar", "#/calamar"], ["Temporada de langostino", "#/langostino"], ["Temporada de merluza", "#/merluza"],
   ["Pronóstico", "#/pronostico"], ["Buques", "#/buques"], ["Tipos de flota", "#/flotas"], ["Cuota y actividad", "#/cuotas"],
   ["Esfuerzo en el mar", "#/esfuerzo"], ["Milla 201", "#/milla201"], ["Exportaciones", "#/exportaciones"],
   ["Precio y volumen", "#/exportaciones"], ["Datos y método", "#/datos"],

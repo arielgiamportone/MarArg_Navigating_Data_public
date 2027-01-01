@@ -37,3 +37,16 @@ def test_flota_langostinera_sin_vieiristas(datos):
     con_cuota = set(cat.loc[cat["matricula"].isin(set(cuo["matricula"])), "vesselId"].dropna())
     ids = set(cat.loc[(cat["arte"] == "Arrastre") & ~cat["vesselId"].isin(con_cuota), "vesselId"].dropna())
     assert not ids & vieira
+
+
+def test_temporada_de_merluza(datos):
+    d = datos
+    em = pd.read_parquet(P / "sspya_especie_mes.parquet")
+    r = web.merluza(d["mensual"], d["desembarques_1989_1999"], d["sspya_especie_puerto"], d["sspya_especie_flota"], em,
+                    d["buques"], d["gfw_esfuerzo"], d["cuotas_citc"], "2026-12-15", anio_cuota=2026)
+    assert r["stocks"]["nombres"][0] == "Sur del 41"
+    assert r["cuota"]["citc_t"] == pytest.approx(301561.3, abs=1) and r["cuota"]["buques"] == 151
+    acum = [v for v in r["cuota"]["sur_acumulado"] if v is not None]
+    assert acum == sorted(acum) and len(acum) == 11  # enero a noviembre de 2026, el último mes completo
+    assert r["puertos"]["nombres"][0] == "Mar del Plata"
+    assert all(b["id"].startswith("m") for b in r["flota_buques"])

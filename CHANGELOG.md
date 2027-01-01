@@ -9,6 +9,10 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 ## [Sin publicar]
 
 ### Añadido
+- **Temporada de merluza hubbsi** (página propia, en el menú, la portada y la ficha): acumulado frente a otros años
+  (récord: 1996), desembarque por stock, el acumulado del stock Sur del 41° frente a la suma de las CITC del año
+  (como referencia: la CMP incluye reservas que no son CITC), puertos, flotas, horas de los buques con cuota en el mar,
+  pronóstico, exportaciones y los buques con cuota con más horas.
 - **Fotos de especies** (81 de 90 con nombre científico): de iNaturalist con licencias libres, cada una con autor,
   licencia y enlace a la original en la ficha y en la página Método; `scripts/fotos_especies.py` las baja y achica. En
   Especies, una galería de las 12 que más se desembarcan y miniaturas en la tabla; en cada ficha, la foto, los datos
