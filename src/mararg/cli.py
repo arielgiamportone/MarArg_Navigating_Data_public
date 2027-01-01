@@ -4,6 +4,7 @@
     mararg entrenar    entrena y empaqueta los modelos para el registro (Hugging Face Hub)
     mararg monitoreo   guarda la emisión del mes y la compara con lo ya observado
     mararg buques      catálogo de buques: cuotas (CITC) y actividad AIS de Global Fishing Watch
+    mararg comex       exportaciones pesqueras del INDEC por mes, producto y destino
     mararg web         exporta los datos a JSON para la web estática (web/datos)
 """
 from __future__ import annotations
@@ -37,6 +38,12 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("--salida", type=Path, default=Path("data/processed"))
     b.add_argument("--sin-descarga", action="store_true",
                    help="no consulta Global Fishing Watch; usa lo que ya está en --raw/gfw")
+    x = sub.add_parser("comex", help="exportaciones pesqueras del INDEC (por mes, producto y destino)")
+    x.add_argument("--raw", type=Path, default=Path("data/raw"))
+    x.add_argument("--salida", type=Path, default=Path("data/processed"))
+    x.add_argument("--refrescar-desde", type=int, default=None,
+                   help="vuelve a bajar los años desde este (el INDEC corrige los meses recientes)")
+    x.add_argument("--sin-descarga", action="store_true", help="usa solo lo que ya está en --raw/indec")
     w = sub.add_parser("web", help="exporta los datos a JSON para la web estática")
     w.add_argument("--datos", type=Path, default=Path("data/processed"))
     w.add_argument("--salida", type=Path, default=Path("web/datos"))
@@ -48,6 +55,16 @@ def main(argv: list[str] | None = None) -> None:
         from .web import exportar
         t = exportar(a.datos, a.salida, a.modelo, a.monitoreo)
         print("\n".join(f"{k:28s} {v / 1024:8.1f} KB" for k, v in t.items()))
+    if a.orden == "comex":
+        from . import comex
+        if not a.sin_descarga:
+            comex.descargar(a.raw, refrescar_desde=a.refrescar_desde)
+        x = comex.construir(a.raw)
+        a.salida.mkdir(parents=True, exist_ok=True)
+        x.to_parquet(a.salida / "exportaciones.parquet", index=False)
+        u = x[x["fecha"] > x["fecha"].max() - comex.pd.DateOffset(months=12)]
+        print(f"Exportaciones pesqueras hasta {x['fecha'].max():%Y-%m}: USD {u['usd'].sum() / 1e6:,.0f} M "
+              f"en los últimos 12 meses ({len(x):,} filas).")
     if a.orden == "buques":
         import os
 

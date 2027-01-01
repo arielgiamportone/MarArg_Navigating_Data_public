@@ -104,6 +104,7 @@ ningún servicio esté despierto.
 | Buques | Catálogo de 575 buques: cuota por especie y titular (Disposición SSPyA 1/2026), identidad AIS, eslora, arqueo y horas de pesca; concentración de la cuota de merluza por titular |
 | Mapa de esfuerzo | Horas de pesca aparente de la flota argentina en la ZEE, en celdas de 0,1°, por arte y año |
 | Calamar | La temporada de Illex: desembarque acumulado frente a otros años, poteros dentro y fuera de la ZEE, mapa y pronóstico |
+| Exportaciones | Qué se exporta del mar, a qué precio (USD por kg) y a qué países, por especie (INDEC, desde 2018) |
 | Estimación satelital | En las fichas de calamar y langostino: el desembarque del mes estimado con las horas de pesca AIS, evaluado frente al dato oficial |
 | Cuota y actividad | La cuota de merluza de cada buque y titular frente a sus horas de pesca; buques con cuota sin pesca en el año |
 | Milla 201 | La pesca de todas las banderas en la alta mar junto a la ZEE (38,5°S-47,5°S): horas por bandera y mes, buques, artes y mapa |
@@ -131,6 +132,7 @@ dirección sigue activa y redirige aquí, para que los enlaces viejos no se romp
 | 2014-hoy | [Subsecretaría de Pesca y Acuicultura](https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/) | Tablas anuales de dos dimensiones: especie × puerto, especie × mes, puerto × mes, flota × mes, puerto × flota y especie × flota |
 | Cuotas 2026 | [Disposición SSPyA 1/2026](https://www.argentina.gob.ar/normativa/nacional/norma-422675/texto) | CITC por buque de merluza hubbsi, merluza de cola, merluza negra, polaca y vieira |
 | 2020-hoy | [Global Fishing Watch](https://globalfishingwatch.org) (CC BY-NC 4.0) | Pesca aparente (AIS) de buques de bandera argentina en la ZEE: por buque y mes, y grilla de 0,1° |
+| 2018-hoy | [INDEC, comercio exterior](https://comex.indec.gob.ar) | Exportaciones por mes, producto (NCM) y país de destino, en USD FOB y kg; solo pescados y mariscos |
 
 ```bash
 uv run mararg datos                          # descarga lo que falta y reconstruye data/processed

@@ -1,0 +1,12 @@
+{
+ "descargado": "2027-01-01",
+ "fuente": "https://comex.indec.gob.ar/files/zips/exports_{anio}_M.zip",
+ "archivos": [
+  {
+   "anio": 2026,
+   "archivo": "expo_pesca_2026.csv.gz",
+   "filas": 2823,
+   "url": "https://comex.indec.gob.ar/files/zips/exports_2026_M.zip"
+  }
+ ]
+}

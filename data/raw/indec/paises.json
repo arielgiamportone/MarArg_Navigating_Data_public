@@ -1,0 +1,1122 @@
+{
+"101": {
+"iso2": "BF",
+"nombre": "Burkina Faso"
+},
+"102": {
+"iso2": "DZ",
+"nombre": "Argelia"
+},
+"103": {
+"iso2": "BW",
+"nombre": "Botswana"
+},
+"104": {
+"iso2": "BI",
+"nombre": "Burundi"
+},
+"105": {
+"iso2": "CM",
+"nombre": "Camerún"
+},
+"107": {
+"iso2": "CF",
+"nombre": "República Centroafricana"
+},
+"108": {
+"iso2": "CG",
+"nombre": "Congo, Rep. del"
+},
+"109": {
+"iso2": "CD",
+"nombre": "Congo, Rep. Democrática del "
+},
+"110": {
+"iso2": "CI",
+"nombre": "Côte d'Ivoire (Costa de Marfil)"
+},
+"111": {
+"iso2": "TD",
+"nombre": "Chad"
+},
+"112": {
+"iso2": "BJ",
+"nombre": "Benin"
+},
+"113": {
+"iso2": "EG",
+"nombre": "Egipto"
+},
+"115": {
+"iso2": "GA",
+"nombre": "Gabón"
+},
+"116": {
+"iso2": "GM",
+"nombre": "Gambia"
+},
+"117": {
+"iso2": "GH",
+"nombre": "Ghana"
+},
+"118": {
+"iso2": "GN",
+"nombre": "Guinea"
+},
+"119": {
+"iso2": "GQ",
+"nombre": "Guinea Ecuatorial"
+},
+"120": {
+"iso2": "KE",
+"nombre": "Kenya"
+},
+"121": {
+"iso2": "LS",
+"nombre": "Lesotho"
+},
+"122": {
+"iso2": "LR",
+"nombre": "Liberia"
+},
+"123": {
+"iso2": "LY",
+"nombre": "Libia"
+},
+"124": {
+"iso2": "MG",
+"nombre": "Madagascar"
+},
+"125": {
+"iso2": "MW",
+"nombre": "Malawi"
+},
+"126": {
+"iso2": "ML",
+"nombre": "Mali"
+},
+"127": {
+"iso2": "MA",
+"nombre": "Marruecos"
+},
+"128": {
+"iso2": "MU",
+"nombre": "Mauricio"
+},
+"129": {
+"iso2": "MR",
+"nombre": "Mauritania"
+},
+"130": {
+"iso2": "NE",
+"nombre": "Níger"
+},
+"131": {
+"iso2": "NG",
+"nombre": "Nigeria"
+},
+"132": {
+"iso2": "ZW",
+"nombre": "Zimbabwe"
+},
+"133": {
+"iso2": "RW",
+"nombre": "Rwanda"
+},
+"134": {
+"iso2": "SN",
+"nombre": "Senegal"
+},
+"135": {
+"iso2": "SL",
+"nombre": "Sierra Leona"
+},
+"136": {
+"iso2": "SO",
+"nombre": "Somalia"
+},
+"137": {
+"iso2": "SZ",
+"nombre": "Eswatini (Swazilandia)"
+},
+"138": {
+"iso2": "SD",
+"nombre": "Sudán"
+},
+"139": {
+"iso2": "TZ",
+"nombre": "Tanzania"
+},
+"140": {
+"iso2": "TG",
+"nombre": "Togo"
+},
+"141": {
+"iso2": "TN",
+"nombre": "Túnez"
+},
+"142": {
+"iso2": "UG",
+"nombre": "Uganda"
+},
+"144": {
+"iso2": "ZM",
+"nombre": "Zambia"
+},
+"145": {
+"iso2": "QM",
+"nombre": "Territorios Vinculados al Reino Unido de Gran Bretaña e Irlanda del No(África)"
+},
+"146": {
+"iso2": "QN",
+"nombre": "Territorios Vinculados a España(África)"
+},
+"147": {
+"iso2": "QO",
+"nombre": "Territorios Vinculados a Francia(África)"
+},
+"149": {
+"iso2": "AO",
+"nombre": "Angola"
+},
+"150": {
+"iso2": "CV",
+"nombre": "Cabo Verde"
+},
+"151": {
+"iso2": "MZ",
+"nombre": "Mozambique"
+},
+"152": {
+"iso2": "SC",
+"nombre": "Seychelles"
+},
+"153": {
+"iso2": "DJ",
+"nombre": "Djibouti"
+},
+"155": {
+"iso2": "KM",
+"nombre": "Comoras"
+},
+"156": {
+"iso2": "GW",
+"nombre": "Guinea Bissau"
+},
+"157": {
+"iso2": "ST",
+"nombre": "Santo Tomé y Príncipe"
+},
+"158": {
+"iso2": "NA",
+"nombre": "Namibia"
+},
+"159": {
+"iso2": "ZA",
+"nombre": "Sudáfrica"
+},
+"160": {
+"iso2": "ER",
+"nombre": "Eritrea"
+},
+"161": {
+"iso2": "ET",
+"nombre": "Etiopía"
+},
+"162": {
+"iso2": "SD",
+"nombre": "Sudán"
+},
+"163": {
+"iso2": "SS",
+"nombre": "Sudán del Sur"
+},
+"197": {
+"iso2": "QP",
+"nombre": "Resto  (Africa)"
+},
+"198": {
+"iso2": "QQ",
+"nombre": "Indeterminado (África)"
+},
+"199": {
+"iso2": "QR",
+"nombre": "Sin Declarar  - Desconocido - Ignorado (África)"
+},
+"200": {
+"iso2": "AR",
+"nombre": "Argentina"
+},
+"201": {
+"iso2": "BB",
+"nombre": "Barbados"
+},
+"202": {
+"iso2": "BO",
+"nombre": "Bolivia"
+},
+"203": {
+"iso2": "BR",
+"nombre": "Brasil"
+},
+"204": {
+"iso2": "CA",
+"nombre": "Canadá"
+},
+"205": {
+"iso2": "CO",
+"nombre": "Colombia"
+},
+"206": {
+"iso2": "CR",
+"nombre": "Costa Rica"
+},
+"207": {
+"iso2": "CU",
+"nombre": "Cuba"
+},
+"208": {
+"iso2": "CL",
+"nombre": "Chile"
+},
+"209": {
+"iso2": "DO",
+"nombre": "República Dominicana"
+},
+"210": {
+"iso2": "EC",
+"nombre": "Ecuador"
+},
+"211": {
+"iso2": "SV",
+"nombre": "El Salvador"
+},
+"212": {
+"iso2": "US",
+"nombre": "Estados Unidos"
+},
+"213": {
+"iso2": "GT",
+"nombre": "Guatemala"
+},
+"214": {
+"iso2": "GY",
+"nombre": "Guyana"
+},
+"215": {
+"iso2": "HT",
+"nombre": "Haití"
+},
+"216": {
+"iso2": "HN",
+"nombre": "Honduras"
+},
+"217": {
+"iso2": "JM",
+"nombre": "Jamaica"
+},
+"218": {
+"iso2": "MX",
+"nombre": "México"
+},
+"219": {
+"iso2": "NI",
+"nombre": "Nicaragua"
+},
+"220": {
+"iso2": "PA",
+"nombre": "Panamá"
+},
+"221": {
+"iso2": "PY",
+"nombre": "Paraguay"
+},
+"222": {
+"iso2": "PE",
+"nombre": "Perú"
+},
+"223": {
+"iso2": "PR",
+"nombre": "Puerto Rico"
+},
+"224": {
+"iso2": "TT",
+"nombre": "Trinidad y Tobago"
+},
+"225": {
+"iso2": "UY",
+"nombre": "Uruguay"
+},
+"226": {
+"iso2": "VE",
+"nombre": "Venezuela"
+},
+"227": {
+"iso2": "QS",
+"nombre": "Territorios vinculados al Reino Unido de Gran Bretaña e Irlanda del No (América)"
+},
+"228": {
+"iso2": "GL",
+"nombre": "Territorios vinculados a Dinamarca (América)"
+},
+"229": {
+"iso2": "QT",
+"nombre": "Territorios vinculados a Francia (América)"
+},
+"230": {
+"iso2": "QU",
+"nombre": "Territorios Holandeses (América)"
+},
+"231": {
+"iso2": "VG",
+"nombre": "Territorios vinculados a Estados Unidos  (América)"
+},
+"232": {
+"iso2": "SR",
+"nombre": "Suriname"
+},
+"233": {
+"iso2": "DM",
+"nombre": "Dominica"
+},
+"234": {
+"iso2": "LC",
+"nombre": "Santa Lucía"
+},
+"235": {
+"iso2": "VC",
+"nombre": "San Vicente y las Granadinas"
+},
+"236": {
+"iso2": "BZ",
+"nombre": "Belice"
+},
+"237": {
+"iso2": "AG",
+"nombre": "Antigua y Barbuda"
+},
+"238": {
+"iso2": "KN",
+"nombre": "Saint Kitts y Nevis"
+},
+"239": {
+"iso2": "BS",
+"nombre": "Bahamas"
+},
+"240": {
+"iso2": "GD",
+"nombre": "Granada"
+},
+"241": {
+"iso2": "AN",
+"nombre": "Antillas Holandesas (territorio vinculado a Países Bajos)"
+},
+"242": {
+"iso2": "AW",
+"nombre": "Aruba"
+},
+"243": {
+"iso2": "BQ",
+"nombre": "Bonaire, San Eustatius y Saba "
+},
+"244": {
+"iso2": "CW",
+"nombre": "Curazao"
+},
+"245": {
+"iso2": "SX",
+"nombre": "San Martin (Parte holandesa)"
+},
+"250": {
+"iso2": "AR",
+"nombre": "Tierra del Fuego (Argentina)"
+},
+"251": {
+"iso2": "AR",
+"nombre": "La Plata (Buenos Aires - Argentina)"
+},
+"252": {
+"iso2": "AR",
+"nombre": "Justo Daract (San Luis - Argentina)"
+},
+"253": {
+"iso2": "AR",
+"nombre": "Río Gallegos (Santa Cruz - Argentina)"
+},
+"254": {
+"iso2": "FK",
+"nombre": "Islas Malvinas"
+},
+"255": {
+"iso2": "AR",
+"nombre": "Tucumán (Argentina)"
+},
+"256": {
+"iso2": "AR",
+"nombre": "Córdoba (Argentina)"
+},
+"257": {
+"iso2": "AR",
+"nombre": "Mendoza (Argentina)"
+},
+"258": {
+"iso2": "AR",
+"nombre": "General Pico (La Pampa - Argentina)"
+},
+"259": {
+"iso2": "AR",
+"nombre": "Comodoro Rivadavia (Chubut - Argentina)"
+},
+"260": {
+"iso2": "CL",
+"nombre": "Iquique (Chile)"
+},
+"261": {
+"iso2": "CL",
+"nombre": "Punta Arenas (Chile)"
+},
+"262": {
+"iso2": "AR",
+"nombre": "Salta (Argentina)"
+},
+"263": {
+"iso2": "AR",
+"nombre": "Paso de los Libres (Corrientes - Argentina)"
+},
+"264": {
+"iso2": "AR",
+"nombre": "Puerto Iguazú (Misiones - Argentina)"
+},
+"265": {
+"iso2": "QV",
+"nombre": "Sector Antártico Argentino"
+},
+"266": {
+"iso2": "AR",
+"nombre": "Coronel Rosales (Buenos Aires - Argentina)"
+},
+"267": {
+"iso2": "AR",
+"nombre": "ZF Concepción del Uruguay (Entre Ríos)"
+},
+"268": {
+"iso2": "AR",
+"nombre": "ZF Villa Constitución "
+},
+"269": {
+"iso2": "AR",
+"nombre": "ZF Puerto Galbán"
+},
+"270": {
+"iso2": "PA",
+"nombre": "Colón (Panamá)"
+},
+"271": {
+"iso2": "BO",
+"nombre": "Winner - Zona Franca de Santa Cruz de la Sierra (Bolivia)"
+},
+"272": {
+"iso2": "CO",
+"nombre": "Zona Franca del Pacífico (Colombia)"
+},
+"273": {
+"iso2": "CR",
+"nombre": "Zona Franca Coyol Alajuela(Costa Rica)"
+},
+"280": {
+"iso2": "UY",
+"nombre": "Colonia (Uruguay)"
+},
+"281": {
+"iso2": "UY",
+"nombre": "Florida (Uruguay)"
+},
+"282": {
+"iso2": "UY",
+"nombre": "ZF LIBERTAD (URUGUAY)"
+},
+"283": {
+"iso2": "UY",
+"nombre": "Zonamerica (ex Montevideo) (Uruguay)"
+},
+"284": {
+"iso2": "UY",
+"nombre": "Nueva Helvecia - Colonia Suiza  (Uruguay)"
+},
+"285": {
+"iso2": "UY",
+"nombre": "Nueva Palmira (Uruguay)"
+},
+"286": {
+"iso2": "UY",
+"nombre": "ZF UPM FRAY BENTOS (EX RIO NEGRO) (URUGUAY)"
+},
+"287": {
+"iso2": "UY",
+"nombre": "Rivera (Uruguay)"
+},
+"288": {
+"iso2": "UY",
+"nombre": "San José (Uruguay)"
+},
+"289": {
+"iso2": "UY",
+"nombre": "Punta Pereira (Uruguay)"
+},
+"290": {
+"iso2": "UY",
+"nombre": "ZF PARQUE DE LAS CIENCIAS S.A. (URUGUAY)"
+},
+"291": {
+"iso2": "BR",
+"nombre": "Manaos (Brasil)"
+},
+"295": {
+"iso2": "QW",
+"nombre": "Mar Territorial Argentino y/o Zona Económica Exclusiva "
+},
+"296": {
+"iso2": "QX",
+"nombre": "Ríos Nacionales Argentinos de Navegación Internacional"
+},
+"297": {
+"iso2": "QY",
+"nombre": "Resto (América)"
+},
+"298": {
+"iso2": "QZ",
+"nombre": "Indeterminado (América)"
+},
+"299": {
+"iso2": "XA",
+"nombre": "Sin Declarar - Desconocido - Ignorado (América)"
+},
+"301": {
+"iso2": "AF",
+"nombre": "Afganistán"
+},
+"302": {
+"iso2": "SA",
+"nombre": "Arabia Saudita"
+},
+"303": {
+"iso2": "BH",
+"nombre": "Bahrein"
+},
+"304": {
+"iso2": "MM",
+"nombre": "Myanmar"
+},
+"305": {
+"iso2": "BT",
+"nombre": "Bután"
+},
+"306": {
+"iso2": "KH",
+"nombre": "Camboya"
+},
+"307": {
+"iso2": "LK",
+"nombre": "Sri Lanka"
+},
+"308": {
+"iso2": "KP",
+"nombre": "Corea (Norte), Rep. Popular Democrática de"
+},
+"309": {
+"iso2": "KR",
+"nombre": "Corea (Sur), Rep. de"
+},
+"310": {
+"iso2": "CN",
+"nombre": "China"
+},
+"312": {
+"iso2": "PH",
+"nombre": "Filipinas"
+},
+"313": {
+"iso2": "TW",
+"nombre": "Taiwán"
+},
+"314": {
+"iso2": "PS",
+"nombre": "Gaza"
+},
+"315": {
+"iso2": "IN",
+"nombre": "India"
+},
+"316": {
+"iso2": "ID",
+"nombre": "Indonesia"
+},
+"317": {
+"iso2": "IQ",
+"nombre": "Iraq"
+},
+"318": {
+"iso2": "IR",
+"nombre": "Irán"
+},
+"319": {
+"iso2": "IL",
+"nombre": "Israel"
+},
+"320": {
+"iso2": "JP",
+"nombre": "Japón"
+},
+"321": {
+"iso2": "JO",
+"nombre": "Jordania"
+},
+"322": {
+"iso2": "QA",
+"nombre": "Qatar"
+},
+"323": {
+"iso2": "KW",
+"nombre": "Kuwait"
+},
+"324": {
+"iso2": "LA",
+"nombre": "Lao"
+},
+"325": {
+"iso2": "LB",
+"nombre": "Líbano"
+},
+"326": {
+"iso2": "MY",
+"nombre": "Malasia"
+},
+"327": {
+"iso2": "MV",
+"nombre": "Maldivas"
+},
+"328": {
+"iso2": "OM",
+"nombre": "Omán"
+},
+"329": {
+"iso2": "MN",
+"nombre": "Mongolia"
+},
+"330": {
+"iso2": "NP",
+"nombre": "Nepal"
+},
+"331": {
+"iso2": "AE",
+"nombre": "Emiratos Árabes Unidos"
+},
+"332": {
+"iso2": "PK",
+"nombre": "Pakistán"
+},
+"333": {
+"iso2": "SG",
+"nombre": "Singapur"
+},
+"334": {
+"iso2": "SY",
+"nombre": "Siria"
+},
+"335": {
+"iso2": "TH",
+"nombre": "Tailandia"
+},
+"337": {
+"iso2": "VN",
+"nombre": "Viet Nam"
+},
+"341": {
+"iso2": "HK",
+"nombre": "Hong Kong (China)"
+},
+"344": {
+"iso2": "MO",
+"nombre": "Macao (China)"
+},
+"345": {
+"iso2": "BD",
+"nombre": "Bangladesh"
+},
+"346": {
+"iso2": "BN",
+"nombre": "Brunei Darussalam"
+},
+"348": {
+"iso2": "YE",
+"nombre": "Yemen"
+},
+"349": {
+"iso2": "AM",
+"nombre": "Armenia"
+},
+"350": {
+"iso2": "AZ",
+"nombre": "Azerbaiyán"
+},
+"351": {
+"iso2": "GE",
+"nombre": "Georgia"
+},
+"352": {
+"iso2": "KZ",
+"nombre": "Kazajstán"
+},
+"353": {
+"iso2": "KG",
+"nombre": "Kirguistán"
+},
+"354": {
+"iso2": "TJ",
+"nombre": "Tayikistán"
+},
+"355": {
+"iso2": "TM",
+"nombre": "Turkmenistán"
+},
+"356": {
+"iso2": "UZ",
+"nombre": "Uzbekistán"
+},
+"357": {
+"iso2": "PS",
+"nombre": "Estado de Palestina"
+},
+"358": {
+"iso2": "TL",
+"nombre": "Timor Leste"
+},
+"397": {
+"iso2": "XB",
+"nombre": "Resto ( Asia )"
+},
+"398": {
+"iso2": "XC",
+"nombre": "Indeterminado ( Asia )"
+},
+"399": {
+"iso2": "XD",
+"nombre": "Sin Declarar - Desconocido - Ignorado (Asia)"
+},
+"401": {
+"iso2": "AL",
+"nombre": "Albania"
+},
+"404": {
+"iso2": "AD",
+"nombre": "Andorra"
+},
+"405": {
+"iso2": "AT",
+"nombre": "Austria"
+},
+"406": {
+"iso2": "BE",
+"nombre": "Bélgica"
+},
+"407": {
+"iso2": "BG",
+"nombre": "Bulgaria"
+},
+"409": {
+"iso2": "DK",
+"nombre": "Dinamarca"
+},
+"410": {
+"iso2": "ES",
+"nombre": "España"
+},
+"411": {
+"iso2": "FI",
+"nombre": "Finlandia"
+},
+"412": {
+"iso2": "FR",
+"nombre": "Francia"
+},
+"413": {
+"iso2": "GR",
+"nombre": "Grecia"
+},
+"414": {
+"iso2": "HU",
+"nombre": "Hungría"
+},
+"415": {
+"iso2": "IE",
+"nombre": "Irlanda"
+},
+"416": {
+"iso2": "IS",
+"nombre": "Islandia"
+},
+"417": {
+"iso2": "IT",
+"nombre": "Italia"
+},
+"418": {
+"iso2": "LI",
+"nombre": "Liechtenstein"
+},
+"419": {
+"iso2": "LU",
+"nombre": "Luxemburgo"
+},
+"420": {
+"iso2": "MT",
+"nombre": "Malta"
+},
+"421": {
+"iso2": "MC",
+"nombre": "Mónaco"
+},
+"422": {
+"iso2": "NO",
+"nombre": "Noruega"
+},
+"423": {
+"iso2": "NL",
+"nombre": "Países Bajos"
+},
+"424": {
+"iso2": "PL",
+"nombre": "Polonia"
+},
+"425": {
+"iso2": "PT",
+"nombre": "Portugal"
+},
+"426": {
+"iso2": "GB",
+"nombre": "Reino Unido"
+},
+"427": {
+"iso2": "RO",
+"nombre": "Rumania"
+},
+"428": {
+"iso2": "SM",
+"nombre": "San Marino"
+},
+"429": {
+"iso2": "SE",
+"nombre": "Suecia"
+},
+"430": {
+"iso2": "CH",
+"nombre": "Suiza"
+},
+"431": {
+"iso2": "VA",
+"nombre": "Santa Sede (Vaticano)"
+},
+"433": {
+"iso2": "GI",
+"nombre": "Territorios vinculados al Reino Unido de Gran Bretaña e Irlanda del No(Europa)"
+},
+"435": {
+"iso2": "CY",
+"nombre": "Chipre"
+},
+"436": {
+"iso2": "TR",
+"nombre": "Turquía"
+},
+"438": {
+"iso2": "DE",
+"nombre": "República Federal de Alemania"
+},
+"439": {
+"iso2": "BY",
+"nombre": "Belarús"
+},
+"440": {
+"iso2": "EE",
+"nombre": "Estonia"
+},
+"441": {
+"iso2": "LV",
+"nombre": "Letonia"
+},
+"442": {
+"iso2": "LT",
+"nombre": "Lituania"
+},
+"443": {
+"iso2": "MD",
+"nombre": "Moldavia, República de"
+},
+"444": {
+"iso2": "RU",
+"nombre": "Rusia Federación de"
+},
+"445": {
+"iso2": "UA",
+"nombre": "Ucrania"
+},
+"446": {
+"iso2": "BA",
+"nombre": "Bosnia y Herzegovina"
+},
+"447": {
+"iso2": "HR",
+"nombre": "Croacia"
+},
+"448": {
+"iso2": "SK",
+"nombre": "Eslovaquia"
+},
+"449": {
+"iso2": "SI",
+"nombre": "Eslovenia"
+},
+"450": {
+"iso2": "MK",
+"nombre": "Macedonia (ex República Yugoslava de)"
+},
+"451": {
+"iso2": "CZ",
+"nombre": "República Checa  "
+},
+"452": {
+"iso2": "RS",
+"nombre": "Federación Serbia Y Montenegro"
+},
+"453": {
+"iso2": "ME",
+"nombre": "Montenegro"
+},
+"454": {
+"iso2": "RS",
+"nombre": "Serbia"
+},
+"497": {
+"iso2": "XE",
+"nombre": "Resto (Europa)"
+},
+"498": {
+"iso2": "XF",
+"nombre": "Indeterminado (Europa)"
+},
+"499": {
+"iso2": "XG",
+"nombre": "Sin declarar (Europa)"
+},
+"501": {
+"iso2": "AU",
+"nombre": "Australia"
+},
+"503": {
+"iso2": "NR",
+"nombre": "Nauru"
+},
+"504": {
+"iso2": "NZ",
+"nombre": "Nueva Zelandia"
+},
+"505": {
+"iso2": "VU",
+"nombre": "Vanuatu"
+},
+"506": {
+"iso2": "WS",
+"nombre": "Samoa"
+},
+"507": {
+"iso2": "XH",
+"nombre": "Teritorios vinculados a Australia(Australia)"
+},
+"508": {
+"iso2": "PN",
+"nombre": "Teritorios vinculados al Reino Unido(Australia)"
+},
+"509": {
+"iso2": "XI",
+"nombre": "Teritorios vinculados a Francia(Australia)"
+},
+"510": {
+"iso2": "XJ",
+"nombre": "Teritorios vinculados a  Nueva Zelanda(Australia)"
+},
+"511": {
+"iso2": "XK",
+"nombre": "Teritorios vinculados a Estados Unidos(Australia)"
+},
+"512": {
+"iso2": "FJ",
+"nombre": "Fiji"
+},
+"513": {
+"iso2": "PG",
+"nombre": "Papua Nueva Guinea"
+},
+"514": {
+"iso2": "KI",
+"nombre": "Kiribati"
+},
+"515": {
+"iso2": "FM",
+"nombre": "Micronesia, Estados Federados de"
+},
+"516": {
+"iso2": "PW",
+"nombre": "Palau"
+},
+"517": {
+"iso2": "TV",
+"nombre": "Tuvalu"
+},
+"518": {
+"iso2": "SB",
+"nombre": "Islas Salomón"
+},
+"519": {
+"iso2": "TO",
+"nombre": "Tonga"
+},
+"520": {
+"iso2": "MH",
+"nombre": "Islas Marshall"
+},
+"521": {
+"iso2": "MP",
+"nombre": "Islas Marianas del Norte"
+},
+"597": {
+"iso2": "XL",
+"nombre": "Resto  (Oceanía)"
+},
+"598": {
+"iso2": "XM",
+"nombre": "Indeterminado (Oceanía)"
+},
+"599": {
+"iso2": "XN",
+"nombre": "Sin declarar (Oceanía)"
+},
+"994": {
+"iso2": "XO",
+"nombre": "Calamares"
+},
+"996": {
+"iso2": "XP",
+"nombre": "Exportaciones e Importaciones Simplificadas"
+},
+"997": {
+"iso2": "XQ",
+"nombre": "Productos Argentinos a Embajadas Extranjeras"
+},
+"998": {
+"iso2": "XR",
+"nombre": "Indeterminado (continente)"
+},
+"999": {
+"iso2": "ZZ",
+"nombre": "Confidencial"
+}
+}

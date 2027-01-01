@@ -38,6 +38,8 @@ FUENTES = [
      "url": "https://www.argentina.gob.ar/normativa/nacional/norma-422675/texto", "licencia": "Norma pública"},
     {"id": "gfw", "nombre": "Actividad pesquera aparente (AIS), Global Fishing Watch",
      "url": "https://globalfishingwatch.org", "licencia": "CC BY-NC 4.0"},
+    {"id": "indec", "nombre": "Exportaciones por producto (NCM) y país de destino, INDEC, comercio exterior de bienes",
+     "url": "https://comex.indec.gob.ar", "licencia": "Datos públicos (citar la fuente)"},
 ]
 
 
@@ -462,6 +464,66 @@ def pronostico(modelo: Path | None) -> dict | None:
     return out
 
 
+FICHA_EXPO = {"Langostino": "langostino", "Calamar": "calamar-illex", "Merluza": "merluza-hubbsi",
+              "Merluza negra": "merluza-negra", "Corvina": "corvina-blanca", "Anchoíta": "anchoita",
+              "Centolla y cangrejos": "centolla"}
+
+
+def exportaciones(x: pd.DataFrame, n_destinos: int = 8) -> dict:
+    """Exportaciones pesqueras (INDEC): por grupo de especie y año, los últimos 12 meses, la serie mensual, el precio
+    medio (USD por kg) y los destinos. Sin los productos de agua dulce."""
+    x = x[x["grupo"] != "Agua dulce (excluido)"].copy()
+    ultimo = x["fecha"].max()
+    u12 = x[x["fecha"] > ultimo - pd.DateOffset(months=12)]
+    p12 = x[(x["fecha"] <= ultimo - pd.DateOffset(months=12)) & (x["fecha"] > ultimo - pd.DateOffset(months=24))]
+    confid = x["pais"].str.lower().str.startswith("confidencial")
+
+    def agg(d):
+        usd, kg = d["usd"].sum(), d["kg"].sum()
+        return {"usd": _r(usd), "t": _r(kg / 1000), "usd_kg": _r(usd / kg, 2) if kg else None}
+
+    orden = u12.groupby("grupo")["usd"].sum().sort_values(ascending=False).index.tolist()
+    orden = [g for g in orden if g != "Otros pescados y mariscos" and u12.loc[u12["grupo"] == g, "usd"].sum() > 0]
+    orden.append("Otros pescados y mariscos")
+    total12 = u12["usd"].sum()
+    grupos = []
+    for g in orden:
+        a, b = u12[u12["grupo"] == g], p12[p12["grupo"] == g]
+        d = a[~a["pais"].str.lower().str.startswith("confidencial")].groupby("pais")["usd"].sum().sort_values(
+            ascending=False)
+        d = d[d > 0]
+        conf = a.loc[a["pais"].str.lower().str.startswith("confidencial"), "usd"].sum()
+        tot = a["usd"].sum()
+        destinos = [{"pais": k, "usd": _r(v), "pct": _r(v / tot * 100, 1)} for k, v in d.head(n_destinos).items()]
+        resto = d.iloc[n_destinos:].sum()
+        grupos.append({"grupo": g, "ficha": FICHA_EXPO.get(g), **agg(a), "pct": _r(a["usd"].sum() / total12 * 100, 1),
+                       "var_pct": _r((a["usd"].sum() / b["usd"].sum() - 1) * 100, 1) if b["usd"].sum() else None,
+                       "destinos": destinos, "otros_destinos_usd": _r(resto), "confidencial_usd": _r(conf),
+                       "productos": [{"ncm": k[0], "descripcion": k[1], "usd": _r(v)} for k, v in
+                                     a.groupby(["ncm", "descripcion"])["usd"].sum().sort_values(ascending=False)
+                                     .head(5).items()]})
+    anual = []
+    for (anio, g), d in x.groupby([x["fecha"].dt.year, "grupo"]):
+        anual.append({"anio": int(anio), "grupo": g, **agg(d)})
+    meses = sorted(x["fecha"].dt.strftime("%Y-%m").unique())
+    mensual = {g: [_r(v / 1e6, 2) for v in x[x["grupo"] == g].groupby(x["fecha"].dt.strftime("%Y-%m"))["usd"].sum()
+                   .reindex(meses).fillna(0)] for g in orden}
+    dest = u12[~confid.loc[u12.index]].groupby(["pais", "iso2"], dropna=False)["usd"].sum().sort_values(ascending=False)
+    destinos = [{"pais": k[0], "iso2": k[1] if isinstance(k[1], str) else None, "usd": _r(v),
+                 "pct": _r(v / total12 * 100, 1),
+                 "grupos": {g: _r(w) for g, w in u12[u12["pais"] == k[0]].groupby("grupo")["usd"].sum()
+                            .sort_values(ascending=False).head(3).items()}} for k, v in dest.head(15).items()]
+    return _limpiar({
+        "hasta": f"{ultimo:%Y-%m}", "desde": f"{x['fecha'].min():%Y-%m}",
+        "ultimos12": {"desde": f"{ultimo - pd.DateOffset(months=11):%Y-%m}", "hasta": f"{ultimo:%Y-%m}", **agg(u12),
+                      "var_pct": _r((total12 / p12["usd"].sum() - 1) * 100, 1) if p12["usd"].sum() else None,
+                      "confidencial_pct": _r(u12.loc[confid.loc[u12.index], "usd"].sum() / total12 * 100, 1),
+                      "paises": int(u12.loc[~confid.loc[u12.index], "pais"].nunique())},
+        "grupos": grupos, "anual": anual, "meses": meses, "mensual_musd": mensual, "destinos": destinos,
+        "anio_completo": int(ultimo.year - (0 if ultimo.month == 12 else 1)),
+    })
+
+
 def satelital(m: pd.DataFrame, cat: pd.DataFrame, esfuerzo: pd.DataFrame, cuotas: pd.DataFrame,
               descargado: str | None) -> dict:
     """Estimación satelital del mes (ver ``mararg.satelital``). Solo publica las especies en las que, evaluada con
@@ -541,6 +603,9 @@ def exportar(datos: Path, salida: Path, modelo: Path | None = None, monitoreo: P
     anio_cuota = int(bproc["cuotas"]["anio"])
     if f"horas_{anio_cuota}" in cat_b:
         tamanos["cuotas.json"] = _escribir(salida, "cuotas.json", cuota_actividad(cuotas, cat_b, anio_cuota))
+    if (datos / "exportaciones.parquet").exists():
+        tamanos["exportaciones.json"] = _escribir(salida, "exportaciones.json", exportaciones(
+            pd.read_parquet(datos / "exportaciones.parquet")))
     tamanos["satelital.json"] = _escribir(salida, "satelital.json", satelital(
         m, cat_b, esf, cuotas, (bproc.get("gfw") or {}).get("descargado")))
     pr = pronostico(modelo)
