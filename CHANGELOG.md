@@ -9,6 +9,10 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 ## [Sin publicar]
 
 ### Añadido
+- **Resumen del mes** (página Resumen, con un aviso en la portada): lo que cambió en el último mes completo,
+  generado solo con cada actualización. Desembarques y acumulado del año, especies y puertos que más cambiaron,
+  temporada de calamar, estimación satelital frente al dato declarado, Milla 201, buques con cuota sin pesca,
+  exportaciones y pronóstico del mes siguiente. Se guarda un resumen por mes en `web/datos/resumenes/`.
 - **Exportaciones pesqueras** (`mararg comex`, página Exportaciones y bloque en las fichas de especie): la base de
   comercio exterior del INDEC (mes × NCM × país, USD FOB y kg) reducida a pescados y mariscos desde 2018, agrupada por
   especie. Valor, volumen, precio medio (USD por kg) y destinos. En los últimos 12 meses, USD 2.219 millones; el
@@ -27,6 +31,8 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
   y que la cuota es transferible.
 
 ### Corregido
+- La portada mostraba en «año, enero a <mes>» también el mes en curso, todavía parcial (836,4 mil t en lugar de
+  817,0 mil t de enero a noviembre de 2026). Ahora suma solo los meses completos.
 - A principios de año la SSPyA todavía no publica las tablas del año nuevo (responde 404): la descarga las anota como
   «sin publicar» y sigue, en lugar de cortar toda la actualización mensual. Un 404 de un año ya cerrado sigue siendo
   un error.
