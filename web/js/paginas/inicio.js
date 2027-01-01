@@ -17,7 +17,7 @@ export async function render(main, { meta }) {
   const [series, anual, puertos, pron, res, especies, fotos] = await Promise.all([
     datos("series.json"), datos("anual.json"), datos("puertos.json"), datos("pronostico.json").catch(() => null),
     datos("resumen.json").catch(() => null), datos("especies.json"), fotosEspecies()]);
-  const PESQ = [["merluza-hubbsi", "#/especies/merluza-hubbsi", "Ficha de la especie"], ["langostino", "#/langostino", "Temporada de langostino"],
+  const PESQ = [["merluza-hubbsi", "#/merluza", "Temporada de merluza"], ["langostino", "#/langostino", "Temporada de langostino"],
     ["calamar-illex", "#/calamar", "Temporada de calamar"]];
   const tarjetas = PESQ.map(([c, u, t]) => [especies.find((e) => e.codigo === c), u, t]).filter(([e]) => e);
   const p = meta.portada;
