@@ -436,6 +436,46 @@ def langostino(m: pd.DataFrame, h8999: pd.DataFrame, ep: pd.DataFrame, ef: pd.Da
                      "buques_con_pesca": n_buques if flota else None})
 
 
+def merluza(m: pd.DataFrame, h8999: pd.DataFrame, ep: pd.DataFrame, ef: pd.DataFrame, em: pd.DataFrame,
+            cat: pd.DataFrame, esfuerzo: pd.DataFrame | None, cuotas: pd.DataFrame, descargado: str | None = None,
+            especie: str = "Merluza hubbsi", anio_cuota: int | None = None, n: int = 6) -> dict:
+    """Temporada de merluza hubbsi: lo mismo que la de langostino (desembarques por año y mes, puertos, flotas, horas de
+    la flota en el mar) más el desembarque por stock y el acumulado del stock Sur del 41° frente a la suma de las CITC
+    del año, que es solo una parte de lo permitido (la CMP incluye reservas que no son CITC)."""
+    from . import satelital as S
+
+    base = langostino(m, h8999, ep, ef, cat, esfuerzo, cuotas, descargado, especie=especie, n=n)
+    # la flota en el mar de la merluza: los buques con CITC de merluza (no la langostinera)
+    if esfuerzo is not None and len(esfuerzo):
+        e = S.meses_completos(S.esfuerzo_flota("cuota_merluza", cat, esfuerzo, cuotas), descargado)
+        base["esfuerzo"] = {"fechas": [f"{f:%Y-%m}" for f in e.index], "horas": [_r(v, 0) for v in e.values]}
+        mat = set(cuotas.loc[cuotas["especie"] == especie, "matricula"])
+        fl = cat[cat["matricula"].isin(mat) & cat["vesselId"].notna()].copy()
+        ref = base["anio_referencia"] or int(base["datos_hasta"][:4])
+        col = f"horas_{ref}"
+        fl = fl.sort_values(col, ascending=False).head(25)
+        base["flota_buques"] = [{"id": f"m{r.matricula}", "nombre": r.buque if isinstance(r.buque, str) else r.nombre,
+                                 "titular": r.titular if isinstance(r.titular, str) else None,
+                                 "horas": _r(getattr(r, col), 0), "eslora": _r(r.eslora_m)} for r in fl.itertuples()]
+        base["buques_con_pesca"] = int((cat[cat["matricula"].isin(mat)][col].fillna(0) >= 50).sum())
+    x = em[em["especie"] == especie].copy()
+    x["anio"] = x["fecha"].dt.year
+    completos = set(m.loc[m["completo"], "fecha"])
+    x = x[x["fecha"].isin(completos)]
+    por_stock = x.groupby(["anio", "stock"])["toneladas"].sum().unstack(fill_value=0)
+    por_stock = por_stock[por_stock.sum().sort_values(ascending=False).index]  # el stock principal primero
+    base["stocks"] = {"nombres": list(por_stock.columns),
+                      "anios": {str(int(a)): {k: _r(v) for k, v in r.items()} for a, r in por_stock.iterrows()}}
+    anio_cuota = anio_cuota or int(base["datos_hasta"][:4])
+    sur = x[(x["stock"] == "Sur del 41") & (x["anio"] == anio_cuota)].groupby(x["fecha"].dt.month)["toneladas"].sum()
+    citc = float(cuotas.loc[cuotas["especie"] == especie, "toneladas"].sum())
+    base["cuota"] = {"anio": anio_cuota, "citc_t": _r(citc), "buques": int(cuotas.loc[cuotas["especie"] == especie,
+                                                                                         "matricula"].nunique()),
+                     "sur_acumulado": [_r(v) for v in sur.reindex(range(1, 13)).cumsum().where(
+                         sur.reindex(range(1, 13)).notna()).tolist()]}
+    return _limpiar(base)
+
+
 def cuota_actividad(cuotas: pd.DataFrame, cat: pd.DataFrame, anio: int, especie: str = "Merluza hubbsi",
                     umbral_inactivo: float = 50.0) -> dict:
     """La cuota de cada buque (CITC del año) frente a sus horas de pesca aparente (AIS) en ese mismo año, y lo mismo
@@ -900,6 +940,10 @@ def exportar(datos: Path, salida: Path, modelo: Path | None = None, monitoreo: P
     cal = calamar(m, h8999, cat_b, esf, gri, m201c)
     tamanos["langostino.json"] = _escribir(salida, "langostino.json", langostino(
         m, h8999, ep, ef, cat_b, esf, cuotas, (bproc.get("gfw") or {}).get("descargado")))
+    em = pd.read_parquet(datos / "sspya_especie_mes.parquet")
+    tamanos["merluza.json"] = _escribir(salida, "merluza.json", merluza(
+        m, h8999, ep, ef, em, cat_b, esf, cuotas, (bproc.get("gfw") or {}).get("descargado"),
+        anio_cuota=int(bproc["cuotas"]["anio"])))
     tamanos["calamar.json"] = _escribir(salida, "calamar.json", cal)
     anio_cuota = int(bproc["cuotas"]["anio"])
     cuo = cuota_actividad(cuotas, cat_b, anio_cuota) if f"horas_{anio_cuota}" in cat_b else None

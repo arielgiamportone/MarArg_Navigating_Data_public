@@ -12,8 +12,10 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 - **Canal RSS del resumen del mes** (`web/datos/resumen.xml`, enlazado desde la página Resumen y anunciado en la
   cabecera de la web): un ítem por mes con todos los puntos del resumen, generado con cada actualización; se puede
   seguir con un lector de RSS o recibir por correo con un servicio de RSS a correo, sin servidor propio.
-
-### Añadido
+- **Temporada de merluza hubbsi** (página propia, en el menú, la portada y la ficha): acumulado frente a otros años
+  (récord: 1996), desembarque por stock, el acumulado del stock Sur del 41° frente a la suma de las CITC del año
+  (como referencia: la CMP incluye reservas que no son CITC), puertos, flotas, horas de los buques con cuota en el mar,
+  pronóstico, exportaciones y los buques con cuota con más horas.
 - **Fotos de especies** (81 de 90 con nombre científico): de iNaturalist con licencias libres, cada una con autor,
   licencia y enlace a la original en la ficha y en la página Método; `scripts/fotos_especies.py` las baja y achica. En
   Especies, una galería de las 12 que más se desembarcan y miniaturas en la tabla; en cada ficha, la foto, los datos
@@ -63,6 +65,11 @@ Archivada en Zenodo: DOI [10.5281/zenodo.25873703](https://doi.org/10.5281/zenod
   y que la cuota es transferible.
 
 ### Corregido
+- **Auditoría de la web** (`docs/auditoria-2027-01.md`, `scripts/auditar_web.js`): 20 páginas en escritorio claro,
+  escritorio oscuro y teléfono, con axe-core. Corregidos el contraste del calendario de temporada, las superficies
+  táctiles de los encabezados de tabla (21 → 32 px) y de las casillas, un desborde en la ficha de flota en el teléfono y
+  el peso de la tabla de Especies (miniaturas de 4 KB en lugar de fotos de 60 KB). Queda sin violaciones de axe ni
+  errores de consola.
 - La portada mostraba en «año, enero a <mes>» también el mes en curso, todavía parcial (836,4 mil t en lugar de
   817,0 mil t de enero a noviembre de 2026). Ahora suma solo los meses completos.
 - A principios de año la SSPyA todavía no publica las tablas del año nuevo (responde 404): la descarga las anota como

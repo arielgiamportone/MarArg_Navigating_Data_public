@@ -15,6 +15,7 @@ const ARCHIVOS = [
   ["exportaciones.json", "Exportaciones pesqueras (INDEC): valor, toneladas, USD por kg y destinos por especie, desde 2018"],
   ["satelital.json", "Estimación satelital del mes: desembarque estimado con las horas de pesca AIS, evaluación y especies descartadas"],
   ["cuotas.json", "Cuota y actividad: CITC de merluza hubbsi por buque y titular frente a las horas de pesca del año"],
+  ["merluza.json", "Temporada de merluza hubbsi: desembarques por año, mes y stock, puertos y flotas, horas de la flota con cuota y el stock Sur frente a la suma de las CITC"],
   ["langostino.json", "Temporada de langostino: desembarques por año y mes, puertos y flotas por año, horas de la flota langostinera y sus buques"],
   ["calamar.json", "Temporada de calamar Illex: desembarques mensuales por año, horas de poteros dentro y fuera de la ZEE, grilla y buques"],
   ["zee_contorno.json", "Contorno de la ZEE argentina (MarineRegions) y de la franja Milla 201"],
