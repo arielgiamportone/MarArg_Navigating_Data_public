@@ -32,7 +32,7 @@ export function fotoEspecie(e, fotos, { credito = true, clase = "foto-especie" }
 }
 
 /** Calendario: los 12 meses sombreados según el perfil estacional (efecto de cada mes sobre el nivel típico). */
-export function calendario(est) {
+export function calendario(est, { nota = true } = {}) {
   if (!est?.perfil?.length) return "";
   const p = est.perfil;
   const min = Math.min(...p), max = Math.max(...p);
@@ -40,7 +40,7 @@ export function calendario(est) {
   const altos = new Set((est.altos ?? []).map((m) => m - 1));
   return `<div class="calendario" role="img" aria-label="Calendario de desembarques: meses más altos ${(est.altos ?? []).map((m) => MESES[m - 1]).join(", ")}">
     ${p.map((v, i) => `<span class="mes n${nivel(v)}${altos.has(i) ? " alto" : ""}" title="${MESES[i]}: ${v >= 0 ? "por encima" : "por debajo"} del nivel típico"><b>${MESES[i]}</b></span>`).join("")}
-  </div><p class="nota">Más oscuro, más se desembarca ese mes (perfil estacional de la serie). ${est.fuerza != null ? `Fuerza de la estacionalidad: ${Math.round(est.fuerza * 100)} % (0 = pareja todo el año, 100 % = muy concentrada).` : ""}</p>`;
+  </div>${nota ? `<p class="nota">Más oscuro, más se desembarca ese mes (perfil estacional de la serie). ${est.fuerza != null ? `Fuerza de la estacionalidad: ${Math.round(est.fuerza * 100)} % (0 = pareja todo el año, 100 % = muy concentrada).` : ""}</p>` : ""}`;
 }
 
 // Siluetas de buques por tipo, vistas de costado con la proa a la derecha, en un viewBox de 200 × 70 (el casco ocupa

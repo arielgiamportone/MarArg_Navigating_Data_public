@@ -13,6 +13,7 @@ import * as calamar from "./paginas/calamar.js";
 import * as cuotas from "./paginas/cuotas.js";
 import * as exportaciones from "./paginas/exportaciones.js";
 import * as resumen from "./paginas/resumen.js";
+import { iniciarBuscador } from "./buscador.js";
 import * as langostino from "./paginas/langostino.js";
 import * as pronostico from "./paginas/pronostico.js";
 import * as metodo from "./paginas/datos.js";
@@ -33,6 +34,10 @@ async function ir() {
   document.querySelectorAll("nav a").forEach((a) => {
     const r = a.getAttribute("href").replace(/^#\/?/, "");
     if (r === ruta) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  document.querySelectorAll(".grupo-btn").forEach((b) => {
+    b.classList.toggle("activo", !!b.nextElementSibling.querySelector('[aria-current="page"]'));
+    b.setAttribute("aria-expanded", "false");
   });
   document.getElementById("navegacion").classList.remove("abierto");
   document.querySelector(".menu-boton").setAttribute("aria-expanded", "false");
@@ -86,3 +91,19 @@ datos("meta.json").then((m) => {
     `<a href="${m.repositorio}">código</a> · <a href="${m.api}/docs">API</a>`;
 }).catch(() => {});
 ir();
+
+// Menú por grupos: cada botón abre su submenú; se cierra al elegir, con Escape o al hacer clic afuera.
+document.querySelectorAll(".grupo-btn").forEach((b) => b.addEventListener("click", () => {
+  const abierto = b.getAttribute("aria-expanded") === "true";
+  document.querySelectorAll(".grupo-btn").forEach((o) => o.setAttribute("aria-expanded", "false"));
+  b.setAttribute("aria-expanded", String(!abierto));
+}));
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".grupo")) document.querySelectorAll(".grupo-btn").forEach((o) => o.setAttribute("aria-expanded", "false"));
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  const b = document.querySelector('.grupo-btn[aria-expanded="true"]');
+  if (b) { b.setAttribute("aria-expanded", "false"); b.focus(); }
+});
+iniciarBuscador();

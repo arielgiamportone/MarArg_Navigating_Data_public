@@ -1,4 +1,5 @@
 import { datos, num, ton, delta, mes, esc, tablaPlegable } from "../util.js";
+import { fotosEspecies, fotoEspecie, calendario } from "../visual.js";
 import { lineaMensual, barrasAnuales, colores } from "../graficos.js";
 import { crearMapa } from "../mapa.js";
 
@@ -13,9 +14,12 @@ export function mediaMovil(valores, fechas, incompletos) {
 }
 
 export async function render(main, { meta }) {
-  const [series, anual, puertos, pron, res] = await Promise.all([
+  const [series, anual, puertos, pron, res, especies, fotos] = await Promise.all([
     datos("series.json"), datos("anual.json"), datos("puertos.json"), datos("pronostico.json").catch(() => null),
-    datos("resumen.json").catch(() => null)]);
+    datos("resumen.json").catch(() => null), datos("especies.json"), fotosEspecies()]);
+  const PESQ = [["merluza-hubbsi", "#/especies/merluza-hubbsi", "Ficha de la especie"], ["langostino", "#/langostino", "Temporada de langostino"],
+    ["calamar-illex", "#/calamar", "Temporada de calamar"]];
+  const tarjetas = PESQ.map(([c, u, t]) => [especies.find((e) => e.codigo === c), u, t]).filter(([e]) => e);
   const p = meta.portada;
   const hasta = meta.datos_hasta;
   const [aHasta, mHasta] = hasta.split("-").map(Number);
@@ -26,6 +30,11 @@ export async function render(main, { meta }) {
     y pronósticos con el error medido. Todo con fuente, fecha y descarga.</p>
   </section>
   ${res ? `<a class="item aviso-resumen" href="#/resumen"><span class="t">Resumen de ${esc(res.etiqueta)}</span><span class="s">${esc(res.items[0].texto)} <strong>Ver lo que cambió en el mes →</strong></span></a>` : ""}
+  <section class="seccion pesquerias"><h2>Las tres grandes pesquerías</h2>
+    <p class="nota">Casi nueve de cada diez toneladas desembarcadas. Últimos 12 meses.</p>
+    <div class="rejilla r3">${tarjetas.map(([e, u, t]) => `<a class="pesqueria" href="${u}">${fotoEspecie(e, fotos, { credito: false })}
+      <span class="txt"><span class="n">${esc(e.nombre)}</span><span class="v">${ton(e.t12)}</span>
+      <span class="d">${delta(e.var12, "")} · ${num(e.part, 1)} % del total</span>${calendario(e.estacionalidad, { nota: false })}<span class="ir">${t} →</span></span></a>`).join("")}</div></section>
   <div class="kpis">
     <div class="kpi"><span class="etq">Desembarques, últimos 12 meses</span><span class="val">${ton(p.t12)}</span><span class="det">${delta(p.var12)}</span></div>
     <div class="kpi"><span class="etq">${p.anio_actual}, enero a ${mes(hasta, true).split(" ")[0]}</span><span class="val">${ton(p.t_anio_actual)}</span><span class="det">año en curso${p.anio_actual === aHasta && mHasta < 12 ? ", incompleto" : ""}</span></div>
