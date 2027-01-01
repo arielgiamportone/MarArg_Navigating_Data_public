@@ -42,6 +42,8 @@ jobs:
         run: |
           if [ -z "$GFW_API_KEY" ]; then echo "::warning::Sin GFW_API_KEY: se usa la actividad AIS ya descargada"; fi
           uv run mararg buques
+      - name: Exportaciones pesqueras (INDEC)
+        run: uv run mararg comex --refrescar-desde $(( $(date +%Y) - 1 ))
       - name: JSON de la web
         run: uv run mararg web --modelo build/modelo
       - uses: actions/upload-artifact@v4

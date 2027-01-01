@@ -9,6 +9,11 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 ## [Sin publicar]
 
 ### Añadido
+- **Exportaciones pesqueras** (`mararg comex`, página Exportaciones y bloque en las fichas de especie): la base de
+  comercio exterior del INDEC (mes × NCM × país, USD FOB y kg) reducida a pescados y mariscos desde 2018, agrupada por
+  especie. Valor, volumen, precio medio (USD por kg) y destinos. En los últimos 12 meses, USD 2.219 millones; el
+  langostino es la mitad. El valor sin país por secreto estadístico se muestra como tal; la vieira queda casi toda en
+  los códigos de resguardo y no aparece. Se actualiza en el flujo mensual.
 - **Estimación satelital del mes** (ficha de calamar Illex y de langostino): los desembarques de cada mes estimados
   con las horas de pesca AIS de la flota que pesca la especie, evaluados mes a mes desde 2022 sin ver el dato. Error
   medio frente al ingenuo estacional: calamar −43 %, langostino −55 %; frente al SARIMA a un mes: −23 % y −51 %. Da una

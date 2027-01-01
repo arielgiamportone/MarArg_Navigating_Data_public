@@ -97,7 +97,7 @@ uv run mararg monitoreo                                    # stores the issue an
 regenerated every month with `mararg web`, and asks the live API for the forecast (falling back to the published
 one if the API is asleep). Pages: home, history 1989-today, ports, species, fleets, a catalogue of 575 vessels
 (quota per species and holder from Disposición SSPyA 1/2026, AIS identity, length, tonnage and fishing hours), a
-fishing-effort map of the Argentine fleet in the EEZ (0.1° cells, by gear), a satellite nowcast of monthly squid and shrimp landings from AIS fishing hours (evaluated out of sample),
+fishing-effort map of the Argentine fleet in the EEZ (0.1° cells, by gear), seafood exports by species, price and destination (INDEC, since 2018), a satellite nowcast of monthly squid and shrimp landings from AIS fishing hours (evaluated out of sample),
 a quota-versus-activity page (each vessel's and holder's hake quota against its fishing hours), a squid (Illex)
 season page (cumulative landings against other years, squid jiggers inside and outside the EEZ,
 map and forecast), «Milla 201» (fishing by every flag on
@@ -117,6 +117,7 @@ address stays up and redirects here, so old links do not break.
 | 2014-today | [Undersecretariat of Fisheries and Aquaculture (SSPyA)](https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/) | Yearly two-way tables: species × port, species × month, port × month, fleet × month, port × fleet and species × fleet |
 | 2026 quotas | [Disposición SSPyA 1/2026](https://www.argentina.gob.ar/normativa/nacional/norma-422675/texto) | Individual transferable quotas per vessel: hake, hoki, toothfish, Southern blue whiting and scallop |
 | 2020-today | [Global Fishing Watch](https://globalfishingwatch.org) (CC BY-NC 4.0) | Apparent fishing (AIS) by Argentine-flagged vessels in the EEZ: per vessel and month, and a 0.1° grid |
+| 2018-today | [INDEC, foreign trade](https://comex.indec.gob.ar) | Exports by month, product (NCM) and destination country, in USD FOB and kg; seafood only |
 
 ```bash
 uv run mararg datos                          # download what is missing and rebuild data/processed

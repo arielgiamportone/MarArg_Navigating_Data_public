@@ -27,7 +27,7 @@ def test_archivos_y_meta(salida):
               "buques.json", "buques_esfuerzo.json"):
         assert f in tam and (d / f).exists()
     meta = _leer(d, "meta.json")
-    assert {f["id"] for f in meta["fuentes"]} == {"magyp", "sspya", "citc", "gfw"}
+    assert {f["id"] for f in meta["fuentes"]} == {"magyp", "sspya", "citc", "gfw", "indec"}
     p = meta["portada"]
     assert p["pico"] == {"anio": 1997, "t": pytest.approx(1341896.1, abs=1)}
     assert "promedio_2010_2019" in p and p["buques_citc"] == 161

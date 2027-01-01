@@ -207,18 +207,18 @@ export function barrasSimples(el, { categorias, valores, color, formato = (v) =>
 }
 
 /** Varias series sobre un eje de categorías (meses o años), una línea y un color por entidad, con leyenda. */
-export function lineas(el, { x, series, formatoX = (v) => v, etiquetaX = (v) => v, nulosComoHueco = true }) {
+export function lineas(el, { x, series, formatoX = (v) => v, etiquetaX = (v) => v, nulosComoHueco = true, formato = null }) {
   const c = colores();
   return crear(el, {
     ...base(c),
     legend: { top: 0, left: 0, textStyle: { color: c.texto2 }, itemWidth: 16, itemHeight: 3 },
     grid: { left: 8, right: 16, top: 34, bottom: 8, containLabel: true },
     xAxis: eje(c, { type: "category", data: x, boundaryGap: false, splitLine: { show: false }, axisLabel: { color: c.texto2, formatter: formatoX, hideOverlap: true } }),
-    yAxis: ejeTon(c),
+    yAxis: formato ? eje(c, { type: "value", splitNumber: 4, axisLabel: { color: c.texto2, formatter: (v) => formato(v) } }) : ejeTon(c),
     tooltip: {
       ...base(c).tooltip, trigger: "axis", axisPointer: { type: "line", lineStyle: { color: c.eje } },
       formatter: (ps) => `<b>${esc(etiquetaX(ps[0].axisValue))}</b><br>` + ps.filter((p) => p.value != null)
-        .sort((a, b) => b.value - a.value).map((p) => `${p.marker} ${esc(p.seriesName)}: <b>${ton(p.value)}</b>`).join("<br>"),
+        .sort((a, b) => b.value - a.value).map((p) => `${p.marker} ${esc(p.seriesName)}: <b>${(formato || ton)(p.value)}</b>`).join("<br>"),
     },
     series: series.map((s) => ({ name: s.nombre, type: "line", data: s.valores, showSymbol: false, symbolSize: 8, connectNulls: !nulosComoHueco,
       lineStyle: { width: 2, color: s.color, type: s.punteada ? [6, 4] : "solid" }, itemStyle: { color: s.color }, emphasis: { focus: "series" } })),
