@@ -7,9 +7,14 @@ lo cierre y, sobre todo, como **control cruzado** independiente del dato oficial
 
 Modelo: regresión de ``log(1 + toneladas)`` sobre ``log(1 + horas)`` con un efecto por mes, ajustada desde 2020 (hay
 AIS desde entonces). Se evalúa con origen móvil desde 2022: cada mes se estima solo con lo anterior y se compara con el
-ingenuo estacional (el mismo mes del año anterior) y con un SARIMA a un mes. El intervalo del 80 % se calibra con los
-errores fuera de muestra de los últimos 24 meses, escalados por ``sqrt(estimación + 1000)``, y se publica su cobertura
-medida. Solo se publica para las especies en las que la estimación le gana a los dos (ver ``ESPECIES``).
+ingenuo estacional (el mismo mes del año anterior) y con un SARIMA a un mes. Solo se publica para las especies en las
+que la estimación le gana a los dos (ver ``ESPECIES``).
+
+Intervalo del 80 %: conformal adaptativo. Los errores fuera de muestra de los últimos 24 meses, escalados por
+``sqrt(estimación + 1000)``, dan el ancho con el cuantil corregido por el tamaño de la muestra (``ceil((n+1)·0,8)/n``);
+y el nivel se ajusta mes a mes (Gibbs y Candès, 2021): si el dato quedó fuera, el siguiente intervalo se ensancha, si
+quedó dentro, se angosta un poco, con paso ``GAMMA``. Separar los errores por temporada alta y baja se probó y no mejoró
+la cobertura (en langostino la empeoró). Se publica la cobertura medida.
 """
 from __future__ import annotations
 
@@ -22,6 +27,8 @@ DESDE = "2020-01-01"
 EVALUAR_DESDE = "2022-01-01"
 K = 1000.0          # toneladas: que el intervalo no se anule en los meses sin pesca
 VENTANA = 24        # meses de errores fuera de muestra para calibrar el intervalo
+GAMMA = 0.05        # paso del ajuste adaptativo del nivel del intervalo
+OBJETIVO = 0.8
 # especie → (flota que la pesca, descripción). Todas pasan por la misma regla cada mes; hoy la merluza hubbsi no le gana
 # al SARIMA a un mes y queda como descartada (se informa, no se publica).
 ESPECIES = {
@@ -79,6 +86,7 @@ def evaluar(y: pd.Series, e: pd.Series, con_sarima: bool = True) -> dict:
     le = np.log1p(e)
     ultimo_e = e.index.max()
     filas, pasados = [], []
+    alfa = 1 - OBJETIVO
     for t in pd.date_range(EVALUAR_DESDE, ultimo_e, freq="MS"):
         h = y[(y.index < t) & (y.index >= DESDE)]
         if len(h) < 24:
@@ -86,7 +94,10 @@ def evaluar(y: pd.Series, e: pd.Series, con_sarima: bool = True) -> dict:
         pred = _estimar(_ajustar(h, le), le[t], t.month)
         s = np.sqrt(pred + K)
         u = pasados[-VENTANA:]
-        q = float(np.quantile(u, 0.8)) if len(u) >= 12 else None
+        q = None
+        if len(u) >= 12:
+            nivel = np.ceil((len(u) + 1) * (1 - alfa)) / len(u)
+            q = float(np.quantile(u, nivel)) if nivel < 1 else float(max(u)) * 1.2
         obs = float(y[t]) if t in y.index else None
         fila = {"mes": f"{t:%Y-%m}", "observado": obs, "estimado": pred, "horas": float(e[t]),
                 "inf80": max(pred - q * s, 0.0) if q is not None else None,
@@ -99,6 +110,9 @@ def evaluar(y: pd.Series, e: pd.Series, con_sarima: bool = True) -> dict:
                     hist = y[y.index < t]
                     p = SARIMAX(np.log1p(hist), order=(1, 0, 1), seasonal_order=(0, 1, 1, 12)).fit(disp=False)
                     fila["sarima"] = float(np.expm1(p.forecast(1).iloc[0]))
+            if q is not None:  # ajuste adaptativo: el nivel sube si el dato quedó fuera
+                dentro = fila["inf80"] <= obs <= fila["sup80"]
+                alfa = min(max(alfa + GAMMA * ((1 - OBJETIVO) - (0.0 if dentro else 1.0)), 0.01), 0.5)
             pasados.append(abs(obs - pred) / s)
         filas.append(fila)
     d = pd.DataFrame(filas)

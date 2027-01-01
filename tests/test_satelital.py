@@ -35,3 +35,11 @@ def test_meses_completos_descarta_el_mes_en_curso():
     assert list(S.meses_completos(e, "2026-12-15").index.strftime("%Y-%m")) == ["2026-10", "2026-11"]
     assert list(S.meses_completos(e, "2026-12-03").index.strftime("%Y-%m")) == ["2026-10"]
     assert len(S.meses_completos(e, "2027-01-09")) == 3
+
+
+def test_intervalo_adaptativo_cubre_cerca_del_80():
+    coberturas = []
+    for semilla in range(4):
+        y, e = _sintetico(semilla)
+        coberturas.append(S.evaluar(y, e, con_sarima=False)["cobertura80"])
+    assert 0.7 <= sum(coberturas) / len(coberturas) <= 0.92
