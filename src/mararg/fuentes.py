@@ -64,8 +64,17 @@ def descargar_todo(raw: Path, hasta: int | None = None, refrescar_desde: int | N
     for anio in range(PRIMER_ANIO_SSPYA, hasta + 1):
         refrescar = refrescar_desde is not None and anio >= refrescar_desde
         for cruce in CRUCES:
-            registro.append(_descargar(SSPYA.format(cruce=cruce, anio=anio), raw / f"{cruce}_{anio}.html",
-                                       refrescar))
+            try:
+                registro.append(_descargar(SSPYA.format(cruce=cruce, anio=anio), raw / f"{cruce}_{anio}.html",
+                                           refrescar))
+            except requests.HTTPError as e:
+                # A principios de año la SSPyA todavía no publica las tablas del año nuevo (responde 404): se
+                # sigue con lo que hay. Un 404 de un año ya cerrado sí es un error.
+                if anio == hasta and e.response is not None and e.response.status_code == 404:
+                    registro.append({"archivo": f"{cruce}_{anio}.html", "url": SSPYA.format(cruce=cruce, anio=anio),
+                                     "sin_publicar": True})
+                    continue
+                raise
     (raw / "procedencia.json").write_text(json.dumps(
         {"descargado": dt.date.today().isoformat(), "dataset": DATASET_MAGYP, "archivos": registro},
         ensure_ascii=False, indent=1))
