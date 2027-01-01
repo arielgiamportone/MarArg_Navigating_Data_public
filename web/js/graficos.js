@@ -58,7 +58,7 @@ const ejeTon = (c) => eje(c, { type: "value", axisLabel: { color: c.texto2, form
  * Serie mensual (y, opcional, pronóstico con banda del 80 %).
  * series: [{nombre, valores, color}] alineadas con fechas ("YYYY-MM").
  */
-export function lineaMensual(el, { fechas, series, pronostico = null, incompletos = [], zoomDesde = null }) {
+export function lineaMensual(el, { fechas, series, pronostico = null, incompletos = [], zoomDesde = null, nombrePronostico = "Pronóstico" }) {
   const c = colores();
   const ejeX = [...fechas];
   if (pronostico) for (const f of pronostico) if (!ejeX.includes(f[0])) ejeX.push(f[0]);
@@ -108,9 +108,9 @@ export function lineaMensual(el, { fechas, series, pronostico = null, incompleto
     opc.series.push(
       { name: "_banda", type: "line", data: banda, stack: "banda", lineStyle: { opacity: 0 }, showSymbol: false, silent: true, tooltip: { show: false } },
       { name: "Intervalo 80 %", type: "line", data: alto, stack: "banda", lineStyle: { opacity: 0 }, showSymbol: false, silent: true, areaStyle: { color: c.s2, opacity: 0.18 }, itemStyle: { color: c.s2 }, tooltip: { show: false } },
-      { name: "Pronóstico", type: "line", data: centro, showSymbol: false, lineStyle: { width: 2, type: [6, 4], color: c.s2 }, itemStyle: { color: c.s2 } },
+      { name: nombrePronostico, type: "line", data: centro, showSymbol: false, lineStyle: { width: 2, type: [6, 4], color: c.s2 }, itemStyle: { color: c.s2 } },
     );
-    opc.legend.data = [...series.map((s) => s.nombre), "Pronóstico", "Intervalo 80 %"];
+    opc.legend.data = [...series.map((s) => s.nombre), nombrePronostico, "Intervalo 80 %"];
   }
   if (zoomDesde) {
     const i = Math.max(0, ejeX.indexOf(zoomDesde));

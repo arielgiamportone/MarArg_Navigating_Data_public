@@ -1,3 +1,4 @@
+import { bloqueSatelital } from "./satelital.js";
 import { datos, num, ton, pct, esc, h, normal, tablaOrdenable, descargarCSV, tablaPlegable, segmentado } from "../util.js";
 import { kpisFicha, bloquesSerie, ranking, noEncontrado, comparador } from "./comun.js";
 
@@ -65,6 +66,7 @@ async function ficha(main, meta, especies, codigo) {
   ${kpisFicha(e)}
   <div id="bloque-citc"></div>
   <div id="bloques-serie"></div>
+  <div id="bloque-satelital"></div>
   <div class="rejilla r2 seccion">
     <section class="tarjeta" id="r-puertos"></section>
     <section class="tarjeta" id="r-flotas"></section>
@@ -73,6 +75,7 @@ async function ficha(main, meta, especies, codigo) {
   if (e.citc) await bloqueCitc(main.querySelector("#bloque-citc"), e, meta);
   if (e.codigo === "calamar-illex") main.querySelector("#bloque-citc").innerHTML = `<div class="aviso info"><strong>Temporada.</strong>Esta especie tiene su propia página de seguimiento: desembarques acumulados frente a otros años, poteros dentro y fuera de la ZEE y pronóstico. <a href="#/calamar">Ver la temporada de calamar</a>.</div>`;
   await bloquesSerie(main, meta, "especie", e.nombre, e.estacionalidad);
+  await bloqueSatelital(main.querySelector("#bloque-satelital"), e.nombre);
   ranking(main.querySelector("#r-puertos"), { items: e.puertos.top, dim: "puerto", meta, titulo: `Puertos de desembarque en ${e.puertos.anio}`, nota: "Solo los puertos que la Subsecretaría detalla por especie." });
   ranking(main.querySelector("#r-flotas"), { items: e.flotas.top, dim: "flota", meta, titulo: `Flotas en ${e.flotas.anio}` });
   const extras = main.querySelector("#extras");
