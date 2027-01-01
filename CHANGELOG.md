@@ -8,6 +8,16 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 
 ## [Sin publicar]
 
+### Añadido
+- **Fotos de especies** (81 de 90 con nombre científico): de iNaturalist con licencias libres, cada una con autor,
+  licencia y enlace a la original en la ficha y en la página Método; `scripts/fotos_especies.py` las baja y achica. En
+  Especies, una galería de las 12 que más se desembarcan y miniaturas en la tabla; en cada ficha, la foto, los datos
+  clave (puertos, flotas, cuota) y un **calendario de temporada** con los 12 meses sombreados por el perfil estacional.
+  Las especies sin foto libre muestran una ilustración de su grupo.
+- **Siluetas de buques y flotas**: cada ficha de buque muestra la silueta de su tipo (arrastrero, tangonero, potero,
+  vieirista, palangrero o costero, según su arte AIS y sus cuotas) a escala de su eslora, con una regla en metros; cada
+  flota, la suya. Son ilustrativas y la página lo dice: no hay fotos libres de los buques.
+
 ## [2.3.0] - 2027-01-01
 
 Archivada en Zenodo: DOI [10.5281/zenodo.25873703](https://doi.org/10.5281/zenodo.25873703).

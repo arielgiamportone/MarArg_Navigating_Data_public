@@ -208,3 +208,45 @@ dl.datos dd { margin: 0; font-variant-numeric: tabular-nums; }
   .cabecera, .pie, .filtros, details.tabla-datos summary { display: none; }
   details.tabla-datos .envoltura { max-height: none; }
 }
+
+/* Fotos de especies, ilustraciones por grupo y calendario de temporada */
+.foto-especie { margin: 0; }
+.foto-especie img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radio); background: var(--superficie-2); }
+.foto-especie figcaption { font-size: .78rem; color: var(--texto-2); margin-top: .35rem; line-height: 1.35; }
+.foto-especie.sin-foto { display: flex; flex-direction: column; }
+.foto-especie.sin-foto .icono-grupo { width: 100%; aspect-ratio: 4 / 3; padding: 18%; color: var(--seq-400); background: var(--superficie-2); border-radius: var(--radio); box-sizing: border-box; }
+.ficha-hero { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 1.25rem; align-items: start; margin: .5rem 0 1rem; }
+.ficha-hero .datos-clave { display: grid; gap: .6rem; }
+.ficha-hero dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem .9rem; margin: 0; }
+.ficha-hero dt { color: var(--texto-2); font-size: .88rem; }
+.ficha-hero dd { margin: 0; }
+@media (max-width: 720px) { .ficha-hero { grid-template-columns: 1fr; } }
+.calendario { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin: .25rem 0 .2rem; }
+.calendario .mes { display: flex; align-items: flex-end; justify-content: center; height: 46px; border-radius: 6px; font-size: .72rem; padding-bottom: 4px; color: var(--texto); }
+.calendario .mes b { font-weight: 500; }
+.calendario .n0 { background: var(--superficie-2); }
+.calendario .n1 { background: var(--seq-100); color: #10243d; }
+.calendario .n2 { background: var(--seq-250); color: #10243d; }
+.calendario .n3 { background: var(--seq-400); color: #fff; }
+.calendario .n4 { background: var(--seq-700); color: #fff; }
+.calendario .alto b { font-weight: 700; }
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); gap: .85rem; }
+.galeria a { text-decoration: none; color: var(--texto); background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; display: flex; flex-direction: column; }
+.galeria a:hover, .galeria a:focus-visible { border-color: var(--seq-400); }
+.galeria .foto-especie img, .galeria .foto-especie.sin-foto .icono-grupo { border-radius: 0; }
+.galeria .txt { padding: .55rem .7rem .7rem; display: grid; gap: .1rem; }
+.galeria .txt .n { font-weight: 600; }
+.galeria .txt .c { font-size: .8rem; color: var(--texto-2); font-style: italic; }
+.galeria .txt .t { font-size: .85rem; font-variant-numeric: tabular-nums; }
+.miniatura { width: 44px; height: 33px; object-fit: cover; border-radius: 4px; vertical-align: middle; background: var(--superficie-2); }
+.miniatura.icono-grupo { padding: 4px; color: var(--seq-400); box-sizing: border-box; }
+.silueta { margin: 0; max-width: 640px; }
+.silueta-area { color: var(--seq-550); border-bottom: 2px solid var(--seq-250); padding-top: .25rem; }
+.silueta-area svg { display: block; height: auto; }
+.regla { position: relative; height: 1.3rem; font-size: .72rem; color: var(--texto-2); }
+.regla span { position: absolute; top: .15rem; transform: translateX(-50%); white-space: nowrap; }
+.regla span:first-child { transform: none; }
+.silueta figcaption { font-size: .78rem; color: var(--texto-2); margin-top: .2rem; }
+.sil-mini { display: block; margin-bottom: .4rem; max-width: 150px; }
+.sil-mini .silueta-area { border-bottom-width: 1px; }
+.flota-hero { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); align-items: center; }

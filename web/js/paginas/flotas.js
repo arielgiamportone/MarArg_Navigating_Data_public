@@ -1,4 +1,5 @@
 import { datos, num, ton, delta, esc } from "../util.js";
+import { silueta, tipoFlota } from "../visual.js";
 import { kpisFicha, bloquesSerie, ranking, noEncontrado, comparador } from "./comun.js";
 
 const DESCRIPCION = {
@@ -22,7 +23,7 @@ export async function render(main, { meta, params }) {
   <section class="portada"><h1>Flotas</h1>
   <p class="bajada">Los tipos de flota de la Subsecretaría de Pesca y Acuicultura, agrupados en fresqueros y congeladores. Toneladas de los últimos 12 meses.</p></section>
   ${Object.entries(grupos).map(([g, fs]) => `<h2>${esc(g)}</h2><div class="lista-fichas">${fs.map((f) => `
-    <a class="item" href="#/flotas/${f.codigo}"><span class="t">${esc(f.nombre)}</span><br>
+    <a class="item" href="#/flotas/${f.codigo}"><span class="sil-mini">${silueta(tipoFlota(f.nombre), { rotulo: false })}</span><span class="t">${esc(f.nombre)}</span><br>
     <span class="val" style="font-size:1.25rem;font-weight:700">${ton(f.t12)}</span><br>
     <span class="s">${delta(f.var12, "")} · ${num(f.part, 1)} % del total</span><br>
     <span class="s">${esc(DESCRIPCION[f.nombre] ?? "")}</span></a>`).join("")}</div>`).join("")}
@@ -39,7 +40,8 @@ async function ficha(main, meta, flotas, codigo) {
   main.innerHTML = `
   <p class="migas"><a href="#/flotas">Flotas</a> › ${esc(f.tipo)}</p>
   <div class="ficha-cab"><h1>${esc(f.nombre)}</h1><span class="etiqueta">${esc(f.tipo)}</span></div>
-  <p class="bajada">${esc(DESCRIPCION[f.nombre] ?? "")}</p>
+  <div class="ficha-hero flota-hero"><div>${silueta(tipoFlota(f.nombre), { rotulo: false })}<p class="nota">Silueta ilustrativa de un ${tipoFlota(f.nombre)}.</p></div>
+    <p class="bajada">${esc(DESCRIPCION[f.nombre] ?? "")}</p></div>
   ${kpisFicha(f)}
   <div id="bloques-serie"></div>
   <div class="rejilla r2 seccion">
