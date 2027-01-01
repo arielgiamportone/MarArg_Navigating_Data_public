@@ -13,8 +13,9 @@ export function mediaMovil(valores, fechas, incompletos) {
 }
 
 export async function render(main, { meta }) {
-  const [series, anual, puertos, pron] = await Promise.all([
-    datos("series.json"), datos("anual.json"), datos("puertos.json"), datos("pronostico.json").catch(() => null)]);
+  const [series, anual, puertos, pron, res] = await Promise.all([
+    datos("series.json"), datos("anual.json"), datos("puertos.json"), datos("pronostico.json").catch(() => null),
+    datos("resumen.json").catch(() => null)]);
   const p = meta.portada;
   const hasta = meta.datos_hasta;
   const [aHasta, mHasta] = hasta.split("-").map(Number);
@@ -24,6 +25,7 @@ export async function render(main, { meta }) {
     <p class="bajada">Desembarques por puerto, especie y flota desde 1989, los buques con cuota y su actividad en el mar,
     y pronósticos con el error medido. Todo con fuente, fecha y descarga.</p>
   </section>
+  ${res ? `<a class="item aviso-resumen" href="#/resumen"><span class="t">Resumen de ${esc(res.etiqueta)}</span><span class="s">${esc(res.items[0].texto)} <strong>Ver lo que cambió en el mes →</strong></span></a>` : ""}
   <div class="kpis">
     <div class="kpi"><span class="etq">Desembarques, últimos 12 meses</span><span class="val">${ton(p.t12)}</span><span class="det">${delta(p.var12)}</span></div>
     <div class="kpi"><span class="etq">${p.anio_actual}, enero a ${mes(hasta, true).split(" ")[0]}</span><span class="val">${ton(p.t_anio_actual)}</span><span class="det">año en curso${p.anio_actual === aHasta && mHasta < 12 ? ", incompleto" : ""}</span></div>

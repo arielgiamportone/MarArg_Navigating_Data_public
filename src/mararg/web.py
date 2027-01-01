@@ -555,6 +555,167 @@ def satelital(m: pd.DataFrame, cat: pd.DataFrame, esfuerzo: pd.DataFrame, cuotas
                                "intervalo del 80 % con los errores fuera de muestra de los últimos 24 meses."})
 
 
+MESES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
+            "noviembre", "diciembre"]
+
+
+def _es(v: float, dec: int = 0) -> str:
+    """Número con formato argentino: 1.234,5."""
+    s = f"{v:,.{dec}f}"
+    return s.replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def _var(a: float, b: float) -> float | None:
+    return (a / b - 1) * 100 if b else None
+
+
+def _pct_txt(v: float | None) -> str:
+    if v is None:
+        return "sin comparación"
+    return f"{'+' if v > 0 else ''}{_es(v, 1)} %".replace("-", "−")
+
+
+def _min(s: str) -> str:
+    """«Calamar Illex» → «calamar Illex»: minúscula solo la primera letra."""
+    return s[:1].lower() + s[1:]
+
+
+def resumen(m: pd.DataFrame, cal: dict | None = None, sat: dict | None = None, cuo: dict | None = None,
+            m201: dict | None = None, expo: dict | None = None, pr: dict | None = None, n: int = 3) -> dict:
+    """Lo que cambió en el último mes completo, en frases cortas y con enlace a cada sección. Se arma solo con cada
+    actualización; describe, no interpreta."""
+    tot = m[(m["dimension"] == "total") & m["completo"]].set_index("fecha")["toneladas"]
+    f = tot.index.max()
+    f_ant = f - pd.DateOffset(years=1)
+    etiqueta = f"{MESES_ES[f.month - 1]} de {f.year}"
+    items = []
+
+    # 1. desembarques del mes y acumulado del año
+    t, t_ant = tot.get(f, 0.0), tot.get(f_ant, 0.0)
+    acum = tot[(tot.index.year == f.year) & (tot.index <= f)].sum()
+    acum_ant = tot[(tot.index.year == f.year - 1) & (tot.index.month <= f.month)].sum()
+    v, va = _var(t, t_ant), _var(acum, acum_ant)
+    items.append({"id": "desembarques", "titulo": "Desembarques del mes", "valor": f"{_es(t / 1000, 1)} mil t",
+                  "tono": "sube" if (v or 0) > 0 else "baja", "enlace": "#/historia",
+                  "texto": f"En {etiqueta} se desembarcaron {_es(t)} t, {_pct_txt(v)} frente a {MESES_ES[f.month - 1]} "
+                           f"de {f.year - 1}. En lo que va del año suman {_es(acum / 1000, 1)} mil t, {_pct_txt(va)} "
+                           f"frente al mismo período de {f.year - 1}."})
+
+    # 2 y 3. especies y puertos que más cambiaron frente al mismo mes del año anterior
+    for dim, titulo, enlace in (("especie", "Especies que más cambiaron", "#/especies"),
+                                ("puerto", "Puertos que más cambiaron", "#/puertos")):
+        d = m[(m["dimension"] == dim) & m["fecha"].isin([f, f_ant])].pivot_table(
+            index="valor", columns="fecha", values="toneladas", aggfunc="sum").reindex(columns=[f_ant, f]).fillna(0)
+        d = d[(d.max(axis=1) >= 500) & ~d.index.str.startswith("Otr")]
+        dif = (d[f] - d[f_ant]).sort_values()
+        sub = [(k, x, _var(d.loc[k, f], d.loc[k, f_ant])) for k, x in dif[dif > 0].iloc[::-1].head(n).items()]
+        baj = [(k, x, _var(d.loc[k, f], d.loc[k, f_ant])) for k, x in dif[dif < 0].head(n).items()]
+
+        def fr(lst):
+            return "; ".join(f"{k} ({'+' if x > 0 else '−'}{_es(abs(x))} t" + (f", {_pct_txt(p)})" if p is not None
+                                                                              and abs(p) < 1000 else ")")
+                             for k, x, p in lst)
+        items.append({"id": dim, "titulo": titulo, "enlace": enlace, "tono": "neutro",
+                      "valor": sub[0][0] if sub else (baj[0][0] if baj else "—"),
+                      "texto": (f"Frente a {MESES_ES[f.month - 1]} de {f.year - 1}, subieron: {fr(sub)}. "
+                                if sub else "") + (f"Bajaron: {fr(baj)}." if baj else ""),
+                      "sube": [{"nombre": k, "dif_t": _r(x), "var_pct": _r(p, 1)} for k, x, p in sub],
+                      "baja": [{"nombre": k, "dif_t": _r(x), "var_pct": _r(p, 1)} for k, x, p in baj]})
+
+    # 4. temporada de calamar: acumulado del año frente al promedio de los años anteriores
+    il = m[(m["dimension"] == "especie") & (m["valor"] == "Calamar Illex") & m["completo"]].set_index("fecha")[
+        "toneladas"]
+    if len(il):
+        ac = il[(il.index.year == f.year) & (il.index <= f)].sum()
+        prev = [il[(il.index.year == a) & (il.index.month <= f.month)].sum() for a in range(f.year - 5, f.year)]
+        prom = sum(prev) / len(prev)
+        items.append({"id": "calamar", "titulo": "Temporada de calamar", "valor": f"{_es(ac / 1000, 1)} mil t",
+                      "tono": "sube" if ac >= prom else "baja", "enlace": "#/calamar",
+                      "texto": f"De enero a {MESES_ES[f.month - 1]} se desembarcaron {_es(ac)} t de calamar Illex, "
+                               f"{_pct_txt(_var(ac, prom))} frente al promedio de {f.year - 5}-{f.year - 1} para el "
+                               f"mismo período."})
+
+    # 5. estimación satelital frente al dato declarado
+    if sat and sat.get("especies"):
+        partes, fuera, pend = [], [], []
+        for esp, s in sat["especies"].items():
+            obs = [x for x in s["meses"] if x.get("observado") is not None and x.get("inf80") is not None]
+            if obs:
+                u = obs[-1]
+                partes.append(f"{_min(esp)}: estimado {_es(u['estimado'])} t, declarado {_es(u['observado'])} t "
+                              f"({MESES_ES[int(u['mes'][5:]) - 1]})")
+                if not u["inf80"] <= u["observado"] <= u["sup80"]:
+                    fuera.append(_min(esp))
+            for p in s.get("pendientes", []):
+                if p.get("inf80") is not None:
+                    pend.append(f"{_min(esp)} de {MESES_ES[int(p['mes'][5:]) - 1]}: {_es(p['estimado'])} t "
+                                f"(80 %: {_es(p['inf80'])} a {_es(p['sup80'])} t)")
+        texto = "Con las horas de pesca medidas por satélite: " + "; ".join(partes) + "."
+        texto += (f" Quedó fuera del intervalo del 80 %: {', '.join(fuera)} (pasa 1 de cada 5 meses; no indica una "
+                  "irregularidad)." if fuera else
+                  f" {'Los dos' if len(partes) == 2 else 'Todos'} quedaron dentro del intervalo del 80 %.")
+        if pend:
+            texto += " Estimación del mes sin dato oficial todavía: " + "; ".join(pend) + "."
+        items.append({"id": "satelital", "titulo": "Estimación satelital", "tono": "neutro",
+                      "valor": "dentro del intervalo" if not fuera else "fuera del intervalo",
+                      "enlace": "#/especies/langostino", "texto": texto})
+
+    # 6. Milla 201: horas de otras banderas en la alta mar junto a la ZEE
+    if m201 and m201.get("fechas"):
+        fe = m201["fechas"]
+        k, ka = f"{f:%Y-%m}", f"{f_ant:%Y-%m}"
+        if k in fe:
+            h = m201["total"]["mensual"][fe.index(k)]
+            ha = m201["total"]["mensual"][fe.index(ka)] if ka in fe else None
+            top = max(m201["banderas"], key=lambda b: b["mensual"][fe.index(k)])
+            parte = top["mensual"][fe.index(k)] / h * 100 if h else 0
+            items.append({"id": "milla201", "titulo": "Milla 201", "valor": f"{_es(h / 1000, 1)} mil h",
+                          "tono": "neutro", "enlace": "#/milla201",
+                          "texto": f"En {etiqueta}, los buques de otras banderas pescaron {_es(h)} horas en la alta "
+                                   "mar "
+                                   f"junto a la ZEE, {_pct_txt(_var(h, ha) if ha else None)} frente a "
+                                   f"{MESES_ES[f.month - 1]} de {f.year - 1}. {top['nombre']}: {_es(parte, 0)} % de "
+                                   "las horas."})
+
+    # 7. cuota y actividad
+    if cuo and cuo.get("resumen", {}).get("inactivo"):
+        ri, tot_q = cuo["resumen"]["inactivo"], cuo["total_t"]
+        items.append({"id": "cuotas", "titulo": "Cuota de merluza sin pesca", "valor": f"{ri['buques']} buques",
+                      "tono": "neutro", "enlace": "#/cuotas",
+                      "texto": f"{ri['buques']} buques con cuota de merluza hubbsi no registran pesca en {cuo['anio']} "
+                               f"según su AIS; tienen {_es(ri['t'])} t, el {_es(ri['t'] / tot_q * 100, 1)} % de la "
+                               "cuota. La cuota es transferible: puede pescarse con otros buques de la misma empresa."})
+
+    # 8. exportaciones
+    if expo and expo.get("meses"):
+        u12 = expo["ultimos12"]
+        me = expo["meses"]
+        ult = me[-1]
+        usd_mes = sum(v[-1] for v in expo["mensual_musd"].values())
+        ia = me.index(f"{int(ult[:4]) - 1}{ult[4:]}") if f"{int(ult[:4]) - 1}{ult[4:]}" in me else None
+        usd_ant = sum(v[ia] for v in expo["mensual_musd"].values()) if ia is not None else None
+        g0 = expo["grupos"][0]
+        items.append({"id": "exportaciones", "titulo": "Exportaciones", "valor": f"USD {_es(usd_mes, 0)} M",
+                      "tono": "sube" if usd_ant and usd_mes > usd_ant else "baja", "enlace": "#/exportaciones",
+                      "texto": f"En {MESES_ES[int(ult[5:]) - 1]} de {ult[:4]} se exportaron USD {_es(usd_mes, 0)} "
+                               "millones en pescados y mariscos, "
+                               f"{_pct_txt(_var(usd_mes, usd_ant) if usd_ant else None)}"
+                               f" frente al mismo mes del año anterior. En 12 meses, USD {_es(u12['usd'] / 1e6, 0)} "
+                               f"millones ({_pct_txt(u12.get('var_pct'))}); {g0['grupo'].lower()} es el "
+                               f"{_es(g0['pct'], 0)} %."})
+
+    # 9. pronóstico del mes siguiente
+    if pr and (s := pr.get("series", {}).get("total-total")) and s.get("f"):
+        sig = next((x for x in s["f"] if x[0] > f"{f:%Y-%m}"), None)
+        if sig:
+            mm = int(sig[0][5:])
+            items.append({"id": "pronostico", "titulo": "Pronóstico", "valor": f"{_es(sig[1] / 1000, 1)} mil t",
+                          "tono": "neutro", "enlace": "#/pronostico",
+                          "texto": f"Para {MESES_ES[mm - 1]} de {sig[0][:4]} el modelo espera {_es(sig[1])} t de "
+                                   f"desembarque total (80 %: {_es(sig[2])} a {_es(sig[3])} t)."})
+    return _limpiar({"mes": f"{f:%Y-%m}", "etiqueta": etiqueta, "items": items})
+
+
 def exportar(datos: Path, salida: Path, modelo: Path | None = None, monitoreo: Path | None = None) -> dict:
     salida.mkdir(parents=True, exist_ok=True)
     m = pd.read_parquet(datos / "mensual.parquet")
@@ -599,18 +760,30 @@ def exportar(datos: Path, salida: Path, modelo: Path | None = None, monitoreo: P
     m201c = {n: pd.read_parquet(datos / f"milla201_{n}.parquet") for n in ("artes", "buques", "grilla_artes")
              if (datos / f"milla201_{n}.parquet").exists()}
     h8999 = pd.read_parquet(datos / "desembarques_1989_1999.parquet")
-    tamanos["calamar.json"] = _escribir(salida, "calamar.json", calamar(m, h8999, cat_b, esf, gri, m201c))
+    cal = calamar(m, h8999, cat_b, esf, gri, m201c)
+    tamanos["calamar.json"] = _escribir(salida, "calamar.json", cal)
     anio_cuota = int(bproc["cuotas"]["anio"])
-    if f"horas_{anio_cuota}" in cat_b:
-        tamanos["cuotas.json"] = _escribir(salida, "cuotas.json", cuota_actividad(cuotas, cat_b, anio_cuota))
-    if (datos / "exportaciones.parquet").exists():
-        tamanos["exportaciones.json"] = _escribir(salida, "exportaciones.json", exportaciones(
-            pd.read_parquet(datos / "exportaciones.parquet")))
-    tamanos["satelital.json"] = _escribir(salida, "satelital.json", satelital(
-        m, cat_b, esf, cuotas, (bproc.get("gfw") or {}).get("descargado")))
+    cuo = cuota_actividad(cuotas, cat_b, anio_cuota) if f"horas_{anio_cuota}" in cat_b else None
+    if cuo:
+        tamanos["cuotas.json"] = _escribir(salida, "cuotas.json", cuo)
+    expo = exportaciones(pd.read_parquet(datos / "exportaciones.parquet")) if (
+        datos / "exportaciones.parquet").exists() else None
+    if expo:
+        tamanos["exportaciones.json"] = _escribir(salida, "exportaciones.json", expo)
+    sat = satelital(m, cat_b, esf, cuotas, (bproc.get("gfw") or {}).get("descargado"))
+    tamanos["satelital.json"] = _escribir(salida, "satelital.json", sat)
     pr = pronostico(modelo)
     if pr:
         tamanos["pronostico.json"] = _escribir(salida, "pronostico.json", pr)
+    res = resumen(m, cal, sat, cuo, mm, expo, pr)
+    tamanos["resumen.json"] = _escribir(salida, "resumen.json", res)
+    # archivo: un resumen por mes, el primero que se generó (no se reescribe)
+    arch = salida / "resumenes"
+    arch.mkdir(exist_ok=True)
+    if not (arch / f"{res['mes']}.json").exists():
+        _escribir(arch, f"{res['mes']}.json", res)
+    indice = sorted((p.stem for p in arch.glob("*.json") if p.stem != "indice"), reverse=True)
+    _escribir(arch, "indice.json", indice)
     evaluacion = pd.read_csv(datos / "evaluacion.csv") if (datos / "evaluacion.csv").exists() else None
     mon = None
     if monitoreo is not None and (monitoreo / "resumen.csv").exists():
@@ -621,7 +794,10 @@ def exportar(datos: Path, salida: Path, modelo: Path | None = None, monitoreo: P
         "corte_sspya": proc.get("ultimo_mes"), "fuentes": FUENTES,
         "portada": {
             "t12": _r(tot["toneladas_12m"]), "var12": _r(tot["variacion_pct"]),
-            "anio_actual": int(an.index.max()), "t_anio_actual": _r(an["toneladas"].iloc[-1]),
+            # solo los meses completos, para que coincida con «enero a <último mes completo>»
+            "anio_actual": int(an.index.max()), "t_anio_actual": _r(m.loc[
+                (m["dimension"] == "total") & m["completo"] & (m["fecha"].dt.year == int(an.index.max())),
+                "toneladas"].sum()),
             "anio_actual_completo": bool(an["completo"].iloc[-1]),
             "promedio_2010_2019": _r(an.loc[2010:2019, "toneladas"].mean()),
             "pico": {"anio": int(pico), "t": _r(completos.loc[pico, "toneladas"])},

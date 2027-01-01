@@ -9,6 +9,7 @@ const ARCHIVOS = [
   ["buques.json", "Catálogo de buques: cuotas CITC 2026 e identidad y horas AIS"],
   ["buques_esfuerzo.json", "Horas de pesca aparente por buque y mes"],
   ["milla201.json", "Milla 201: horas por bandera y mes, buques y grilla en la alta mar junto a la ZEE"],
+  ["resumen.json", "Resumen del último mes completo; resumenes/AAAA-MM.json guarda uno por mes"],
   ["exportaciones.json", "Exportaciones pesqueras (INDEC): valor, toneladas, USD por kg y destinos por especie, desde 2018"],
   ["satelital.json", "Estimación satelital del mes: desembarque estimado con las horas de pesca AIS, evaluación y especies descartadas"],
   ["cuotas.json", "Cuota y actividad: CITC de merluza hubbsi por buque y titular frente a las horas de pesca del año"],
