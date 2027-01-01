@@ -79,8 +79,8 @@ export async function render(main, { meta }) {
   ${obs.map((o) => `<li><strong>${esc(o.especie)} (anexo ${o.anexo}).</strong> Las toneladas por buque suman ${num(o.suma_filas_t)} t y el total del anexo dice ${num(o.total_declarado_t)} t; los porcentajes sí cierran (${num(o.citc_total_pct, 4)} %). ${esc(o.nota)}</li>`).join("")}</ul></section>
 
   <section class="tarjeta seccion"><h2>Cómo citar</h2>
-  <p class="cita">Giamportone, A. L. (${anio}). MarArg: desembarques de la pesca marítima argentina (versión ${esc(meta.modelo?.version ?? "")}). ${esc(repo)}
-Fuentes: Ministerio de Agricultura, Ganadería y Pesca (CC BY 4.0); Subsecretaría de Pesca y Acuicultura; ${esc(meta.buques.cuotas.norma)}; Global Fishing Watch (CC BY-NC 4.0).</p>
+  <p class="cita">Giamportone, A. L. (${anio}). MarArg: plataforma de datos de la pesca marítima argentina, 1989-2026 (v2.3.0; datos y modelo ${esc(meta.modelo?.version ?? "")}) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25873703
+Fuentes: Ministerio de Agricultura, Ganadería y Pesca (CC BY 4.0); Subsecretaría de Pesca y Acuicultura; ${esc(meta.buques.cuotas.norma)}; Global Fishing Watch (CC BY-NC 4.0); INDEC (comercio exterior de bienes).</p>
   <p class="nota">También en formato <a href="${repo}/blob/main/CITATION.cff">CITATION.cff</a>. Proyecto de Ariel Giamportone, investigador y líder del proyecto, en el marco de Pesqueros en IA.</p></section>`;
   main.querySelector("#csv-todo").addEventListener("click", async () => {
     const s = await datos("series.json");
