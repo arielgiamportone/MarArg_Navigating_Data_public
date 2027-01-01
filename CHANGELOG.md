@@ -17,6 +17,12 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 - **Siluetas de buques y flotas**: cada ficha de buque muestra la silueta de su tipo (arrastrero, tangonero, potero,
   vieirista, palangrero o costero, según su arte AIS y sus cuotas) a escala de su eslora, con una regla en metros; cada
   flota, la suya. Son ilustrativas y la página lo dice: no hay fotos libres de los buques.
+- **Menú por grupos y buscador**: el menú pasa de 12 enlaces sueltos a Pesquerías, Flota y Mercado (en el teléfono,
+  abiertos como títulos), más Resumen del mes y Método; suma las páginas que solo tenían enlace desde otras (temporada
+  de langostino, cuota y actividad). Buscador global (botón o tecla «/») de especies, buques (por nombre, matrícula,
+  MMSI o titular), puertos, flotas y secciones.
+- **Portada**: tarjetas de las tres grandes pesquerías (merluza hubbsi, langostino y calamar Illex) con foto, toneladas
+  de 12 meses, variación, parte del total, calendario de temporada y enlace a su temporada o ficha.
 
 ## [2.3.0] - 2027-01-01
 

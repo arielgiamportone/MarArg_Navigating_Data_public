@@ -27,23 +27,38 @@
     <button class="menu-boton" aria-expanded="false" aria-controls="navegacion">Menú</button>
     <nav id="navegacion" aria-label="Secciones">
       <a href="#/">Inicio</a>
-      <a href="#/historia">Historia</a>
-      <a href="#/puertos">Puertos</a>
-      <a href="#/especies">Especies</a>
-      <a href="#/flotas">Flotas</a>
-      <a href="#/buques">Buques</a>
-      <a href="#/esfuerzo">Esfuerzo</a>
-      <a href="#/milla201">Milla 201</a>
-      <a href="#/calamar">Calamar</a>
-      <a href="#/exportaciones">Exportaciones</a>
-      <a href="#/pronostico">Pronóstico</a>
+      <div class="grupo"><button type="button" class="grupo-btn" aria-expanded="false" aria-controls="m-pesquerias">Pesquerías</button>
+        <div class="submenu" id="m-pesquerias">
+          <a href="#/especies">Especies</a><a href="#/puertos">Puertos</a><a href="#/historia">Historia desde 1989</a>
+          <a href="#/calamar">Temporada de calamar</a><a href="#/langostino">Temporada de langostino</a><a href="#/pronostico">Pronóstico</a>
+        </div></div>
+      <div class="grupo"><button type="button" class="grupo-btn" aria-expanded="false" aria-controls="m-flota">Flota</button>
+        <div class="submenu" id="m-flota">
+          <a href="#/buques">Buques</a><a href="#/flotas">Tipos de flota</a><a href="#/cuotas">Cuota y actividad</a>
+          <a href="#/esfuerzo">Esfuerzo en el mar</a><a href="#/milla201">Milla 201</a>
+        </div></div>
+      <div class="grupo"><button type="button" class="grupo-btn" aria-expanded="false" aria-controls="m-mercado">Mercado</button>
+        <div class="submenu" id="m-mercado">
+          <a href="#/exportaciones">Exportaciones</a>
+        </div></div>
+      <a href="#/resumen">Resumen del mes</a>
       <a href="#/datos" title="Datos y método">Método</a>
     </nav>
+    <button class="buscar-boton" type="button" aria-haspopup="dialog" aria-label="Buscar especies, buques y puertos" title="Buscar (tecla /)">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
     <button class="tema-boton" type="button" aria-label="Cambiar a modo oscuro" title="Modo claro u oscuro">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
     </button>
   </div>
 </header>
+<dialog id="buscador" aria-label="Buscar">
+  <form method="dialog" class="buscador-int">
+    <label class="buscador-campo"><span class="sr">Buscar</span><input type="search" id="buscador-q" placeholder="Especie, buque, puerto, flota o sección" autocomplete="off"></label>
+    <ul id="buscador-res" role="listbox" aria-label="Resultados"></ul>
+    <p class="nota">Enter abre el primer resultado · Esc cierra</p>
+  </form>
+</dialog>
 <main id="contenido" tabindex="-1">
   <p class="cargando" role="status">Cargando datos…</p>
 </main>
