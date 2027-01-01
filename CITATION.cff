@@ -5,24 +5,27 @@ title: "MarArg: plataforma de datos de la pesca marítima argentina, 1989-2026"
 abstract: >-
   Desembarques oficiales de la pesca marítima argentina (1989-1999 y 2010-2026) descargados y armonizados de forma
   reproducible y controlados entre fuentes; indicadores por puerto, especie y flota; catálogo de buques con las
-  cuotas individuales de captura 2026 cruzadas con su actividad AIS; esfuerzo pesquero; pronóstico mensual con
-  validación temporal e intervalo calibrado por serie; catálogo común de códigos de especies, puertos y flotas; y una
-  web propia que lo publica.
+  cuotas individuales de captura 2026 cruzadas con su actividad AIS, y la cuota de merluza frente a la actividad de
+  cada buque y titular; esfuerzo pesquero dentro de la ZEE y de las flotas extranjeras en la alta mar junto a ella
+  (Milla 201); temporadas de calamar y de langostino; estimación satelital del desembarque del mes con intervalo
+  conformal adaptativo; exportaciones pesqueras por especie, precio y destino (INDEC); pronóstico mensual con
+  validación temporal e intervalo calibrado por serie; un resumen mensual automático; catálogo común de códigos de
+  especies, puertos y flotas; y una web propia que lo publica.
 authors:
   - family-names: Giamportone
     given-names: Ariel Luján
     orcid: "https://orcid.org/0009-0000-1607-9743"
-version: 2.2.0
+version: 2.3.0
 doi: 10.5281/zenodo.25835598
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25835598
     description: "Versión 2.2.0 archivada en Zenodo"
-date-released: "2026-12-31"
+date-released: "2027-01-01"
 license: MIT
 repository-code: "https://github.com/arielgiamportone/MarArg_Navigating_Data_public"
 url: "https://arielgiamportone.github.io/MarArg_Navigating_Data_public/"
-keywords: [fisheries, Argentina, landings, open data, forecasting, vessels, fishing effort]
+keywords: [fisheries, Argentina, landings, open data, forecasting, nowcasting, vessels, fishing effort, exports]
 references:
   - type: data
     title: "Desembarques de capturas marítimas"
@@ -46,3 +49,8 @@ references:
       - name: "Global Fishing Watch"
     url: "https://globalfishingwatch.org"
     license: CC-BY-NC-4.0
+  - type: data
+    title: "Comercio exterior de bienes: exportaciones por NCM y país de destino"
+    authors:
+      - name: "Instituto Nacional de Estadística y Censos (INDEC)"
+    url: "https://comex.indec.gob.ar"
