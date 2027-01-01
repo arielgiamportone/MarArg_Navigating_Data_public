@@ -9,6 +9,9 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 ## [Sin publicar]
 
 ### Añadido
+- **Canal RSS del resumen del mes** (`web/datos/resumen.xml`, enlazado desde la página Resumen y anunciado en la
+  cabecera de la web): un ítem por mes con todos los puntos del resumen, generado con cada actualización; se puede
+  seguir con un lector de RSS o recibir por correo con un servicio de RSS a correo, sin servidor propio.
 - **Temporada de merluza hubbsi** (página propia, en el menú, la portada y la ficha): acumulado frente a otros años
   (récord: 1996), desembarque por stock, el acumulado del stock Sur del 41° frente a la suma de las CITC del año
   (como referencia: la CMP incluye reservas que no son CITC), puertos, flotas, horas de los buques con cuota en el mar,

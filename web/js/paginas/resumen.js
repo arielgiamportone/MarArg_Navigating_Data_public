@@ -17,7 +17,15 @@ export async function render(main, { params }) {
       <span class="val">${esc(i.valor)}</span>
       <span class="s">${esc(i.texto)}</span>
     </a>`).join("")}</div>
+  <section class="tarjeta seccion aviso-rss"><h2>Recibirlo cada mes</h2>
+    <p>El resumen se publica como canal RSS: <a href="datos/resumen.xml">datos/resumen.xml</a>. Se puede seguir con cualquier lector de RSS o, para recibirlo por correo, con un servicio de «RSS a correo electrónico»: se pega la dirección del canal y llega un mensaje con cada resumen nuevo, el día 9 de cada mes.</p>
+    <p><button class="boton" type="button" id="copiar-rss">Copiar la dirección del canal</button> <span class="nota" id="copiado" aria-live="polite"></span></p></section>
   <p class="nota seccion">Los signos ▲ y ▼ indican solo el sentido del cambio frente al mismo mes del año anterior, no si es bueno o malo. Fuentes en <a href="#/datos">Método</a>.</p>`;
+  main.querySelector("#copiar-rss").addEventListener("click", async () => {
+    const url = new URL("datos/resumen.xml", location.href.split("#")[0]).href;
+    try { await navigator.clipboard.writeText(url); main.querySelector("#copiado").textContent = "Copiada."; }
+    catch { main.querySelector("#copiado").textContent = url; }
+  });
   main.querySelector("#sel-mes")?.addEventListener("change", (e) => { location.hash = `#/resumen/${e.target.value}`; });
   return `Resumen de ${d.etiqueta}`;
 }
