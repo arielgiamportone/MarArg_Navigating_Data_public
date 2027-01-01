@@ -49,6 +49,9 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
   `scripts/franja_milla201.py` (`referencia/milla201.geojson`); `mararg buques` la descarga y la procesa cada mes.
 
 ### Cambiado
+- **Intervalo de la estimación satelital**: pasa a ser conformal adaptativo (cuantil corregido por tamaño de muestra y
+  nivel que se ajusta mes a mes). La cobertura medida del intervalo del 80 % sube del 77 % al 83 % en calamar y del
+  70 % al 81 % en langostino. Calibrarlo por temporada alta y baja se probó y no mejoró (en langostino bajaba al 63 %).
 - **Mapas sin rótulos ni teselas externas**: la tierra firme y los límites se dibujan con Natural Earth (dominio
   público, `web/datos/costa.json`, generado con `scripts/fondo_mapas.py`), coloreados con el tema claro u oscuro.
   Ningún servidor externo decide qué nombres se muestran.
