@@ -58,6 +58,11 @@ Archivada en Zenodo: DOI [10.5281/zenodo.25873703](https://doi.org/10.5281/zenod
   y que la cuota es transferible.
 
 ### Corregido
+- **Auditoría de la web** (`docs/auditoria-2027-01.md`, `scripts/auditar_web.js`): 20 páginas en escritorio claro,
+  escritorio oscuro y teléfono, con axe-core. Corregidos el contraste del calendario de temporada, las superficies
+  táctiles de los encabezados de tabla (21 → 32 px) y de las casillas, un desborde en la ficha de flota en el teléfono y
+  el peso de la tabla de Especies (miniaturas de 4 KB en lugar de fotos de 60 KB). Queda sin violaciones de axe ni
+  errores de consola.
 - La portada mostraba en «año, enero a <mes>» también el mes en curso, todavía parcial (836,4 mil t en lugar de
   817,0 mil t de enero a noviembre de 2026). Ahora suma solo los meses completos.
 - A principios de año la SSPyA todavía no publica las tablas del año nuevo (responde 404): la descarga las anota como

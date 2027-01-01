@@ -18,7 +18,7 @@ async function armar() {
   return [
     ...SECCIONES.map(([t, u]) => ({ t, u, tipo: "Sección", k: normal(t) })),
     ...esp.map((e) => ({ t: e.nombre, sub: e.cientifico, u: `#/especies/${e.codigo}`, tipo: "Especie", peso: e.t12 ?? 0,
-      img: fotos[e.codigo]?.archivo, grupo: e.grupo, k: normal(`${e.nombre} ${e.cientifico ?? ""} ${e.alfa3 ?? ""} ${e.ingles ?? ""}`) })),
+      img: fotos[e.codigo]?.mini ?? fotos[e.codigo]?.archivo, grupo: e.grupo, k: normal(`${e.nombre} ${e.cientifico ?? ""} ${e.alfa3 ?? ""} ${e.ingles ?? ""}`) })),
     ...(pue.puertos ?? pue).map((p) => ({ t: p.nombre, sub: p.provincia, u: `#/puertos/${p.codigo}`, tipo: "Puerto", peso: p.t12 ?? 0, k: normal(`${p.nombre} ${p.provincia ?? ""}`) })),
     ...flo.map((f) => ({ t: f.nombre, sub: f.tipo, u: `#/flotas/${f.codigo}`, tipo: "Flota", peso: f.t12 ?? 0, k: normal(f.nombre) })),
     ...buq.map((b) => ({ t: b.nombre, sub: [b.titular, b.matricula ? `matrícula ${b.matricula}` : "", b.arte].filter(Boolean).join(" · "),

@@ -71,11 +71,36 @@ def buscar(nombre: str, saltar: int = 0) -> tuple[dict | None, dict | None, str 
     return t, *cand[saltar]
 
 
+def miniatura(origen: Path, destino: Path, ancho: int = 96, alto: int = 72) -> None:
+    """Recorte 4:3 centrado y achicado, para tablas y buscador (unos 3 KB en lugar de 50 KB)."""
+    img = Image.open(origen).convert("RGB")
+    w, h = img.size
+    r = ancho / alto
+    if w / h > r:
+        nw = int(h * r)
+        img = img.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+    else:
+        nh = int(w / r)
+        img = img.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    img.resize((ancho, alto), Image.LANCZOS).save(destino, quality=75, optimize=True)
+
+
 def main() -> None:
     a = argparse.ArgumentParser()
     a.add_argument("--solo", nargs="*", help="códigos de especie a rehacer")
     a.add_argument("--saltar", type=int, default=0, help="con --solo: tomar la foto libre n+1 (si la primera no sirve)")
+    a.add_argument("--miniaturas", action="store_true", help="solo rehace las miniaturas desde las fotos ya bajadas")
     args = a.parse_args()
+    if args.miniaturas:
+        salida = RAIZ / "web/datos/fotos_especies.json"
+        fotos = json.loads(salida.read_text())
+        for cod, f in fotos.items():
+            miniatura(RAIZ / "web" / f["archivo"], RAIZ / "web/img/especies/mini" / f"{cod}.jpg")
+            f["mini"] = f"img/especies/mini/{cod}.jpg"
+        salida.write_text(json.dumps(dict(sorted(fotos.items())), ensure_ascii=False, indent=1))
+        print(f"{len(fotos)} miniaturas")
+        return
     especies = json.loads((RAIZ / "web/datos/especies.json").read_text())
     dest = RAIZ / "web/img/especies"
     dest.mkdir(parents=True, exist_ok=True)
@@ -99,7 +124,9 @@ def main() -> None:
         img.thumbnail((640, 640))
         img.save(dest / f"{cod}.jpg", quality=78, optimize=True, progressive=True)
         nom, lic_url = LICENCIAS[p["license_code"]]
-        fotos[cod] = {"archivo": f"img/especies/{cod}.jpg", "ancho": img.width, "alto": img.height,
+        miniatura(dest / f"{cod}.jpg", dest / "mini" / f"{cod}.jpg")
+        fotos[cod] = {"archivo": f"img/especies/{cod}.jpg", "mini": f"img/especies/mini/{cod}.jpg",
+                      "ancho": img.width, "alto": img.height,
                       "autor": _autor(p.get("attribution")), "licencia": nom, "licencia_url": lic_url,
                       "fuente": f"https://www.inaturalist.org/photos/{p['id']}",
                       "taxon": t["name"], "rango": t.get("rank"), "origen": fuente}
