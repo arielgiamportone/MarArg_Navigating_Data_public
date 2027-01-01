@@ -10,6 +10,8 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 
 ## [2.3.0] - 2027-01-01
 
+Archivada en Zenodo: DOI [10.5281/zenodo.25873703](https://doi.org/10.5281/zenodo.25873703).
+
 ### Añadido
 - **Temporada de langostino** (página propia, enlazada desde la portada y la ficha): desembarques acumulados frente a
   otros años (récord: 2018), puertos y tipos de flota por año, horas de la flota langostinera en el mar, estimación
