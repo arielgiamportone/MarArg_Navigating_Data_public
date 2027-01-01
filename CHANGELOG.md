@@ -15,6 +15,9 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
   y que la cuota es transferible.
 
 ### Corregido
+- A principios de año la SSPyA todavía no publica las tablas del año nuevo (responde 404): la descarga las anota como
+  «sin publicar» y sigue, en lugar de cortar toda la actualización mensual. Un 404 de un año ya cerrado sigue siendo
+  un error.
 - En los anexos de cuotas, el texto «SINIESTRADO-TRANSFERENCIA…» de la columna del titular pasa a una columna
   `estado`: no es una empresa y ya no cuenta en la concentración de la cuota por titular.
 - **Temporada de calamar Illex**: desembarques acumulados de cada año frente al anterior, al promedio 2014-2025 y al
