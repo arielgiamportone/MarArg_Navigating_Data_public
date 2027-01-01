@@ -1,6 +1,7 @@
 import { datos, num, esc, h, normal, tablaOrdenable, descargarCSV, tablaPlegable, segmentado, mes } from "../util.js";
 import { barrasSimples, barrasRanking } from "../graficos.js";
 import { noEncontrado } from "./comun.js";
+import { silueta, tipoBuque } from "../visual.js";
 
 const CORTA = { "Merluza hubbsi": "Merluza", "Merluza de cola": "M. de cola", "Merluza negra": "M. negra", Polaca: "Polaca", "Vieira patagónica": "Vieira" };
 
@@ -119,6 +120,7 @@ async function ficha(main, meta, buques, id) {
   <div class="ficha-cab"><h1>${esc(b.nombre)}</h1>${b.matricula ? `<span class="etiqueta">Matrícula ${esc(b.matricula)}</span>` : ""}
   ${b.cuotas.length ? `<span class="etiqueta cuota">Con cuota 2026</span>` : `<span class="etiqueta">Sin cuota CITC</span>`}
   ${b.gfw ? `<span class="etiqueta">AIS</span>` : `<span class="etiqueta">Sin AIS identificado</span>`}</div>
+  <section class="tarjeta seccion">${silueta(tipoBuque(b), { eslora: b.eslora })}</section>
   <div class="rejilla r2 seccion">
     <section class="tarjeta"><h2>Identidad</h2><dl class="datos">
       ${b.titular ? `<dt>Titular de la cuota</dt><dd>${esc(b.titular)}</dd>` : ""}

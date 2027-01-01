@@ -1,4 +1,4 @@
-import { esc, num, mes, datos, descargarCSV } from "../util.js";
+import { esc, num, mes, datos, descargarCSV, tablaPlegable } from "../util.js";
 
 const ARCHIVOS = [
   ["series.json", "Series mensuales 2010-hoy: total, puertos, especies y flotas"],
@@ -9,6 +9,7 @@ const ARCHIVOS = [
   ["buques.json", "Catálogo de buques: cuotas CITC 2026 e identidad y horas AIS"],
   ["buques_esfuerzo.json", "Horas de pesca aparente por buque y mes"],
   ["milla201.json", "Milla 201: horas por bandera y mes, buques y grilla en la alta mar junto a la ZEE"],
+  ["fotos_especies.json", "Fotos de especies: archivo, autor, licencia y enlace a la foto original en iNaturalist"],
   ["resumen.json", "Resumen del último mes completo; resumenes/AAAA-MM.json guarda uno por mes"],
   ["exportaciones.json", "Exportaciones pesqueras (INDEC): valor, toneladas, USD por kg y destinos por especie, desde 2018"],
   ["satelital.json", "Estimación satelital del mes: desembarque estimado con las horas de pesca AIS, evaluación y especies descartadas"],
@@ -78,10 +79,18 @@ export async function render(main, { meta }) {
   <ul><li><strong>Desembarques 2010-2019 del Ministerio (datos.gob.ar).</strong> Los totales anuales son correctos: coinciden con la Subsecretaría en 2014-2018 con menos de 0,02 % de diferencia. Pero las toneladas están cruzadas entre filas: el archivo da 45.000 t de langostino en 2017 (la Subsecretaría, 243.000 t), 102.000 t en General Lavalle en 2015 o 41.000 t de mero en 2018. Por eso el desglose por especie, puerto y flota se toma de la Subsecretaría desde 2014 y de 2010-2013 solo se usa el total. El archivo de 2019 además corta a mitad de noviembre; la Subsecretaría trae el año completo.</li>
   ${obs.map((o) => `<li><strong>${esc(o.especie)} (anexo ${o.anexo}).</strong> Las toneladas por buque suman ${num(o.suma_filas_t)} t y el total del anexo dice ${num(o.total_declarado_t)} t; los porcentajes sí cierran (${num(o.citc_total_pct, 4)} %). ${esc(o.nota)}</li>`).join("")}</ul></section>
 
+  <section class="tarjeta seccion" id="creditos-fotos"><h2>Fotos de especies</h2>
+  <p>Las fotos de las fichas de especie son de <a href="https://www.inaturalist.org">iNaturalist</a>, tomadas por sus autores y publicadas con licencias libres (CC0, dominio público, CC BY, CC BY-SA, CC BY-NC y CC BY-NC-SA; MarArg no es comercial). Se descartan las que no permiten reutilizarlas o modificarlas. Cada ficha muestra el autor, la licencia y el enlace a la foto original; la lista completa está abajo. Las especies sin foto libre muestran una ilustración de su grupo. Wikimedia Commons se probó primero, pero no acepta consultas automáticas desde servidores compartidos.</p>
+  <div id="t-fotos"></div></section>
   <section class="tarjeta seccion"><h2>Cómo citar</h2>
   <p class="cita">Giamportone, A. L. (${anio}). MarArg: plataforma de datos de la pesca marítima argentina, 1989-2026 (v2.3.0; datos y modelo ${esc(meta.modelo?.version ?? "")}) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25873703
 Fuentes: Ministerio de Agricultura, Ganadería y Pesca (CC BY 4.0); Subsecretaría de Pesca y Acuicultura; ${esc(meta.buques.cuotas.norma)}; Global Fishing Watch (CC BY-NC 4.0); INDEC (comercio exterior de bienes).</p>
   <p class="nota">También en formato <a href="${repo}/blob/main/CITATION.cff">CITATION.cff</a>. Proyecto de Ariel Giamportone, investigador y líder del proyecto, en el marco de Pesqueros en IA.</p></section>`;
+  const fotos = await datos("fotos_especies.json").catch(() => ({}));
+  const nombres = Object.fromEntries((await datos("especies.json").catch(() => [])).map((e) => [e.codigo, e.nombre]));
+  main.querySelector("#t-fotos").innerHTML = tablaPlegable(["Especie", "Taxón", "Autor", "Licencia"],
+    Object.entries(fotos).map(([c, f]) => [`<a href="#/especies/${c}">${esc(nombres[c] ?? c)}</a>`, `<i>${esc(f.taxon)}</i>`, `<a href="${f.fuente}" target="_blank" rel="noopener">${esc(f.autor)}</a>`, `<a href="${f.licencia_url}" target="_blank" rel="noopener license">${esc(f.licencia)}</a>`]),
+    `Ver los créditos de las ${Object.keys(fotos).length} fotos`);
   main.querySelector("#csv-todo").addEventListener("click", async () => {
     const s = await datos("series.json");
     const filas = [];

@@ -2,6 +2,7 @@ import { bloqueSatelital } from "./satelital.js";
 import { bloqueExportaciones } from "./exportaciones.js";
 import { datos, num, ton, pct, esc, h, normal, tablaOrdenable, descargarCSV, tablaPlegable, segmentado } from "../util.js";
 import { kpisFicha, bloquesSerie, ranking, noEncontrado, comparador } from "./comun.js";
+import { fotosEspecies, fotoEspecie, icono, calendario } from "../visual.js";
 
 const PROYECTOS = {
   "cfp-audit-intelligence": ["CFP Audit Intelligence", "https://github.com/arielgiamportone/cfp-audit-intelligence"],
@@ -9,14 +10,19 @@ const PROYECTOS = {
 };
 
 export async function render(main, { meta, params }) {
-  const especies = await datos("especies.json");
-  if (params[0]) return ficha(main, meta, especies, params[0]);
+  const [especies, fotos] = await Promise.all([datos("especies.json"), fotosEspecies()]);
+  if (params[0]) return ficha(main, meta, especies, params[0], fotos);
+  const principales = especies.filter((e) => e.t12 && !e.agregado).sort((a, b) => b.t12 - a.t12).slice(0, 12);
   const grupos = [...new Set(especies.map((e) => e.grupo).filter(Boolean))].sort();
   main.innerHTML = `
   <section class="portada"><h1>Especies</h1>
   <p class="bajada">${especies.length} especies y agrupamientos con nombre científico, código Alfa-3 de la FAO, desembarques recientes,
   estacionalidad y, si tienen cuota, los buques que la tienen.</p></section>
-  <section class="tarjeta">
+  <section class="seccion"><h2>Las que más se desembarcan</h2>
+    <p class="nota">Las 12 especies con más toneladas en los últimos 12 meses. Fotos de iNaturalist con licencia libre; el crédito está en cada ficha.</p>
+    <div class="galeria">${principales.map((e) => `<a href="#/especies/${e.codigo}">${fotoEspecie(e, fotos, { credito: false })}
+      <span class="txt"><span class="n">${esc(e.nombre)}</span>${e.cientifico ? `<span class="c">${esc(e.cientifico)}</span>` : ""}<span class="t">${num(e.t12)} t · ${pct(e.var12)}</span></span></a>`).join("")}</div></section>
+  <section class="tarjeta seccion"><h2>Todas</h2>
     <div class="filtros" id="filtros"><label>Buscar<input type="search" id="q" placeholder="Nombre común, científico o código FAO"></label></div>
     <div id="tabla"></div>
     <p><button class="boton" type="button" id="csv">Descargar el catálogo (CSV)</button></p>
@@ -31,7 +37,7 @@ export async function render(main, { meta, params }) {
   chk.querySelector("input").addEventListener("change", (e) => { conDatos = e.target.checked; filtrar(); });
   chk2.querySelector("input").addEventListener("change", (e) => { soloCuota = e.target.checked; filtrar(); });
   const t = tablaOrdenable([
-    { clave: "nombre", t: "Especie", fmt: (v, r) => `<a href="#/especies/${r.codigo}">${esc(v)}</a>${r.citc ? ' <span class="etiqueta cuota">CITC</span>' : ""}` },
+    { clave: "nombre", t: "Especie", fmt: (v, r) => `${fotos[r.codigo] ? `<img class="miniatura" src="${fotos[r.codigo].archivo}" alt="" loading="lazy" width="44" height="33">` : icono(r.grupo, "miniatura icono-grupo", r.nombre)} <a href="#/especies/${r.codigo}">${esc(v)}</a>${r.citc ? ' <span class="etiqueta cuota">CITC</span>' : ""}` },
     { clave: "cientifico", t: "Nombre científico", fmt: (v) => (v ? `<i>${esc(v)}</i>` : "—") },
     { clave: "alfa3", t: "FAO", fmt: (v) => esc(v ?? "—") },
     { clave: "grupo", t: "Grupo", fmt: (v) => esc(v || "—") },
@@ -55,7 +61,7 @@ export async function render(main, { meta, params }) {
   return "Especies";
 }
 
-async function ficha(main, meta, especies, codigo) {
+async function ficha(main, meta, especies, codigo, fotos) {
   const e = especies.find((x) => x.codigo === codigo);
   if (!e) return noEncontrado(main, "especies", "Especies");
   main.innerHTML = `
@@ -64,6 +70,13 @@ async function ficha(main, meta, especies, codigo) {
     ${e.alfa3 ? `<span class="etiqueta" title="Código Alfa-3 de la FAO (ASFIS)">FAO ${esc(e.alfa3)}</span>` : ""}
     ${e.ingles ? `<span class="etiqueta" lang="en">${esc(e.ingles)}</span>` : ""}
     ${e.agregado ? `<span class="etiqueta">agrupamiento</span>` : ""}</div>
+  <div class="ficha-hero">${fotoEspecie(e, fotos)}
+    <div class="datos-clave"><dl>
+      ${e.grupo ? `<dt>Grupo</dt><dd>${esc(e.grupo)}</dd>` : ""}
+      ${e.puertos?.top?.length ? `<dt>Dónde se desembarca</dt><dd>${e.puertos.top.filter(([p]) => !p.startsWith("Otros")).slice(0, 3).map(([p]) => esc(p)).join(", ")} <span class="nota">(${e.puertos.anio})</span></dd>` : ""}
+      ${e.flotas?.top?.length ? `<dt>Con qué flota</dt><dd>${e.flotas.top.slice(0, 2).map(([f]) => esc(f)).join(" y ")} <span class="nota">(${e.flotas.anio})</span></dd>` : ""}
+      ${e.citc ? `<dt>Cuota</dt><dd>${num(e.citc.buques)} buques con CITC ${meta.buques?.cuotas?.anio ?? ""}</dd>` : ""}
+    </dl>${calendario(e.estacionalidad)}</div></div>
   ${kpisFicha(e)}
   <div id="bloque-citc"></div>
   <div id="bloques-serie"></div>
