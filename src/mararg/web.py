@@ -809,6 +809,50 @@ def resumen(m: pd.DataFrame, cal: dict | None = None, sat: dict | None = None, c
     return _limpiar({"mes": f"{f:%Y-%m}", "etiqueta": etiqueta, "items": items})
 
 
+WEB = "https://arielgiamportone.github.io/MarArg_Navigating_Data_public/"
+DESCRIPCION_RSS = ("Lo que cambió cada mes en desembarques, especies, puertos, flotas, exportaciones y pronóstico, "
+                   "generado con cada actualización. Fuentes: MAGyP, SSPyA, INDEC y Global Fishing Watch.")
+
+
+def rss(resumenes: list[dict], n: int = 24) -> str:
+    """Canal RSS 2.0 con un ítem por resumen mensual (el más reciente primero). La fecha de cada ítem es el día 9 del
+    mes siguiente a las 06:17 UTC, cuando corre la actualización mensual que lo genera: así no cambia al reconstruir."""
+    from email.utils import format_datetime
+    from xml.sax.saxutils import escape
+
+    def fecha(mes: str) -> str:
+        a, m = int(mes[:4]), int(mes[5:7])
+        a, m = (a + 1, 1) if m == 12 else (a, m + 1)
+        return format_datetime(dt.datetime(a, m, 9, 6, 17, tzinfo=dt.UTC))
+
+    items = []
+    for r in sorted(resumenes, key=lambda x: x["mes"], reverse=True)[:n]:
+        cuerpo = "".join(f"<h3>{escape(i['titulo'])}: {escape(i['valor'])}</h3><p>{escape(i['texto'])}</p>"
+                         f"<p><a href=\"{WEB}{i['enlace']}\">Ver el detalle</a></p>" for i in r["items"])
+        enlace = f"{WEB}#/resumen/{r['mes']}"
+        items.append(f"""  <item>
+    <title>{escape(f"Resumen de {r['etiqueta']}")}</title>
+    <link>{enlace}</link>
+    <guid isPermaLink="true">{enlace}</guid>
+    <pubDate>{fecha(r['mes'])}</pubDate>
+    <description><![CDATA[{cuerpo}]]></description>
+  </item>""")
+    ultima = fecha(max(r["mes"] for r in resumenes)) if resumenes else ""
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>MarArg · resumen del mes de la pesca marítima argentina</title>
+  <link>{WEB}#/resumen</link>
+  <atom:link href="{WEB}datos/resumen.xml" rel="self" type="application/rss+xml"/>
+  <description>{DESCRIPCION_RSS}</description>
+  <language>es-AR</language>
+  <lastBuildDate>{ultima}</lastBuildDate>
+{chr(10).join(items)}
+</channel>
+</rss>
+"""
+
+
 def exportar(datos: Path, salida: Path, modelo: Path | None = None, monitoreo: Path | None = None) -> dict:
     salida.mkdir(parents=True, exist_ok=True)
     m = pd.read_parquet(datos / "mensual.parquet")
@@ -879,6 +923,9 @@ def exportar(datos: Path, salida: Path, modelo: Path | None = None, monitoreo: P
         _escribir(arch, f"{res['mes']}.json", res)
     indice = sorted((p.stem for p in arch.glob("*.json") if p.stem != "indice"), reverse=True)
     _escribir(arch, "indice.json", indice)
+    canal = rss([json.loads((arch / f"{k}.json").read_text(encoding="utf-8")) for k in indice])
+    (salida / "resumen.xml").write_text(canal, encoding="utf-8")
+    tamanos["resumen.xml"] = len(canal.encode())
     evaluacion = pd.read_csv(datos / "evaluacion.csv") if (datos / "evaluacion.csv").exists() else None
     mon = None
     if monitoreo is not None and (monitoreo / "resumen.csv").exists():

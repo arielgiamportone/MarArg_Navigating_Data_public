@@ -9,6 +9,11 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 ## [Sin publicar]
 
 ### Añadido
+- **Canal RSS del resumen del mes** (`web/datos/resumen.xml`, enlazado desde la página Resumen y anunciado en la
+  cabecera de la web): un ítem por mes con todos los puntos del resumen, generado con cada actualización; se puede
+  seguir con un lector de RSS o recibir por correo con un servicio de RSS a correo, sin servidor propio.
+
+### Añadido
 - **Fotos de especies** (81 de 90 con nombre científico): de iNaturalist con licencias libres, cada una con autor,
   licencia y enlace a la original en la ficha y en la página Método; `scripts/fotos_especies.py` las baja y achica. En
   Especies, una galería de las 12 que más se desembarcan y miniaturas en la tabla; en cada ficha, la foto, los datos

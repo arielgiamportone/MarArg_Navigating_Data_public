@@ -26,3 +26,15 @@ def test_formatos():
     assert web._pct_txt(-3.25) == "−3,2 %" or web._pct_txt(-3.25) == "−3,3 %"
     assert web._pct_txt(None) == "sin comparación"
     assert web._min("Calamar Illex") == "calamar Illex"
+
+
+def test_rss_valido():
+    import xml.etree.ElementTree as ET
+
+    m = pd.read_parquet(P / "mensual.parquet")
+    r = web.resumen(m)
+    x = ET.fromstring(web.rss([r, {**r, "mes": "2026-10", "etiqueta": "octubre de 2026"}]))
+    items = x.findall("./channel/item")
+    assert [i.findtext("title") for i in items] == [f"Resumen de {r['etiqueta']}", "Resumen de octubre de 2026"]
+    assert items[0].findtext("link").endswith(f"#/resumen/{r['mes']}")
+    assert "09 " in items[0].findtext("pubDate")
