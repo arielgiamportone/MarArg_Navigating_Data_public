@@ -522,7 +522,45 @@ FICHA_EXPO = {"Langostino": "langostino", "Calamar": "calamar-illex", "Merluza":
               "Centolla y cangrejos": "centolla"}
 
 
-def exportaciones(x: pd.DataFrame, n_destinos: int = 8) -> dict:
+PRECIO_VOLUMEN = {"Langostino": "Langostino", "Calamar": "Calamar Illex", "Merluza": "Merluza hubbsi"}
+
+
+def precio_volumen(x: pd.DataFrame, m: pd.DataFrame, hasta_anio: int) -> dict:
+    """Por especie y año completo: toneladas desembarcadas, kilos y dólares exportados y precio medio; la variación
+    anual del valor exportado separada en volumen y precio ((1 + valor) = (1 + volumen)·(1 + precio)); y la correlación
+    de rangos entre desembarque y precio. Describe; con pocos años, no prueba causalidad."""
+    from scipy.stats import spearmanr
+
+    out = {}
+    for g, esp in PRECIO_VOLUMEN.items():
+        e = x[x["grupo"] == g].groupby(x["fecha"].dt.year).agg(usd=("usd", "sum"), kg=("kg", "sum"))
+        y = m[(m["dimension"] == "especie") & (m["valor"] == esp) & m["completo"]]
+        y = y.groupby(y["fecha"].dt.year)["toneladas"].sum()
+        d = e.join(y.rename("t"), how="inner")
+        d = d[(d.index <= hasta_anio) & (d["kg"] > 0)]
+        if len(d) < 3:
+            continue
+        d["p"] = d["usd"] / d["kg"]
+        anios = []
+        for a, r in d.iterrows():
+            fila = {"anio": int(a), "t_desembarcadas": _r(r.t), "t_exportadas": _r(r.kg / 1000), "usd": _r(r.usd),
+                    "usd_kg": _r(r.p, 2)}
+            if a - 1 in d.index:
+                b = d.loc[a - 1]
+                fila |= {"var_valor_pct": _r((r.usd / b.usd - 1) * 100, 1),
+                         "var_volumen_pct": _r((r.kg / b.kg - 1) * 100, 1),
+                         "var_precio_pct": _r((r.p / b.p - 1) * 100, 1),
+                         "var_desembarque_pct": _r((r.t / b.t - 1) * 100, 1)}
+            anios.append(fila)
+        rho = spearmanr(d["t"], d["p"])
+        dv = d.pct_change().dropna()
+        out[g] = {"especie_desembarque": esp, "anios": anios, "n": int(len(d)),
+                  "rho_desembarque_precio": _r(float(rho.statistic), 2), "p_valor": _r(float(rho.pvalue), 3),
+                  "rho_variaciones": _r(float(spearmanr(dv["t"], dv["p"]).statistic), 2)}
+    return out
+
+
+def exportaciones(x: pd.DataFrame, n_destinos: int = 8, m: pd.DataFrame | None = None) -> dict:
     """Exportaciones pesqueras (INDEC): por grupo de especie y año, los últimos 12 meses, la serie mensual, el precio
     medio (USD por kg) y los destinos. Sin los productos de agua dulce."""
     x = x[x["grupo"] != "Agua dulce (excluido)"].copy()
@@ -574,6 +612,8 @@ def exportaciones(x: pd.DataFrame, n_destinos: int = 8) -> dict:
                       "paises": int(u12.loc[~confid.loc[u12.index], "pais"].nunique())},
         "grupos": grupos, "anual": anual, "meses": meses, "mensual_musd": mensual, "destinos": destinos,
         "anio_completo": int(ultimo.year - (0 if ultimo.month == 12 else 1)),
+        "precio_volumen": precio_volumen(x, m, int(ultimo.year - (0 if ultimo.month == 12 else 1)))
+        if m is not None else None,
     })
 
 
@@ -821,7 +861,7 @@ def exportar(datos: Path, salida: Path, modelo: Path | None = None, monitoreo: P
     cuo = cuota_actividad(cuotas, cat_b, anio_cuota) if f"horas_{anio_cuota}" in cat_b else None
     if cuo:
         tamanos["cuotas.json"] = _escribir(salida, "cuotas.json", cuo)
-    expo = exportaciones(pd.read_parquet(datos / "exportaciones.parquet")) if (
+    expo = exportaciones(pd.read_parquet(datos / "exportaciones.parquet"), m=m) if (
         datos / "exportaciones.parquet").exists() else None
     if expo:
         tamanos["exportaciones.json"] = _escribir(salida, "exportaciones.json", expo)

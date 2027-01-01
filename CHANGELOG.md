@@ -12,6 +12,10 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 - **Temporada de langostino** (página propia, enlazada desde la portada y la ficha): desembarques acumulados frente a
   otros años (récord: 2018), puertos y tipos de flota por año, horas de la flota langostinera en el mar, estimación
   satelital, pronóstico, exportaciones y buques con más horas.
+- **Precio y volumen** (página Exportaciones): para langostino, calamar y merluza, el desembarque de cada año frente al
+  precio medio de exportación y la variación anual del valor exportado separada en volumen y precio. Con 8 años no se
+  ve que el precio baje cuando se desembarca más (correlación de rangos: langostino 0,19, calamar 0,45, merluza −0,19);
+  en la mayoría de los años el volumen movió el valor más que el precio.
 - **Resumen del mes** (página Resumen, con un aviso en la portada): lo que cambió en el último mes completo,
   generado solo con cada actualización. Desembarques y acumulado del año, especies y puertos que más cambiaron,
   temporada de calamar, estimación satelital frente al dato declarado, Milla 201, buques con cuota sin pesca,
