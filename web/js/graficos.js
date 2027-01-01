@@ -248,11 +248,12 @@ export function barrasApiladas(el, { categorias, series, formato = ton }) {
  * Dispersión con eje X logarítmico opcional, hasta 3 grupos (colores validados para todos los pares) y una recta de
  * referencia opcional (y = pendiente · x). puntos: {nombre, x, y, etiqueta}.
  */
-export function dispersion(el, { grupos, etiquetaX, etiquetaY, formatoX = (v) => num(v), formatoY = (v) => num(v), logX = false, referencia = null, alClic = null }) {
+export function dispersion(el, { grupos, etiquetaX, etiquetaY, formatoX = (v) => num(v), formatoY = (v) => num(v), logX = false, referencia = null, alClic = null, rotulos = false, escala = false }) {
   const c = colores();
   const series = grupos.map((g, i) => ({
     name: g.nombre, type: "scatter", symbolSize: 9, itemStyle: { color: [c.s1, c.s2, c.s3][i], borderColor: c.superficie, borderWidth: 1 },
     data: g.puntos.map((p) => ({ value: [p.x, p.y], nombre: p.etiqueta, id: p.id })), emphasis: { scale: 1.6 },
+    label: rotulos ? { show: true, position: "right", color: c.texto2, fontSize: 12, formatter: (p) => p.data.nombre } : undefined,
   }));
   if (referencia) {
     const xs = grupos.flatMap((g) => g.puntos.map((p) => p.x)).filter((v) => v > 0);
@@ -264,10 +265,10 @@ export function dispersion(el, { grupos, etiquetaX, etiquetaY, formatoX = (v) =>
   }
   const g = crear(el, {
     ...base(c),
-    legend: { top: 0, left: 0, textStyle: { color: c.texto2 } },
-    grid: { left: 36, right: 24, top: 40, bottom: 28, containLabel: true },
-    xAxis: eje(c, { type: logX ? "log" : "value", name: etiquetaX, nameLocation: "middle", nameGap: 28, nameTextStyle: { color: c.texto2 }, axisLabel: { color: c.texto2, formatter: (v) => formatoX(v) } }),
-    yAxis: eje(c, { type: "value", name: etiquetaY, nameLocation: "middle", nameRotate: 90, nameGap: 52, nameTextStyle: { color: c.texto2 }, axisLabel: { color: c.texto2, formatter: (v) => formatoY(v) } }),
+    legend: grupos.length > 1 || referencia ? { top: 0, left: 0, textStyle: { color: c.texto2 } } : undefined,
+    grid: { left: 50, right: 48, top: 40, bottom: 28, containLabel: true },
+    xAxis: eje(c, { type: logX ? "log" : "value", scale: escala, name: etiquetaX, nameLocation: "middle", nameGap: 28, nameTextStyle: { color: c.texto2 }, axisLabel: { color: c.texto2, formatter: (v) => formatoX(v) } }),
+    yAxis: eje(c, { type: "value", scale: escala, name: etiquetaY, nameLocation: "middle", nameRotate: 90, nameGap: 66, nameTextStyle: { color: c.texto2 }, axisLabel: { color: c.texto2, formatter: (v) => formatoY(v) } }),
     tooltip: { ...base(c).tooltip, trigger: "item", formatter: (p) => `<b>${esc(p.data.nombre ?? "")}</b><br>${esc(etiquetaX)}: ${formatoX(p.value[0])}<br>${esc(etiquetaY)}: ${formatoY(p.value[1])}` },
     series,
   });
