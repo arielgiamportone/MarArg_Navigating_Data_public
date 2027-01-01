@@ -75,6 +75,7 @@ async function ficha(main, meta, especies, codigo) {
   </div>
   <div class="rejilla r2 seccion" id="extras"></div>`;
   if (e.citc) await bloqueCitc(main.querySelector("#bloque-citc"), e, meta);
+  if (e.codigo === "langostino") main.querySelector("#bloque-citc").innerHTML = `<div class="aviso info"><strong>Temporada.</strong>Esta especie tiene su propia página de seguimiento: desembarques acumulados frente a otros años, puertos y flotas, la flota en el mar, la estimación satelital, el pronóstico y las exportaciones. <a href="#/langostino">Ver la temporada de langostino</a>.</div>`;
   if (e.codigo === "calamar-illex") main.querySelector("#bloque-citc").innerHTML = `<div class="aviso info"><strong>Temporada.</strong>Esta especie tiene su propia página de seguimiento: desembarques acumulados frente a otros años, poteros dentro y fuera de la ZEE y pronóstico. <a href="#/calamar">Ver la temporada de calamar</a>.</div>`;
   await bloquesSerie(main, meta, "especie", e.nombre, e.estacionalidad);
   await bloqueSatelital(main.querySelector("#bloque-satelital"), e.nombre);

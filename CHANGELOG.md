@@ -9,6 +9,9 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 ## [Sin publicar]
 
 ### Añadido
+- **Temporada de langostino** (página propia, enlazada desde la portada y la ficha): desembarques acumulados frente a
+  otros años (récord: 2018), puertos y tipos de flota por año, horas de la flota langostinera en el mar, estimación
+  satelital, pronóstico, exportaciones y buques con más horas.
 - **Resumen del mes** (página Resumen, con un aviso en la portada): lo que cambió en el último mes completo,
   generado solo con cada actualización. Desembarques y acumulado del año, especies y puertos que más cambiaron,
   temporada de calamar, estimación satelital frente al dato declarado, Milla 201, buques con cuota sin pesca,
@@ -49,6 +52,9 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
   `scripts/franja_milla201.py` (`referencia/milla201.geojson`); `mararg buques` la descarga y la procesa cada mes.
 
 ### Cambiado
+- **Flota del langostino** en la estimación satelital: pasa de «arrastreros sin cuota de merluza» a «arrastreros sin
+  ninguna cuota individual», porque la definición anterior incluía a los vieiristas (arrastreros con cuota de vieira).
+  El error medio baja de 3.770 t a 3.651 t (−57 % frente al ingenuo), con la misma cobertura del intervalo.
 - **Intervalo de la estimación satelital**: pasa a ser conformal adaptativo (cuantil corregido por tamaño de muestra y
   nivel que se ajusta mes a mes). La cobertura medida del intervalo del 80 % sube del 77 % al 83 % en calamar y del
   70 % al 81 % en langostino. Calibrarlo por temporada alta y baja se probó y no mejoró (en langostino bajaba al 63 %).

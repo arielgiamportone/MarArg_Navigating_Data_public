@@ -57,6 +57,7 @@ export async function render(main, { meta }) {
     <a class="item" href="#/buques"><span class="t">Catálogo de buques</span><br><span class="s">Cuotas por especie, titular, eslora, arte y horas de pesca de cada buque.</span></a>
     <a class="item" href="#/especies"><span class="t">Especies</span><br><span class="s">Más de 100 especies con nombre científico, código FAO, estacionalidad y puertos.</span></a>
     <a class="item" href="#/calamar"><span class="t">Temporada de calamar</span><br><span class="s">Cómo viene el Illex: desembarques frente a otros años, poteros dentro y fuera de la ZEE y pronóstico.</span></a>
+    <a class="item" href="#/langostino"><span class="t">Temporada de langostino</span><br><span class="s">La pesquería más valiosa: desembarques frente a otros años, puertos, flotas, la flota en el mar y exportaciones.</span></a>
     <a class="item" href="#/milla201"><span class="t">Milla 201</span><br><span class="s">La pesca de otras banderas en la alta mar junto a la ZEE: horas, buques y mapa.</span></a>
     <a class="item" href="#/exportaciones"><span class="t">Exportaciones</span><br><span class="s">Qué se vende del mar, a qué precio y a qué países: valor, USD por kilo y destinos por especie.</span></a>
     <a class="item" href="#/pronostico"><span class="t">Pronósticos evaluados</span><br><span class="s">26 series con su error contra el pronóstico ingenuo y cobertura real del intervalo.</span></a>
