@@ -1,7 +1,7 @@
 {
   "upload_type": "software",
   "title": "MarArg: plataforma de datos de la pesca marítima argentina, 1989-2026",
-  "description": "<p>Plataforma de datos de la pesca marítima argentina: desembarques oficiales de 1989-1999 y 2010-2026 descargados y armonizados de forma reproducible y controlados entre fuentes; indicadores por puerto, especie y flota; catálogo de 575 buques con las cuotas individuales transferibles de captura (CITC) 2026 por titular, cruzadas con su actividad pesquera aparente (AIS); mapa de esfuerzo pesquero; pronóstico mensual de 26 series con validación temporal (origen móvil, MASE contra el ingenuo estacional) e intervalo del 80&nbsp;% calibrado por serie; catálogo común de códigos de especies (SSPyA y FAO ASFIS), puertos y flotas; y una web propia que lo publica.</p><p>A data platform for Argentina's marine fisheries: official landings for 1989-1999 and 2010-2026, downloaded and harmonised reproducibly and cross-checked between sources; indicators by port, species and fleet; a catalogue of 575 vessels with their 2026 individual quotas matched with apparent fishing activity (AIS); a fishing-effort map; monthly forecasts validated over time with per-series calibrated 80&nbsp;% intervals; a shared code catalogue; and its own website.</p><p>Fuentes de datos / data sources: Ministerio de Agricultura, Ganadería y Pesca, en datos.gob.ar (CC BY 4.0), 1989-1999 y total 2010-2013; Subsecretaría de Pesca y Acuicultura (SSPyA), 2014 en adelante; Disposición SSPyA 1/2026 (cuotas); Global Fishing Watch (CC BY-NC 4.0), actividad AIS. El desglose 2010-2019 del archivo del Ministerio no se usa porque trae las toneladas cruzadas entre filas (los totales anuales sí son correctos). El código se publica con licencia MIT; los datos conservan la licencia y la atribución de sus fuentes.</p>",
+  "description": "<p>Plataforma de datos de la pesca marítima argentina: desembarques oficiales de 1989-1999 y 2010-2026 descargados y armonizados de forma reproducible y controlados entre fuentes; indicadores por puerto, especie y flota; catálogo de 575 buques con las cuotas individuales transferibles de captura (CITC) 2026 por titular, cruzadas con su actividad pesquera aparente (AIS), y la cuota de merluza hubbsi frente a la actividad de cada buque y titular; mapa de esfuerzo pesquero y actividad de las flotas extranjeras en la alta mar junto a la ZEE (Milla 201); temporadas de calamar Illex y de langostino; estimación satelital del desembarque del mes (evaluada con origen móvil, intervalo del 80&nbsp;% conformal adaptativo); exportaciones pesqueras por especie, precio y destino (INDEC), con la variación del valor separada en volumen y precio; pronóstico mensual de 26 series con validación temporal (origen móvil, MASE contra el ingenuo estacional) e intervalo del 80&nbsp;% calibrado por serie; un resumen mensual generado con cada actualización; catálogo común de códigos de especies (SSPyA y FAO ASFIS), puertos y flotas; y una web propia que lo publica.</p><p>A data platform for Argentina's marine fisheries: official landings for 1989-1999 and 2010-2026, downloaded and harmonised reproducibly and cross-checked between sources; indicators by port, species and fleet; a catalogue of 575 vessels with their 2026 individual quotas matched with apparent fishing activity (AIS), and hake quota versus activity by vessel and holder; fishing effort inside the EEZ and of foreign fleets on the adjacent high seas; squid and shrimp season pages; a satellite nowcast of monthly landings with adaptive conformal intervals; seafood exports by species, price and destination (INDEC); monthly forecasts validated over time with per-series calibrated 80&nbsp;% intervals; an automatic monthly summary; a shared code catalogue; and its own website.</p><p>Fuentes de datos / data sources: Ministerio de Agricultura, Ganadería y Pesca, en datos.gob.ar (CC BY 4.0), 1989-1999 y total 2010-2013; Subsecretaría de Pesca y Acuicultura (SSPyA), 2014 en adelante; Disposición SSPyA 1/2026 (cuotas); Global Fishing Watch (CC BY-NC 4.0), actividad AIS; INDEC, comercio exterior de bienes (exportaciones desde 2018). El desglose 2010-2019 del archivo del Ministerio no se usa porque trae las toneladas cruzadas entre filas (los totales anuales sí son correctos). El código se publica con licencia MIT; los datos conservan la licencia y la atribución de sus fuentes.</p>",
   "creators": [
     {
       "name": "Giamportone, Ariel Luján",
@@ -25,7 +25,11 @@
     "buques",
     "fishing effort",
     "AIS",
-    "quotas"
+    "quotas",
+    "exports",
+    "exportaciones",
+    "nowcasting",
+    "Milla 201"
   ],
   "related_identifiers": [
     {
@@ -69,7 +73,13 @@
       "relation": "isDerivedFrom",
       "resource_type": "dataset",
       "scheme": "url"
+    },
+    {
+      "identifier": "https://comex.indec.gob.ar",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset",
+      "scheme": "url"
     }
   ],
-  "version": "2.2.0"
+  "version": "2.3.0"
 }

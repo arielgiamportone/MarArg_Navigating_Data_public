@@ -7,12 +7,12 @@ formato: manifiesto-portal/1
 id: mararg
 nombre: MarArg
 modulo: Desembarques y pronóstico
-version: 2.2.0                       # = pyproject.toml y CITATION.cff
-fecha: 2026-12-31
+version: 2.3.0                       # = pyproject.toml y CITATION.cff
+fecha: 2027-01-01
 estado: produccion                   # produccion | beta | investigacion | archivado
 cambios: CHANGELOG.md
 doi: 10.5281/zenodo.25835598         # versión 2.2.0 en Zenodo
-licencia: {codigo: MIT, datos: "CC BY 4.0 (MAGyP, datos.gob.ar), SSPyA y CC BY-NC 4.0 (Global Fishing Watch)"}
+licencia: {codigo: MIT, datos: "CC BY 4.0 (MAGyP, datos.gob.ar), SSPyA, INDEC y CC BY-NC 4.0 (Global Fishing Watch)"}
 
 cadencia:
   datos_y_modelos: mensual           # GitHub Actions, día 9 a las 06:17 UTC
@@ -43,3 +43,4 @@ fuentes:
   - {nombre: "Desembarques 2014 en adelante, Subsecretaría de Pesca y Acuicultura"}
   - {nombre: "Cuotas CITC 2026, Disposición SSPyA 1/2026", licencia: norma pública}
   - {nombre: "Actividad pesquera aparente (AIS), Global Fishing Watch", licencia: CC BY-NC 4.0}
+  - {nombre: "Exportaciones por NCM y país de destino, INDEC (comercio exterior de bienes)", licencia: datos públicos}
