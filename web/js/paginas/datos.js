@@ -9,6 +9,7 @@ const ARCHIVOS = [
   ["buques.json", "Catálogo de buques: cuotas CITC 2026 e identidad y horas AIS"],
   ["buques_esfuerzo.json", "Horas de pesca aparente por buque y mes"],
   ["milla201.json", "Milla 201: horas por bandera y mes, buques y grilla en la alta mar junto a la ZEE"],
+  ["satelital.json", "Estimación satelital del mes: desembarque estimado con las horas de pesca AIS, evaluación y especies descartadas"],
   ["cuotas.json", "Cuota y actividad: CITC de merluza hubbsi por buque y titular frente a las horas de pesca del año"],
   ["calamar.json", "Temporada de calamar Illex: desembarques mensuales por año, horas de poteros dentro y fuera de la ZEE, grilla y buques"],
   ["zee_contorno.json", "Contorno de la ZEE argentina (MarineRegions) y de la franja Milla 201"],
@@ -63,6 +64,7 @@ export async function render(main, { meta }) {
     <li><strong>Armonización.</strong> Nombres de puertos, flotas, especies y stocks se normalizan a un catálogo común con códigos estables, nombre científico y código Alfa-3 de la FAO. La integración continua reconstruye todo desde los archivos originales y falla si el resultado cambia.</li>
     <li><strong>Serie histórica.</strong> 1989-1999 viene del Ministerio (datos.gob.ar); desde 2014, de las tablas de la Subsecretaría, que no publica años anteriores. Para 2010-2013 solo se usa el total del Ministerio. De 2000 a 2009 no hay datos abiertos: los huecos se muestran, no se rellenan. El mes en curso se marca como parcial.</li>
     <li><strong>Buques.</strong> Las cuotas por buque se leen de los anexos de la ${esc(meta.buques.cuotas.norma)} y se controlan contra los totales de cada anexo. La actividad sale de la API de Global Fishing Watch (pesca aparente de buques de bandera argentina en la ZEE). El cruce es ${esc(meta.buques.cruce)}</li>
+    <li><strong>Estimación satelital del mes.</strong> Regresión de log(1 + toneladas) sobre log(1 + horas de pesca AIS) de la flota de cada especie en el mismo mes, con un efecto por mes, ajustada desde 2020. Se evalúa con origen móvil desde 2022 (cada mes se estima solo con lo anterior) frente al mismo mes del año anterior y a un SARIMA a un mes, y se publica solo para las especies en las que les gana a los dos; hoy, calamar Illex (poteros) y langostino (arrastreros sin cuota de merluza). El intervalo del 80 % usa los errores fuera de muestra de los últimos 24 meses y su cobertura medida se informa. Solo se usan meses de AIS cerrados al menos 5 días antes de la descarga.</li>
     <li><strong>Milla 201.</strong> La franja de alta mar al este del límite de la ZEE (contorno de MarineRegions) entre 38,5°S y 47,5°S, hasta 50°O, se calcula una vez y se le pide a Global Fishing Watch la pesca aparente de todas las banderas, por bandera y mes, por buque y en celdas de 0,1°.</li>
     <li><strong>Pronóstico.</strong> Ingenuo estacional, ETS y SARIMA, evaluados con origen móvil y MASE; se elige el mejor por serie y el intervalo del 80 % se calibra si cubría de menos. Los modelos se publican versionados en Hugging Face y se sirven con una API.</li>
   </ol></section>

@@ -462,6 +462,37 @@ def pronostico(modelo: Path | None) -> dict | None:
     return out
 
 
+def satelital(m: pd.DataFrame, cat: pd.DataFrame, esfuerzo: pd.DataFrame, cuotas: pd.DataFrame,
+              descargado: str | None) -> dict:
+    """Estimación satelital del mes (ver ``mararg.satelital``). Solo publica las especies en las que, evaluada con
+    origen móvil, le gana al ingenuo estacional y al SARIMA a un mes: la regla se vuelve a aplicar cada mes."""
+    from . import satelital as S
+
+    especies, descartadas = {}, {}
+    for esp, (flota, desc) in S.ESPECIES.items():
+        y = m[(m["dimension"] == "especie") & (m["valor"] == esp) & m["completo"]].set_index("fecha")["toneladas"]
+        y = y.reindex(pd.date_range("2014-01-01", y.index.max(), freq="MS")).fillna(0)
+        e = S.meses_completos(S.esfuerzo_flota(flota, cat, esfuerzo, cuotas), descargado)
+        r = S.evaluar(y, e)
+        mae = r["mae"]
+        resumen = {"mae": {k: _r(v) for k, v in mae.items()}, "cobertura80": _r(r["cobertura80"] * 100, 1),
+                   "n": r["n"], "n_intervalo": r["n_intervalo"],
+                   "mejora_ingenuo_pct": _r((mae["estimado"] / mae["ingenuo"] - 1) * 100, 1),
+                   "mejora_sarima_pct": _r((mae["estimado"] / mae["sarima"] - 1) * 100, 1),
+                   "por_anio": {str(a): {k: _r(v) for k, v in g.items()} for a, g in r["por_anio"].items()}}
+        if not (mae["estimado"] < mae["ingenuo"] and mae["estimado"] < mae["sarima"]):
+            descartadas[esp] = resumen
+            continue
+        filas = [{k: (_r(v) if isinstance(v, float) else v) for k, v in f.items()} for f in r["filas"]]
+        especies[esp] = {"flota": desc, **resumen, "meses": filas,
+                         "pendientes": [f for f in filas if f["observado"] is None],
+                         "fuera80": [f["mes"] for f in filas if f["observado"] is not None and f["inf80"] is not None
+                                     and not f["inf80"] <= f["observado"] <= f["sup80"]]}
+    return _limpiar({"descargado_gfw": descargado, "especies": especies, "descartadas": descartadas,
+                     "metodo": "log(1 + t) ~ log(1 + horas) + mes, ajustada desde 2020; origen móvil desde 2022; "
+                               "intervalo del 80 % con los errores fuera de muestra de los últimos 24 meses."})
+
+
 def exportar(datos: Path, salida: Path, modelo: Path | None = None, monitoreo: Path | None = None) -> dict:
     salida.mkdir(parents=True, exist_ok=True)
     m = pd.read_parquet(datos / "mensual.parquet")
@@ -510,6 +541,8 @@ def exportar(datos: Path, salida: Path, modelo: Path | None = None, monitoreo: P
     anio_cuota = int(bproc["cuotas"]["anio"])
     if f"horas_{anio_cuota}" in cat_b:
         tamanos["cuotas.json"] = _escribir(salida, "cuotas.json", cuota_actividad(cuotas, cat_b, anio_cuota))
+    tamanos["satelital.json"] = _escribir(salida, "satelital.json", satelital(
+        m, cat_b, esf, cuotas, (bproc.get("gfw") or {}).get("descargado")))
     pr = pronostico(modelo)
     if pr:
         tamanos["pronostico.json"] = _escribir(salida, "pronostico.json", pr)

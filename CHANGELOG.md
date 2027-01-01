@@ -9,6 +9,13 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 ## [Sin publicar]
 
 ### Añadido
+- **Estimación satelital del mes** (ficha de calamar Illex y de langostino): los desembarques de cada mes estimados
+  con las horas de pesca AIS de la flota que pesca la especie, evaluados mes a mes desde 2022 sin ver el dato. Error
+  medio frente al ingenuo estacional: calamar −43 %, langostino −55 %; frente al SARIMA a un mes: −23 % y −51 %. Da una
+  cifra del mes recién terminado antes del dato oficial y sirve de control cruzado. Solo se publica mientras le gane a
+  los dos; la merluza hubbsi se evalúa igual y hoy queda descartada (no mejora al SARIMA). El intervalo del 80 % cubre
+  entre el 70 % y el 77 % y la página lo dice. Las horas con dos o más meses de desfase no anticipan los desembarques:
+  el pronóstico a 12 meses no cambia.
 - **Cuota y actividad (merluza hubbsi)**: la CITC de cada buque para el año frente a sus horas de pesca aparente
   (AIS), y lo mismo por titular, con un índice de pesca proporcional a la cuota. En 2026, 26 buques con cuota no
   registran pesca (12,5 % de la cuota), 8 de ellos desde 2023 o antes. La página advierte que horas no son capturas
