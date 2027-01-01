@@ -9,7 +9,8 @@
   "fuente": "https://www.inaturalist.org/photos/365300712",
   "taxon": "Genypterus blacodes",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/abadejo.jpg"
  },
  "anchoa-de-banco": {
   "archivo": "img/especies/anchoa-de-banco.jpg",
@@ -21,7 +22,8 @@
   "fuente": "https://www.inaturalist.org/photos/416590842",
   "taxon": "Pomatomus saltatrix",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/anchoa-de-banco.jpg"
  },
  "anchoita": {
   "archivo": "img/especies/anchoita.jpg",
@@ -33,7 +35,8 @@
   "fuente": "https://www.inaturalist.org/photos/365993974",
   "taxon": "Engraulis anchoita",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/anchoita.jpg"
  },
  "atun-barrilete": {
   "archivo": "img/especies/atun-barrilete.jpg",
@@ -45,7 +48,8 @@
   "fuente": "https://www.inaturalist.org/photos/31259311",
   "taxon": "Katsuwonus pelamis",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/atun-barrilete.jpg"
  },
  "atunes-nep": {
   "archivo": "img/especies/atunes-nep.jpg",
@@ -57,7 +61,8 @@
   "fuente": "https://www.inaturalist.org/photos/580512539",
   "taxon": "Thunnus",
   "rango": "genus",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/atunes-nep.jpg"
  },
  "bacalao-austral": {
   "archivo": "img/especies/bacalao-austral.jpg",
@@ -69,7 +74,8 @@
   "fuente": "https://www.inaturalist.org/photos/265301020",
   "taxon": "Salilota australis",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/bacalao-austral.jpg"
  },
  "bagre": {
   "archivo": "img/especies/bagre.jpg",
@@ -81,7 +87,8 @@
   "fuente": "https://www.inaturalist.org/photos/265685750",
   "taxon": "Genidens barbus",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/bagre.jpg"
  },
  "besugo": {
   "archivo": "img/especies/besugo.jpg",
@@ -93,7 +100,8 @@
   "fuente": "https://www.inaturalist.org/photos/25844058",
   "taxon": "Pagrus pagrus",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/besugo.jpg"
  },
  "brotola": {
   "archivo": "img/especies/brotola.jpg",
@@ -105,7 +113,8 @@
   "fuente": "https://www.inaturalist.org/photos/6485744",
   "taxon": "Urophycis brasiliensis",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/brotola.jpg"
  },
  "burriqueta": {
   "archivo": "img/especies/burriqueta.jpg",
@@ -117,7 +126,8 @@
   "fuente": "https://www.inaturalist.org/photos/460458795",
   "taxon": "Menticirrhus americanus",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/burriqueta.jpg"
  },
  "caballa": {
   "archivo": "img/especies/caballa.jpg",
@@ -129,7 +139,8 @@
   "fuente": "https://www.inaturalist.org/photos/449387139",
   "taxon": "Scomber colias",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/caballa.jpg"
  },
  "cabrilla": {
   "archivo": "img/especies/cabrilla.jpg",
@@ -141,7 +152,8 @@
   "fuente": "https://www.inaturalist.org/photos/83001030",
   "taxon": "Sebastes oculatus",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/cabrilla.jpg"
  },
  "calamar-loligo": {
   "archivo": "img/especies/calamar-loligo.jpg",
@@ -153,7 +165,8 @@
   "fuente": "https://www.inaturalist.org/photos/17872655",
   "taxon": "Doryteuthis",
   "rango": "genus",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/calamar-loligo.jpg"
  },
  "calamar-martialia": {
   "archivo": "img/especies/calamar-martialia.jpg",
@@ -165,7 +178,8 @@
   "fuente": "https://www.inaturalist.org/photos/14689829",
   "taxon": "Martialia hyadesi",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/calamar-martialia.jpg"
  },
  "calamar-patagonico": {
   "archivo": "img/especies/calamar-patagonico.jpg",
@@ -177,7 +191,8 @@
   "fuente": "https://www.inaturalist.org/photos/105151956",
   "taxon": "Doryteuthis gahi",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/calamar-patagonico.jpg"
  },
  "camaron": {
   "archivo": "img/especies/camaron.jpg",
@@ -189,7 +204,8 @@
   "fuente": "https://www.inaturalist.org/photos/411219033",
   "taxon": "Artemesia longinaris",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/camaron.jpg"
  },
  "caracol": {
   "archivo": "img/especies/caracol.jpg",
@@ -201,7 +217,8 @@
   "fuente": "https://www.inaturalist.org/photos/4342508",
   "taxon": "Zidona dufresnii",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/caracol.jpg"
  },
  "caracol-negro": {
   "archivo": "img/especies/caracol-negro.jpg",
@@ -213,7 +230,8 @@
   "fuente": "https://www.inaturalist.org/photos/407620247",
   "taxon": "Pachycymbiola brasiliana",
   "rango": "species",
-  "origen": "observacion"
+  "origen": "observacion",
+  "mini": "img/especies/mini/caracol-negro.jpg"
  },
  "castaneta": {
   "archivo": "img/especies/castaneta.jpg",
@@ -225,7 +243,8 @@
   "fuente": "https://www.inaturalist.org/photos/114750226",
   "taxon": "Nemadactylus bergi",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/castaneta.jpg"
  },
  "cazon": {
   "archivo": "img/especies/cazon.jpg",
@@ -237,7 +256,8 @@
   "fuente": "https://www.inaturalist.org/photos/84400443",
   "taxon": "Galeorhinus galeus",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/cazon.jpg"
  },
  "centolla": {
   "archivo": "img/especies/centolla.jpg",
@@ -249,7 +269,8 @@
   "fuente": "https://www.inaturalist.org/photos/34397100",
   "taxon": "Lithodes santolla",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/centolla.jpg"
  },
  "centollon": {
   "archivo": "img/especies/centollon.jpg",
@@ -261,7 +282,8 @@
   "fuente": "https://www.inaturalist.org/photos/46666829",
   "taxon": "Paralomis granulosa",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/centollon.jpg"
  },
  "chanchito": {
   "archivo": "img/especies/chanchito.jpg",
@@ -273,7 +295,8 @@
   "fuente": "https://www.inaturalist.org/photos/72887301",
   "taxon": "Pinguipes brasilianus",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/chanchito.jpg"
  },
  "chernia": {
   "archivo": "img/especies/chernia.jpg",
@@ -285,7 +308,8 @@
   "fuente": "https://www.inaturalist.org/photos/443679866",
   "taxon": "Polyprion americanus",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/chernia.jpg"
  },
  "cholga": {
   "archivo": "img/especies/cholga.jpg",
@@ -297,7 +321,8 @@
   "fuente": "https://www.inaturalist.org/photos/72414374",
   "taxon": "Aulacomya atra",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/cholga.jpg"
  },
  "cojinova": {
   "archivo": "img/especies/cojinova.jpg",
@@ -309,7 +334,8 @@
   "fuente": "https://www.inaturalist.org/photos/174645976",
   "taxon": "Seriolella caerulea",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/cojinova.jpg"
  },
  "congrio": {
   "archivo": "img/especies/congrio.jpg",
@@ -321,7 +347,8 @@
   "fuente": "https://www.inaturalist.org/photos/83232900",
   "taxon": "Conger orbignianus",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/congrio.jpg"
  },
  "cornalito": {
   "archivo": "img/especies/cornalito.jpg",
@@ -333,7 +360,8 @@
   "fuente": "https://www.inaturalist.org/photos/73166097",
   "taxon": "Odontesthes incisa",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/cornalito.jpg"
  },
  "corvina-blanca": {
   "archivo": "img/especies/corvina-blanca.jpg",
@@ -345,7 +373,8 @@
   "fuente": "https://www.inaturalist.org/photos/1329336",
   "taxon": "Micropogonias furnieri",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/corvina-blanca.jpg"
  },
  "corvina-negra": {
   "archivo": "img/especies/corvina-negra.jpg",
@@ -357,7 +386,8 @@
   "fuente": "https://www.inaturalist.org/photos/320937853",
   "taxon": "Pogonias cromis",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/corvina-negra.jpg"
  },
  "gatuzo": {
   "archivo": "img/especies/gatuzo.jpg",
@@ -369,7 +399,8 @@
   "fuente": "https://www.inaturalist.org/photos/345673181",
   "taxon": "Mustelus schmitti",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/gatuzo.jpg"
  },
  "granadero": {
   "archivo": "img/especies/granadero.jpg",
@@ -381,7 +412,8 @@
   "fuente": "https://www.inaturalist.org/photos/268049407",
   "taxon": "Macrourus carinatus",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/granadero.jpg"
  },
  "guitarra-chica": {
   "archivo": "img/especies/guitarra-chica.jpg",
@@ -393,7 +425,8 @@
   "fuente": "https://www.inaturalist.org/photos/366272175",
   "taxon": "Zapteryx brevirostris",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/guitarra-chica.jpg"
  },
  "guitarra-grande": {
   "archivo": "img/especies/guitarra-grande.jpg",
@@ -405,7 +438,8 @@
   "fuente": "https://www.inaturalist.org/photos/362015193",
   "taxon": "Pseudobatos horkelii",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/guitarra-grande.jpg"
  },
  "jurel": {
   "archivo": "img/especies/jurel.jpg",
@@ -417,7 +451,8 @@
   "fuente": "https://www.inaturalist.org/photos/195437",
   "taxon": "Trachurus lathami",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/jurel.jpg"
  },
  "langostino": {
   "archivo": "img/especies/langostino.jpg",
@@ -429,7 +464,8 @@
   "fuente": "https://www.inaturalist.org/photos/36198362",
   "taxon": "Pleoticus muelleri",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/langostino.jpg"
  },
  "lisa": {
   "archivo": "img/especies/lisa.jpg",
@@ -441,7 +477,8 @@
   "fuente": "https://www.inaturalist.org/photos/87492963",
   "taxon": "Mugil",
   "rango": "genus",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/lisa.jpg"
  },
  "mejillon": {
   "archivo": "img/especies/mejillon.jpg",
@@ -453,7 +490,8 @@
   "fuente": "https://www.inaturalist.org/photos/1121162",
   "taxon": "Mytilus platensis",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/mejillon.jpg"
  },
  "merluza-austral": {
   "archivo": "img/especies/merluza-austral.jpg",
@@ -465,7 +503,8 @@
   "fuente": "https://www.inaturalist.org/photos/179712986",
   "taxon": "Merluccius australis",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/merluza-austral.jpg"
  },
  "merluza-de-cola": {
   "archivo": "img/especies/merluza-de-cola.jpg",
@@ -477,7 +516,8 @@
   "fuente": "https://www.inaturalist.org/photos/168064385",
   "taxon": "Macruronus novaezelandiae",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/merluza-de-cola.jpg"
  },
  "merluza-hubbsi": {
   "archivo": "img/especies/merluza-hubbsi.jpg",
@@ -489,7 +529,8 @@
   "fuente": "https://www.inaturalist.org/photos/47567117",
   "taxon": "Merluccius hubbsi",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/merluza-hubbsi.jpg"
  },
  "merluza-negra": {
   "archivo": "img/especies/merluza-negra.jpg",
@@ -501,7 +542,8 @@
   "fuente": "https://www.inaturalist.org/photos/6797344",
   "taxon": "Dissostichus eleginoides",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/merluza-negra.jpg"
  },
  "morena": {
   "archivo": "img/especies/morena.jpg",
@@ -513,7 +555,8 @@
   "fuente": "https://www.inaturalist.org/photos/73175480",
   "taxon": "Iluocoetes fimbriatus",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/morena.jpg"
  },
  "navaja": {
   "archivo": "img/especies/navaja.jpg",
@@ -525,7 +568,8 @@
   "fuente": "https://www.inaturalist.org/photos/54369720",
   "taxon": "Ensis macha",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/navaja.jpg"
  },
  "palometa": {
   "archivo": "img/especies/palometa.jpg",
@@ -537,7 +581,8 @@
   "fuente": "https://www.inaturalist.org/photos/6485817",
   "taxon": "Parona signata",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/palometa.jpg"
  },
  "pampanito": {
   "archivo": "img/especies/pampanito.jpg",
@@ -549,7 +594,8 @@
   "fuente": "https://www.inaturalist.org/photos/42029965",
   "taxon": "Stromateus brasiliensis",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/pampanito.jpg"
  },
  "panopea": {
   "archivo": "img/especies/panopea.jpg",
@@ -561,7 +607,8 @@
   "fuente": "https://www.inaturalist.org/photos/200150621",
   "taxon": "Panopea abbreviata",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/panopea.jpg"
  },
  "papafigo": {
   "archivo": "img/especies/papafigo.jpg",
@@ -573,7 +620,8 @@
   "fuente": "https://www.inaturalist.org/photos/175939080",
   "taxon": "Peprilus paru",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/papafigo.jpg"
  },
  "pargo": {
   "archivo": "img/especies/pargo.jpg",
@@ -585,7 +633,8 @@
   "fuente": "https://www.inaturalist.org/photos/118153451",
   "taxon": "Umbrina canosai",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/pargo.jpg"
  },
  "pescadilla": {
   "archivo": "img/especies/pescadilla.jpg",
@@ -597,7 +646,8 @@
   "fuente": "https://www.inaturalist.org/photos/172682748",
   "taxon": "Cynoscion guatucupa",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/pescadilla.jpg"
  },
  "pescadilla-real": {
   "archivo": "img/especies/pescadilla-real.jpg",
@@ -609,7 +659,8 @@
   "fuente": "https://www.inaturalist.org/photos/66391226",
   "taxon": "Macrodon ancylodon",
   "rango": "species",
-  "origen": "observacion"
+  "origen": "observacion",
+  "mini": "img/especies/mini/pescadilla-real.jpg"
  },
  "pez-espada": {
   "archivo": "img/especies/pez-espada.jpg",
@@ -621,7 +672,8 @@
   "fuente": "https://www.inaturalist.org/photos/441927444",
   "taxon": "Xiphias gladius",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/pez-espada.jpg"
  },
  "pez-gallo": {
   "archivo": "img/especies/pez-gallo.jpg",
@@ -633,7 +685,8 @@
   "fuente": "https://www.inaturalist.org/photos/260551576",
   "taxon": "Callorhinchus callorynchus",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/pez-gallo.jpg"
  },
  "pez-limon": {
   "archivo": "img/especies/pez-limon.jpg",
@@ -645,7 +698,8 @@
   "fuente": "https://www.inaturalist.org/photos/5853956",
   "taxon": "Seriola lalandi",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/pez-limon.jpg"
  },
  "pez-palo": {
   "archivo": "img/especies/pez-palo.jpg",
@@ -657,7 +711,8 @@
   "fuente": "https://www.inaturalist.org/photos/343662807",
   "taxon": "Percophis brasiliensis",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/pez-palo.jpg"
  },
  "pez-sable": {
   "archivo": "img/especies/pez-sable.jpg",
@@ -669,7 +724,8 @@
   "fuente": "https://www.inaturalist.org/photos/101136838",
   "taxon": "Trichiurus lepturus",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/pez-sable.jpg"
  },
  "pez-sierra": {
   "archivo": "img/especies/pez-sierra.jpg",
@@ -681,7 +737,8 @@
   "fuente": "https://www.inaturalist.org/photos/52572616",
   "taxon": "Thyrsites atun",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/pez-sierra.jpg"
  },
  "pulpitos": {
   "archivo": "img/especies/pulpitos.jpg",
@@ -693,7 +750,8 @@
   "fuente": "https://www.inaturalist.org/photos/59737507",
   "taxon": "Octopus",
   "rango": "genus",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/pulpitos.jpg"
  },
  "raya-cola-corta": {
   "archivo": "img/especies/raya-cola-corta.jpg",
@@ -705,7 +763,8 @@
   "fuente": "https://www.inaturalist.org/photos/11424063",
   "taxon": "Bathyraja brachyurops",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/raya-cola-corta.jpg"
  },
  "raya-de-circulos": {
   "archivo": "img/especies/raya-de-circulos.jpg",
@@ -717,7 +776,8 @@
   "fuente": "https://www.inaturalist.org/photos/246827583",
   "taxon": "Atlantoraja cyclophora",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/raya-de-circulos.jpg"
  },
  "raya-hocicuda-picuda": {
   "archivo": "img/especies/raya-hocicuda-picuda.jpg",
@@ -729,7 +789,8 @@
   "fuente": "https://www.inaturalist.org/photos/185841424",
   "taxon": "Zearaja chilensis",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/raya-hocicuda-picuda.jpg"
  },
  "raya-lisa": {
   "archivo": "img/especies/raya-lisa.jpg",
@@ -741,7 +802,8 @@
   "fuente": "https://www.inaturalist.org/photos/366272634",
   "taxon": "Rioraja agassizii",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/raya-lisa.jpg"
  },
  "raya-marmolada": {
   "archivo": "img/especies/raya-marmolada.jpg",
@@ -753,7 +815,8 @@
   "fuente": "https://www.inaturalist.org/photos/99154177",
   "taxon": "Sympterygia bonapartii",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/raya-marmolada.jpg"
  },
  "raya-marron-oscuro": {
   "archivo": "img/especies/raya-marron-oscuro.jpg",
@@ -765,7 +828,8 @@
   "fuente": "https://www.inaturalist.org/photos/60503210",
   "taxon": "Sympterygia acuta",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/raya-marron-oscuro.jpg"
  },
  "raya-pintada": {
   "archivo": "img/especies/raya-pintada.jpg",
@@ -777,7 +841,8 @@
   "fuente": "https://www.inaturalist.org/photos/362015780",
   "taxon": "Atlantoraja castelnaui",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/raya-pintada.jpg"
  },
  "robalo": {
   "archivo": "img/especies/robalo.jpg",
@@ -789,7 +854,8 @@
   "fuente": "https://www.inaturalist.org/photos/6830057",
   "taxon": "Eleginops maclovinus",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/robalo.jpg"
  },
  "rubio": {
   "archivo": "img/especies/rubio.jpg",
@@ -801,7 +867,8 @@
   "fuente": "https://www.inaturalist.org/photos/256319003",
   "taxon": "Helicolenus dactylopterus",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/rubio.jpg"
  },
  "salmon-de-mar": {
   "archivo": "img/especies/salmon-de-mar.jpg",
@@ -813,7 +880,8 @@
   "fuente": "https://www.inaturalist.org/photos/36198966",
   "taxon": "Pseudopercis semifasciata",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/salmon-de-mar.jpg"
  },
  "salmonete": {
   "archivo": "img/especies/salmonete.jpg",
@@ -825,7 +893,8 @@
   "fuente": "https://www.inaturalist.org/photos/401381496",
   "taxon": "Mullus argentinae",
   "rango": "species",
-  "origen": "observacion"
+  "origen": "observacion",
+  "mini": "img/especies/mini/salmonete.jpg"
  },
  "saraca": {
   "archivo": "img/especies/saraca.jpg",
@@ -837,7 +906,8 @@
   "fuente": "https://www.inaturalist.org/photos/609090757",
   "taxon": "Brevoortia aurea",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/saraca.jpg"
  },
  "sargo": {
   "archivo": "img/especies/sargo.jpg",
@@ -849,7 +919,8 @@
   "fuente": "https://www.inaturalist.org/photos/114750185",
   "taxon": "Diplodus argenteus",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/sargo.jpg"
  },
  "testolin": {
   "archivo": "img/especies/testolin.jpg",
@@ -861,7 +932,8 @@
   "fuente": "https://www.inaturalist.org/photos/159884187",
   "taxon": "Prionotus",
   "rango": "genus",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/testolin.jpg"
  },
  "tiburon-bacota": {
   "archivo": "img/especies/tiburon-bacota.jpg",
@@ -873,7 +945,8 @@
   "fuente": "https://www.inaturalist.org/photos/219732967",
   "taxon": "Carcharhinus brachyurus",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/tiburon-bacota.jpg"
  },
  "tiburon-espinoso": {
   "archivo": "img/especies/tiburon-espinoso.jpg",
@@ -885,7 +958,8 @@
   "fuente": "https://www.inaturalist.org/photos/394671370",
   "taxon": "Squalus acanthias",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/tiburon-espinoso.jpg"
  },
  "tiburon-gris": {
   "archivo": "img/especies/tiburon-gris.jpg",
@@ -897,7 +971,8 @@
   "fuente": "https://www.inaturalist.org/photos/136094629",
   "taxon": "Hexanchus griseus",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/tiburon-gris.jpg"
  },
  "tiburon-martillo": {
   "archivo": "img/especies/tiburon-martillo.jpg",
@@ -909,7 +984,8 @@
   "fuente": "https://www.inaturalist.org/photos/707801922",
   "taxon": "Sphyrna zygaena",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/tiburon-martillo.jpg"
  },
  "tiburon-moteado": {
   "archivo": "img/especies/tiburon-moteado.jpg",
@@ -921,7 +997,8 @@
   "fuente": "https://www.inaturalist.org/photos/93739798",
   "taxon": "Notorynchus cepedianus",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/tiburon-moteado.jpg"
  },
  "tiburon-pintaroja": {
   "archivo": "img/especies/tiburon-pintaroja.jpg",
@@ -933,7 +1010,8 @@
   "fuente": "https://www.inaturalist.org/photos/265301096",
   "taxon": "Schroederichthys bivius",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/tiburon-pintaroja.jpg"
  },
  "tiburon-sardinero": {
   "archivo": "img/especies/tiburon-sardinero.jpg",
@@ -945,7 +1023,8 @@
   "fuente": "https://www.inaturalist.org/photos/261649646",
   "taxon": "Lamna nasus",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/tiburon-sardinero.jpg"
  },
  "vieira-callos": {
   "archivo": "img/especies/vieira-callos.jpg",
@@ -957,7 +1036,8 @@
   "fuente": "https://www.inaturalist.org/photos/537698518",
   "taxon": "Zygochlamys patagonica",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/vieira-callos.jpg"
  },
  "vieira-tehuelche": {
   "archivo": "img/especies/vieira-tehuelche.jpg",
@@ -969,6 +1049,7 @@
   "fuente": "https://www.inaturalist.org/photos/155180615",
   "taxon": "Aequipecten tehuelchus",
   "rango": "species",
-  "origen": "taxon"
+  "origen": "taxon",
+  "mini": "img/especies/mini/vieira-tehuelche.jpg"
  }
 }

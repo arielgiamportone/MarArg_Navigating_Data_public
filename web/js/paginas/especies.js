@@ -37,7 +37,7 @@ export async function render(main, { meta, params }) {
   chk.querySelector("input").addEventListener("change", (e) => { conDatos = e.target.checked; filtrar(); });
   chk2.querySelector("input").addEventListener("change", (e) => { soloCuota = e.target.checked; filtrar(); });
   const t = tablaOrdenable([
-    { clave: "nombre", t: "Especie", fmt: (v, r) => `${fotos[r.codigo] ? `<img class="miniatura" src="${fotos[r.codigo].archivo}" alt="" loading="lazy" width="44" height="33">` : icono(r.grupo, "miniatura icono-grupo", r.nombre)} <a href="#/especies/${r.codigo}">${esc(v)}</a>${r.citc ? ' <span class="etiqueta cuota">CITC</span>' : ""}` },
+    { clave: "nombre", t: "Especie", fmt: (v, r) => `${fotos[r.codigo] ? `<img class="miniatura" src="${fotos[r.codigo].mini ?? fotos[r.codigo].archivo}" alt="" loading="lazy" width="44" height="33">` : icono(r.grupo, "miniatura icono-grupo", r.nombre)} <a href="#/especies/${r.codigo}">${esc(v)}</a>${r.citc ? ' <span class="etiqueta cuota">CITC</span>' : ""}` },
     { clave: "cientifico", t: "Nombre científico", fmt: (v) => (v ? `<i>${esc(v)}</i>` : "—") },
     { clave: "alfa3", t: "FAO", fmt: (v) => esc(v ?? "—") },
     { clave: "grupo", t: "Grupo", fmt: (v) => esc(v || "—") },

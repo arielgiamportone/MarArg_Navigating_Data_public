@@ -252,7 +252,7 @@ dl.datos dd { margin: 0; font-variant-numeric: tabular-nums; }
 .calendario .n0 { background: var(--superficie-2); }
 .calendario .n1 { background: var(--seq-100); color: #10243d; }
 .calendario .n2 { background: var(--seq-250); color: #10243d; }
-.calendario .n3 { background: var(--seq-400); color: #fff; }
+.calendario .n3 { background: var(--seq-550); color: #fff; }
 .calendario .n4 { background: var(--seq-700); color: #fff; }
 .calendario .alto b { font-weight: 700; }
 .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); gap: .85rem; }
@@ -285,3 +285,8 @@ dl.datos dd { margin: 0; font-variant-numeric: tabular-nums; }
 .pesqueria .calendario .mes { height: 26px; font-size: .62rem; padding-bottom: 2px; }
 .pesqueria .ir { color: var(--enlace); font-size: .9rem; margin-top: .2rem; }
 #buscador-q { width: 100%; max-width: none; min-width: 0; }
+
+/* Auditoría: superficies táctiles de al menos 24 px (WCAG 2.2, 2.5.8) y el encabezado de flota en el teléfono */
+th button { min-height: 32px; }
+input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; }
+@media (max-width: 720px) { .flota-hero { grid-template-columns: 1fr; } }
