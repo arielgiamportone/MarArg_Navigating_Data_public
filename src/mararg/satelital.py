@@ -34,7 +34,9 @@ OBJETIVO = 0.8
 ESPECIES = {
     "Merluza hubbsi": ("cuota_merluza", "buques con cuota de merluza hubbsi, en la ZEE"),
     "Calamar Illex": ("potera", "poteros de bandera argentina en la ZEE"),
-    "Langostino": ("arrastre_sin_merluza", "arrastreros de bandera argentina sin cuota de merluza, en la ZEE"),
+    # el langostino no tiene cuota individual: su flota son los arrastreros sin ninguna CITC (así quedan fuera los de
+    # merluza y también los vieiristas, que son arrastreros con cuota de vieira)
+    "Langostino": ("arrastre_sin_cuota", "arrastreros de bandera argentina sin cuota individual, en la ZEE"),
 }
 
 
@@ -45,6 +47,9 @@ def esfuerzo_flota(flota: str, cat: pd.DataFrame, esfuerzo: pd.DataFrame, cuotas
     elif flota == "cuota_merluza":
         mat = set(cuotas.loc[cuotas["especie"] == "Merluza hubbsi", "matricula"])
         ids = set(cat.loc[cat["matricula"].isin(mat), "vesselId"].dropna())
+    elif flota == "arrastre_sin_cuota":
+        con = set(cat.loc[cat["matricula"].isin(set(cuotas["matricula"])), "vesselId"].dropna())
+        ids = set(cat.loc[(cat["arte"] == "Arrastre") & ~cat["vesselId"].isin(con), "vesselId"].dropna())
     elif flota == "arrastre_sin_merluza":
         mat = set(cuotas.loc[cuotas["especie"] == "Merluza hubbsi", "matricula"])
         con = set(cat.loc[cat["matricula"].isin(mat), "vesselId"].dropna())

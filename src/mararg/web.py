@@ -383,6 +383,59 @@ def calamar(m: pd.DataFrame, h8999: pd.DataFrame, cat: pd.DataFrame, esfuerzo: p
                      "esfuerzo": esf, "grillas": grillas, "poteros_argentinos": flota_arg, "poteros_alta_mar": alta})
 
 
+def _desembarques_por_anio(m: pd.DataFrame, h8999: pd.DataFrame, especie: str) -> tuple[dict, pd.Timestamp]:
+    """{año: [12 meses]} con 1989-1999 y 2014 en adelante; los meses incompletos van en None."""
+    d = m[(m["dimension"] == "especie") & (m["valor"] == especie)]
+    viejos = h8999[h8999["especie"] == especie].groupby("fecha")["toneladas"].sum()
+    por_anio: dict = {}
+    for serie, completos in ((viejos, None), (d.set_index("fecha")["toneladas"], d.set_index("fecha")["completo"])):
+        for f, t in serie.items():
+            ok = True if completos is None else bool(completos.get(f, True))
+            por_anio.setdefault(int(f.year), [None] * 12)[f.month - 1] = _r(t) if ok else None
+    return {str(a): v for a, v in sorted(por_anio.items())}, d.loc[d["completo"], "fecha"].max()
+
+
+def langostino(m: pd.DataFrame, h8999: pd.DataFrame, ep: pd.DataFrame, ef: pd.DataFrame, cat: pd.DataFrame,
+               esfuerzo: pd.DataFrame | None, cuotas: pd.DataFrame, descargado: str | None = None,
+               especie: str = "Langostino", n: int = 6) -> dict:
+    """Temporada de langostino: desembarques mensuales por año, puertos y tipos de flota por año, horas de pesca
+    mensuales de la flota langostinera (arrastreros de bandera argentina sin cuota individual, la misma flota de la
+    estimación satelital) y sus buques con más horas."""
+    from . import satelital as S
+
+    por_anio, hasta = _desembarques_por_anio(m, h8999, especie)
+    anios_p = sorted(int(a) for a in ep.loc[ep["especie"] == especie, "anio"].unique())
+
+    def por_dim(df, col):
+        x = df[df["especie"] == especie].groupby(["anio", col])["toneladas"].sum().unstack(fill_value=0)
+        ult = x.loc[x.index.max()] if len(x) else pd.Series(dtype=float)
+        top = [k for k in ult.sort_values(ascending=False).index if not str(k).startswith("Otr")][:n]
+        filas = {str(int(a)): {**{k: _r(r.get(k, 0)) for k in top}, "Otros": _r(r.drop(labels=top).sum())}
+                 for a, r in x.iterrows()}
+        return {"nombres": top + ["Otros"], "anios": filas}
+
+    esf = None
+    flota = []
+    if esfuerzo is not None and len(esfuerzo):
+        e = S.meses_completos(S.esfuerzo_flota("arrastre_sin_cuota", cat, esfuerzo, cuotas), descargado)
+        esf = {"fechas": [f"{f:%Y-%m}" for f in e.index], "horas": [_r(v, 0) for v in e.values]}
+        con = set(cat.loc[cat["matricula"].isin(set(cuotas["matricula"])), "vesselId"].dropna())
+        fl = cat[(cat["arte"] == "Arrastre") & cat["vesselId"].notna() & ~cat["vesselId"].isin(con)].copy()
+        ref = hasta.year - 1 if hasta.month < 12 else hasta.year
+        col = f"horas_{ref}" if f"horas_{ref}" in fl else sorted(c for c in fl if c.startswith("horas_2"))[-1]
+        fl = fl.sort_values(col, ascending=False).head(25)
+        flota = [{"id": f"m{r.matricula}" if isinstance(r.matricula, str) and r.fuente == "CITC" else f"g{r.vesselId}",
+                  "nombre": r.buque if isinstance(r.buque, str) else r.nombre, "horas": _r(getattr(r, col), 0),
+                  "eslora": _r(r.eslora_m)} for r in fl.itertuples()]
+        n_buques = int((cat[(cat["arte"] == "Arrastre") & cat["vesselId"].notna() & ~cat["vesselId"].isin(con)]
+                        [col].fillna(0) >= 50).sum())
+    return _limpiar({"especie": especie, "datos_hasta": f"{hasta:%Y-%m}", "desembarques": por_anio,
+                     "puertos": por_dim(ep, "puerto"), "flotas": por_dim(ef, "flota"), "anios_desglose": anios_p,
+                     "esfuerzo": esf, "flota_buques": flota,
+                     "anio_referencia": (hasta.year - 1 if hasta.month < 12 else hasta.year) if flota else None,
+                     "buques_con_pesca": n_buques if flota else None})
+
+
 def cuota_actividad(cuotas: pd.DataFrame, cat: pd.DataFrame, anio: int, especie: str = "Merluza hubbsi",
                     umbral_inactivo: float = 50.0) -> dict:
     """La cuota de cada buque (CITC del año) frente a sus horas de pesca aparente (AIS) en ese mismo año, y lo mismo
@@ -801,6 +854,8 @@ def exportar(datos: Path, salida: Path, modelo: Path | None = None, monitoreo: P
              if (datos / f"milla201_{n}.parquet").exists()}
     h8999 = pd.read_parquet(datos / "desembarques_1989_1999.parquet")
     cal = calamar(m, h8999, cat_b, esf, gri, m201c)
+    tamanos["langostino.json"] = _escribir(salida, "langostino.json", langostino(
+        m, h8999, ep, ef, cat_b, esf, cuotas, (bproc.get("gfw") or {}).get("descargado")))
     tamanos["calamar.json"] = _escribir(salida, "calamar.json", cal)
     anio_cuota = int(bproc["cuotas"]["anio"])
     cuo = cuota_actividad(cuotas, cat_b, anio_cuota) if f"horas_{anio_cuota}" in cat_b else None

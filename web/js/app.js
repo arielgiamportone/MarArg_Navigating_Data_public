@@ -13,10 +13,11 @@ import * as calamar from "./paginas/calamar.js";
 import * as cuotas from "./paginas/cuotas.js";
 import * as exportaciones from "./paginas/exportaciones.js";
 import * as resumen from "./paginas/resumen.js";
+import * as langostino from "./paginas/langostino.js";
 import * as pronostico from "./paginas/pronostico.js";
 import * as metodo from "./paginas/datos.js";
 
-const RUTAS = { "": inicio, historia, puertos, especies, flotas, buques, esfuerzo, milla201, calamar, cuotas, exportaciones, resumen, pronostico, datos: metodo };
+const RUTAS = { "": inicio, historia, puertos, especies, flotas, buques, esfuerzo, milla201, calamar, cuotas, exportaciones, resumen, langostino, pronostico, datos: metodo };
 const main = document.getElementById("contenido");
 let mapas = [];
 

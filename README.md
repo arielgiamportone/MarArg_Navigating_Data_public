@@ -104,6 +104,7 @@ ningún servicio esté despierto.
 | Buques | Catálogo de 575 buques: cuota por especie y titular (Disposición SSPyA 1/2026), identidad AIS, eslora, arqueo y horas de pesca; concentración de la cuota de merluza por titular |
 | Mapa de esfuerzo | Horas de pesca aparente de la flota argentina en la ZEE, en celdas de 0,1°, por arte y año |
 | Calamar | La temporada de Illex: desembarque acumulado frente a otros años, poteros dentro y fuera de la ZEE, mapa y pronóstico |
+| Temporada de langostino | Cómo viene la pesquería: acumulado frente a otros años, puertos, flotas, horas en el mar, estimación satelital y exportaciones |
 | Resumen del mes | Lo que cambió en el último mes completo, en frases cortas, generado con cada actualización |
 | Exportaciones | Qué se exporta del mar, a qué precio (USD por kg) y a qué países, por especie (INDEC, desde 2018) |
 | Estimación satelital | En las fichas de calamar y langostino: el desembarque del mes estimado con las horas de pesca AIS, evaluado frente al dato oficial |
