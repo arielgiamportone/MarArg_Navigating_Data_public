@@ -11,7 +11,7 @@ version: 2.4.0                       # = pyproject.toml y CITATION.cff
 fecha: 2027-01-02
 estado: produccion                   # produccion | beta | investigacion | archivado
 cambios: CHANGELOG.md
-doi: 10.5281/zenodo.25873703         # versión 2.3.0 en Zenodo
+doi: 10.5281/zenodo.25898353         # versión 2.4.0 en Zenodo
 licencia: {codigo: MIT, datos: "CC BY 4.0 (MAGyP, datos.gob.ar), SSPyA, INDEC y CC BY-NC 4.0 (Global Fishing Watch)"}
 
 cadencia:
