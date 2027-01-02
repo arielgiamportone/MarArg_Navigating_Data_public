@@ -54,6 +54,8 @@ _PUERTOS = {
     "punta quilla": ("Punta Quilla", "Santa Cruz"),
     "santa cruz": ("Puerto Santa Cruz", "Santa Cruz"),  # 1989-1999; desde 2010 se informa Punta Quilla
     "san julian": ("San Julián", "Santa Cruz"),
+    "puerto san julian": ("San Julián", "Santa Cruz"),  # informe SSPyA 2008-2013
+    "puerto quilla": ("Punta Quilla", "Santa Cruz"),  # errata del informe SSPyA 2013
     "ushuaia": ("Ushuaia", "Tierra del Fuego"),
     "almanza": ("Almanza", "Tierra del Fuego"),
 }
@@ -90,6 +92,7 @@ _FLOTAS = {
     "de altura": ("Fresqueros", "Altura"),  # 1989-1999
     "poteros charteados": ("Congeladores", "Poteros charteados"),  # 1989-1999: buques extranjeros fletados
     "otros": ("Otros", "Otros"),
+    "otras artes": ("Otros", "Otros"),  # informe SSPyA 2012-2013
 }
 
 
@@ -141,6 +144,7 @@ _ESPECIES = {
     # informe SSPyA 2008-2013 (tabla por especie 2000-2013)
     "almeja": "Almejas nep", "atun los demas": "Atunes nep", "calamar loligo o calamarete": "Calamar Loligo",
     "raya hocicuda / picuda": "Raya hocicuda / picuda", "testolin": "Testolin",
+    "ootras especies de peces": "Otras especies de peces",  # errata del informe SSPyA 2008-2013
 }
 
 

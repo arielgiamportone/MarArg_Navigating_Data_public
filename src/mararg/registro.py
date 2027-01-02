@@ -27,8 +27,11 @@ from . import indicadores as I
 from . import pronostico as P
 
 LIBRERIAS = ("numpy", "pandas", "scipy", "statsmodels", "joblib")
-# Todas las series por puerto, especie y flota salen de la SSPyA desde 2014; no hace falta recortar ninguna.
+# Todas las series por puerto, especie y flota salen de la SSPyA; no hace falta recortar ninguna por comparabilidad.
 DESDE: dict[str, str] = {}
+# Los modelos se siguen entrenando y evaluando con los mismos años que antes de sumar 2008-2013 (informe de la SSPyA):
+# alargar las series cambia la selección y el error medido, y se evalúa aparte antes de adoptarlo.
+ENTRENAR_DESDE = {"total": "2010-01-01", "puerto": "2014-01-01", "especie": "2014-01-01", "flota": "2014-01-01"}
 
 
 def _agregado_residual(valor: str) -> bool:
@@ -44,10 +47,11 @@ def slug(dimension: str, valor: str) -> str:
 def serie_modelable(mensual: pd.DataFrame, dimension: str, valor: str) -> pd.Series:
     """La serie con la que se entrena y se evalúa."""
     y = P.serie(mensual, dimension, valor)
-    if dimension in DESDE:
+    corte = max(DESDE.get(dimension, ""), ENTRENAR_DESDE.get(dimension, "")) or None
+    if corte:
         imp = y.attrs.get("imputados", [])
-        y = y[DESDE[dimension]:].copy()
-        y.attrs["imputados"] = [t for t in imp if t >= pd.Timestamp(DESDE[dimension])]
+        y = y[corte:].copy()
+        y.attrs["imputados"] = [t for t in imp if t >= pd.Timestamp(corte)]
     return y
 
 
@@ -56,7 +60,7 @@ def series_a_entrenar(mensual: pd.DataFrame, n: int = 8) -> list[tuple[str, str]
     s = [("total", "Total")]
     for dim in ("puerto", "especie"):
         s += [(dim, v) for v in I.ultimos_12(mensual, dim).index if not _agregado_residual(v)][:n]
-    s += [("flota", v) for v in sorted(mensual.loc[mensual["dimension"] == "flota", "valor"].unique())]
+    s += [("flota", v) for v in sorted(I.ultimos_12(mensual, "flota").index)]  # sin «Otros», que solo está en 2012-2013
     return s
 
 

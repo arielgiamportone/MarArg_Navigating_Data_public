@@ -42,7 +42,8 @@ def test_series_alineadas_y_anual_sin_hueco_en_total(salida):
     total = anual["total"]["Total"]
     assert "1997" in total and all(str(a) in total for a in range(2000, 2010))  # 2000-2009: informe de la SSPyA
     assert all(str(a) in anual["especie"]["Merluza hubbsi"] for a in range(2000, 2014))
-    assert not any(str(a) in v for dim in ("puerto", "flota") for v in anual[dim].values() for a in range(2000, 2014))
+    assert not any(str(a) in v for dim in ("puerto", "flota") for v in anual[dim].values() for a in range(2000, 2008))
+    assert "2008" in anual["puerto"]["Mar del Plata"] and "2008" in anual["flota"]["Poteros"]
 
 
 def test_buques_con_cuota_y_ais(salida):

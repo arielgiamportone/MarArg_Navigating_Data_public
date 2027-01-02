@@ -47,8 +47,8 @@ export async function render(main, { meta }) {
   <div class="rejilla r2">
     <section class="tarjeta">
       <h2>${t("Desembarques mensuales y pronóstico", "Monthly landings and forecast")}</h2>
-      <p class="nota">${t(`Toneladas por mes, total del país, con la media móvil de 12 meses. Pronóstico a 12 meses con intervalo del 80 % (modelo ${esc(pron?.version ?? "—")}). Arrastre la barra inferior para ver desde 2010.`, `Tonnes per month, national total, with the 12-month moving average. 12-month forecast with an 80% interval (model ${esc(pron?.version ?? "—")}). Drag the bottom bar to see back to 2010.`)}</p>
-      <div class="grafico alto" id="g-mensual" role="img" aria-label="${t("Línea de desembarques mensuales desde 2010 con el pronóstico de los próximos 12 meses", "Monthly landings since 2010 with the forecast for the next 12 months")}"></div>
+      <p class="nota">${t(`Toneladas por mes, total del país, con la media móvil de 12 meses. Pronóstico a 12 meses con intervalo del 80 % (modelo ${esc(pron?.version ?? "—")}). Arrastre la barra inferior para ver desde 2008.`, `Tonnes per month, national total, with the 12-month moving average. 12-month forecast with an 80% interval (model ${esc(pron?.version ?? "—")}). Drag the bottom bar to see back to 2008.`)}</p>
+      <div class="grafico alto" id="g-mensual" role="img" aria-label="${t("Línea de desembarques mensuales desde 2008 con el pronóstico de los próximos 12 meses", "Monthly landings since 2008 with the forecast for the next 12 months")}"></div>
       <div id="t-mensual"></div>
     </section>
     <section class="tarjeta">

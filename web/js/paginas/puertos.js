@@ -56,7 +56,7 @@ async function ficha(main, meta, puertos, codigo) {
     <section class="tarjeta" id="r-flotas"></section>
   </div>
   <section class="tarjeta seccion" id="b-flotas-anual"><h2>Flotas que descargan aquí, año por año</h2>
-    <p class="nota">Toneladas por tipo de flota desde 2014 (Subsecretaría de Pesca y Acuicultura). Cada flota tiene el mismo color en todos los puertos.</p>
+    <p class="nota">Toneladas por tipo de flota desde 2008 (Subsecretaría de Pesca y Acuicultura; 2008-2013, de su informe impreso). Cada flota tiene el mismo color en todos los puertos.</p>
     <div class="grafico alto" id="g-flotas-anual" role="img" aria-label="Barras apiladas de toneladas por flota y año"></div><div id="t-flotas-anual"></div></section>
   <div class="rejilla r2 seccion">
     <section class="tarjeta" id="b-hhi"><h2>Concentración por especie</h2>

@@ -9,6 +9,14 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 ## [Sin publicar]
 
 ### Añadido
+- **Desembarques mensuales por especie, puerto y flota desde 2008** (antes, desde 2014; el total, desde 2010), de las
+  tablas de cada año del informe impreso de la Subsecretaría 2008-2013: especie × mes, puerto × mes, flota × mes,
+  especie × flota y puerto × flota, los mismos cruces que el sitio (especie × puerto no se usa: el informe cambia los
+  puertos cada año). `informes.tablas_2008_2013` las lee del texto del PDF; cada fila suma su total, cada columna el de
+  la tabla, y puertos, especies y flotas suman el mismo total mes a mes. Corrige de paso las erratas de maquetación del
+  informe (celdas sin decimales o sin separador de miles, una celda de más en algunas filas de 2012). Las series, las
+  fichas, las temporadas, Historia y el comparador muestran 2008-2013; el hueco de puertos y flotas queda en 2000-2007.
+  Los pronósticos se siguen entrenando desde 2014 (el total, desde 2010) hasta evaluar si sumar 2008-2013 los mejora.
 - **Desembarques 2000-2013 por especie y total 2000-2009**, del informe impreso de la Subsecretaría «Estadísticas de la
   pesca marina en la Argentina. Evolución de los desembarques 2008-2013» (Navarro, Rozycki y Monsalvo; MAGyP, 2014),
   que no está en datos abiertos: la serie anual total queda continua desde 1989 y las especies tienen 2000-2013 (en las

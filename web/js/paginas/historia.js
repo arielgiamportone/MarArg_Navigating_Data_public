@@ -12,14 +12,14 @@ export async function render(main, { meta }) {
   main.innerHTML = `
   <section class="portada">
     <h1>Historia: 1989 a hoy</h1>
-    <p class="bajada">Los desembarques de cada año, en total o por especie, puerto o flota. 1989-1999 y el total 2010-2013
-    son del Ministerio de Agricultura, Ganadería y Pesca; 2000-2013 por especie y el total 2000-2009, de un informe
-    impreso de la Subsecretaría de Pesca y Acuicultura; desde 2014, de sus tablas.</p>
+    <p class="bajada">Los desembarques de cada año, en total o por especie, puerto o flota. 1989-1999 son del Ministerio
+    de Agricultura, Ganadería y Pesca; 2000-2013, de un informe impreso de la Subsecretaría de Pesca y Acuicultura
+    (por especie desde 2000, por puerto y flota desde 2008); desde 2014, de sus tablas.</p>
   </section>
-  <div class="aviso"><strong>Fuentes y huecos.</strong>2000-2013 por especie y el total 2000-2009 salen del informe
-  impreso de la Subsecretaría «Evolución de los desembarques 2008-2013» (MAGyP, 2014), que no está en datos abiertos.
-  Por puerto y por flota no hay desglose publicado de 2000 a 2013: el archivo del Ministerio 2010-2013 lo trae con las
-  toneladas cruzadas entre filas (<a href="#/datos">detalle</a>). Esos huecos se ven vacíos y marcados: no se interpola.</div>
+  <div class="aviso"><strong>Fuentes y huecos.</strong>2000-2013 salen del informe impreso de la Subsecretaría
+  «Evolución de los desembarques 2008-2013» (MAGyP, 2014), que no está en datos abiertos: el total y las especies desde
+  2000, y puertos y flotas, mes a mes, desde 2008. Por puerto y por flota no hay desglose publicado de 2000 a 2007: ese
+  hueco se ve vacío y marcado, no se interpola (<a href="#/datos">detalle</a>).</div>
   <section class="tarjeta">
     <div class="filtros" id="filtros"></div>
     <h2 id="titulo-serie"></h2>
