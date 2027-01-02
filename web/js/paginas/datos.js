@@ -9,6 +9,7 @@ const ARCHIVOS = [
   ["buques.json", "Catálogo de buques: cuotas CITC 2026 e identidad y horas AIS"],
   ["buques_esfuerzo.json", "Horas de pesca aparente por buque y mes"],
   ["milla201.json", "Milla 201: horas por bandera y mes, buques y grilla en la alta mar junto a la ZEE"],
+  ["distribucion/indice.json", "Dónde se registró cada especie (GBIF): índice; cada especie tiene distribucion/<código>.json con sus celdas de 0,25°, la cita y los conjuntos de datos"],
   ["fotos_especies.json", "Fotos de especies: archivo, autor, licencia y enlace a la foto original en iNaturalist"],
   ["resumen.json", "Resumen del último mes completo; resumenes/AAAA-MM.json guarda uno por mes"],
   ["resumen.xml", "Canal RSS con los resúmenes mensuales, para lectores de RSS o servicios de RSS a correo"],

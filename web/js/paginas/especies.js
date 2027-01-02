@@ -1,5 +1,6 @@
 import { bloqueSatelital } from "./satelital.js";
 import { bloqueExportaciones } from "./exportaciones.js";
+import { bloqueDistribucion } from "./distribucion.js";
 import { datos, num, ton, pct, esc, h, normal, tablaOrdenable, descargarCSV, tablaPlegable, segmentado } from "../util.js";
 import { kpisFicha, bloquesSerie, ranking, noEncontrado, comparador } from "./comun.js";
 import { fotosEspecies, fotoEspecie, icono, calendario } from "../visual.js";
@@ -82,6 +83,7 @@ async function ficha(main, meta, especies, codigo, fotos) {
   <div id="bloques-serie"></div>
   <div id="bloque-satelital"></div>
   <div id="bloque-expo"></div>
+  <div id="bloque-dist"></div>
   <div class="rejilla r2 seccion">
     <section class="tarjeta" id="r-puertos"></section>
     <section class="tarjeta" id="r-flotas"></section>
@@ -94,6 +96,7 @@ async function ficha(main, meta, especies, codigo, fotos) {
   await bloquesSerie(main, meta, "especie", e.nombre, e.estacionalidad);
   await bloqueSatelital(main.querySelector("#bloque-satelital"), e.nombre);
   await bloqueExportaciones(main.querySelector("#bloque-expo"), e.codigo);
+  await bloqueDistribucion(main.querySelector("#bloque-dist"), e);
   ranking(main.querySelector("#r-puertos"), { items: e.puertos.top, dim: "puerto", meta, titulo: `Puertos de desembarque en ${e.puertos.anio}`, nota: "Solo los puertos que la Subsecretaría detalla por especie." });
   ranking(main.querySelector("#r-flotas"), { items: e.flotas.top, dim: "flota", meta, titulo: `Flotas en ${e.flotas.anio}` });
   const extras = main.querySelector("#extras");

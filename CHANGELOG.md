@@ -9,6 +9,11 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 ## [Sin publicar]
 
 ### Añadido
+- **Dónde se la registró** (fichas de especie, 86 especies): celdas de 0,25° con al menos un registro de presencia
+  en GBIF entre 30° y 60° S, sobre el mapa con la ZEE. Se muestra solo presencia, no cantidad, porque los registros se
+  concentran donde hubo más muestreo; la ficha dice cuántos conjuntos de datos aportan y, si uno domina, qué parte
+  (en merluza y centolla, el programa de observadores a bordo de Chubut). `scripts/distribucion_gbif.py` se corre a
+  mano.
 - **Canal RSS del resumen del mes** (`web/datos/resumen.xml`, enlazado desde la página Resumen y anunciado en la
   cabecera de la web): un ítem por mes con todos los puntos del resumen, generado con cada actualización; se puede
   seguir con un lector de RSS o recibir por correo con un servicio de RSS a correo, sin servidor propio.
