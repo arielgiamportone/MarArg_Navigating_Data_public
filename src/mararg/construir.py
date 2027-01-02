@@ -2,7 +2,7 @@
 
 Salidas en ``data/processed``:
 
-- ``desembarques_1989_1999.parquet``: lo mismo para 1989-1999 (MAGyP; el MAGyP no publica 2000-2009).
+- ``desembarques_1989_1999.parquet``: lo mismo para 1989-1999 (MAGyP; los datos abiertos no cubren 2000-2009).
 - ``desembarques_2010_2019.parquet``: el archivo del MAGyP 2010-2019 tal como viene, normalizado. **Su desglose por
   puerto, flota y especie no es confiable**: los totales anuales coinciden con la SSPyA (2014-2018, diferencia menor
   al 0,02 %), pero las toneladas están cruzadas entre filas (p. ej. 45.000 t de langostino en 2017 frente a 243.000
@@ -10,8 +10,9 @@ Salidas en ``data/processed``:
 - ``sspya_<cruce>.parquet``: las tablas de la SSPyA 2014 en adelante (no publica años anteriores), en formato largo.
 - ``mensual.parquet``: series mensuales por puerto, especie y flota desde 2014 (SSPyA) y total desde 2010 (MAGyP
   hasta 2013, SSPyA desde 2014).
-- ``anual.parquet``: toneladas por año 1989-1999 y 2010-hoy por puerto, especie, flota y total, con el hueco
-  2000-2009 explícito (el año en curso queda marcado como incompleto).
+- ``anual.parquet``: toneladas por año desde 1989 por puerto, especie, flota y total. 2000-2013 por especie y el total
+  2000-2009 salen del informe impreso de la SSPyA 2008-2013 (``informes.py``); puertos y flotas no tienen dato de
+  2000-2013 y el hueco queda explícito (el año en curso queda marcado como incompleto).
 - ``puertos.csv``: puertos con provincia y coordenadas.
 - ``procedencia.json``: de dónde sale cada cifra y la fecha de actualización de cada tabla.
 """
@@ -24,6 +25,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from . import informes
 from . import normalizar as nz
 from .sspya import MESES, leer
 
@@ -82,9 +84,10 @@ _CATEGORIA_8999 = {"PEZ": "Peces", "OTROPEZ": "Peces", "MOLU": "Moluscos", "OTRO
                    "CRUS": "Crustaceos", "OTROCRUS": "Crustaceos", "DEMAS": "Otros"}
 
 
-def anual(h8999: pd.DataFrame, m: pd.DataFrame) -> pd.DataFrame:
+def anual(h8999: pd.DataFrame, m: pd.DataFrame, inf: tuple[pd.DataFrame, pd.Series] | None = None) -> pd.DataFrame:
     """Toneladas por año y dimensión. 2010-hoy sale de ``mensual`` (el desglose, desde 2014); ``completo`` es falso
-    si al año le falta algún mes completo (el año en curso)."""
+    si al año le falta algún mes completo (el año en curso). ``inf`` es la tabla por especie 2000-2013 del informe de
+    la SSPyA y su total: suma las especies de 2000-2013 y el total de 2000-2009 (2010-2013 ya tiene el del MAGyP)."""
     partes = []
     for dim in ("puerto", "especie", "flota"):
         x = h8999.groupby([h8999["fecha"].dt.year.rename("anio"), dim], as_index=False)["toneladas"].sum()
@@ -95,7 +98,14 @@ def anual(h8999: pd.DataFrame, m: pd.DataFrame) -> pd.DataFrame:
     nuevo = m.assign(anio=m["fecha"].dt.year).groupby(["dimension", "valor", "anio", "fuente"], as_index=False)
     nuevo = nuevo.agg(toneladas=("toneladas", "sum"), meses=("completo", "sum"))
     nuevo["completo"] = nuevo["meses"] == 12  # el año en curso queda en falso
-    a = pd.concat([viejo, nuevo.drop(columns="meses")], ignore_index=True)
+    partes = [viejo, nuevo.drop(columns="meses")]
+    if inf is not None:
+        esp, total = inf
+        e = esp.groupby(["anio", "especie"], as_index=False)["toneladas"].sum().rename(columns={"especie": "valor"})
+        t = total[total.index <= 2009].rename("toneladas").rename_axis("anio").reset_index().assign(valor="Total")
+        partes.append(pd.concat([e.assign(dimension="especie"), t.assign(dimension="total")], ignore_index=True)
+                      .assign(fuente=informes.FUENTE_2008_2013, completo=True))
+    a = pd.concat(partes, ignore_index=True)
     return a[["anio", "dimension", "valor", "toneladas", "fuente", "completo"]].sort_values(
         ["dimension", "valor", "anio"]).reset_index(drop=True)
 
@@ -185,7 +195,8 @@ def construir(raw: Path, salida: Path) -> dict[str, pd.DataFrame]:
         d.to_parquet(salida / f"sspya_{cruce}.parquet", index=False)
     m = mensual(hist, ss, _corte(meta))
     m.to_parquet(salida / "mensual.parquet", index=False)
-    anual(h8999, m).to_parquet(salida / "anual.parquet", index=False)
+    inf = informes.especies_2000_2013(raw) if (raw / informes.INFORME_2008_2013).exists() else None
+    anual(h8999, m, inf).to_parquet(salida / "anual.parquet", index=False)
     puertos(hist, ss).to_csv(salida / "puertos.csv", index=False)
     proc = json.loads((raw / "procedencia.json").read_text()) if (raw / "procedencia.json").exists() else {}
     proc["tablas_sspya"] = meta

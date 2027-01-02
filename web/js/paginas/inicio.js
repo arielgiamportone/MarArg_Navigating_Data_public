@@ -53,7 +53,7 @@ export async function render(main, { meta }) {
     </section>
     <section class="tarjeta">
       <h2>${t("Más de tres décadas de desembarques", "More than three decades of landings")}</h2>
-      <p class="nota">${t(`Toneladas por año, 1989-${p.anio_actual}. El Ministerio no publica datos de 2000 a 2009; los años parciales se ven atenuados.`, `Tonnes per year, 1989-${p.anio_actual}. The Ministry does not publish data for 2000-2009; partial years are shown faded.`)}</p>
+      <p class="nota">${t(`Toneladas por año, 1989-${p.anio_actual}. 2000-2009, del informe impreso de la Subsecretaría 2008-2013; los años parciales se ven atenuados.`, `Tonnes per year, 1989-${p.anio_actual}. 2000-2009 from the printed 2008-2013 report of the Undersecretariat of Fisheries; partial years are shown faded.`)}</p>
       <div class="grafico alto" id="g-anual" role="img" aria-label="${t("Barras de desembarques anuales desde 1989", "Annual landings since 1989")}"></div>
       <div id="t-anual"></div>
     </section>
@@ -90,7 +90,7 @@ export async function render(main, { meta }) {
     [...ult.map(([d, v]) => [mes(d), num(v), series.incompletos.includes(d) ? t("parcial", "partial") : ""]),
       ...(f ?? []).map(([d, v, lo, hi]) => [mes(d), num(v), t(`pronóstico (80 %: ${num(lo)}–${num(hi)})`, `forecast (80%: ${num(lo)}–${num(hi)})`)])]);
 
-  // anual con hueco
+  // anual
   const sa = anual.series.total.Total;
   const anios = [];
   for (let a = 1989; a <= p.anio_actual; a++) anios.push(a);

@@ -8,6 +8,16 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 
 ## [Sin publicar]
 
+### Añadido
+- **Desembarques 2000-2013 por especie y total 2000-2009**, del informe impreso de la Subsecretaría «Estadísticas de la
+  pesca marina en la Argentina. Evolución de los desembarques 2008-2013» (Navarro, Rozycki y Monsalvo; MAGyP, 2014),
+  que no está en datos abiertos: la serie anual total queda continua desde 1989 y las especies tienen 2000-2013 (en las
+  fichas, en Historia y en el comparador anual). `informes.py` lee la tabla por especie del texto del PDF (guardado en
+  `data/raw/sspya_informes`, reproducción no comercial con cita) y falla si las especies no suman el total que publica
+  la tabla. Control independiente: las especies principales coinciden con lo que la Argentina informa a la FAO
+  (FishStat, `scripts/fao_capturas.py`, CC BY 4.0) con menos de 4 % de diferencia (`tests/test_informes.py`). Por
+  puerto y por flota sigue sin haber dato de 2000 a 2013, y ese hueco se muestra.
+
 ## [2.4.0] - 2027-01-02
 
 Archivada en Zenodo: DOI [10.5281/zenodo.25898353](https://doi.org/10.5281/zenodo.25898353).

@@ -47,7 +47,10 @@ def test_historico_1989_1999_y_serie_anual():
     a = pd.read_parquet(d / "anual.parquet")
     t = a[a["dimension"] == "total"].set_index("anio")
     assert t.loc[1997, "toneladas"] == pytest.approx(1341896, rel=1e-4)  # el máximo histórico
-    assert not set(range(2000, 2010)) & set(t.index)  # el hueco 2000-2009 queda explícito
+    assert set(range(2000, 2010)) <= set(t.index)  # 2000-2009 del informe impreso de la SSPyA
+    assert t.loc[2006, "toneladas"] == pytest.approx(1073755, rel=1e-4)
+    por = a.groupby("dimension")["anio"].apply(set)
+    assert not set(range(2000, 2014)) & (por["puerto"] | por["flota"])  # sin desglose por puerto ni flota
     assert t.loc[2019, "completo"] and t.loc[2019, "toneladas"] == pytest.approx(781305, rel=1e-3)
     h = pd.read_parquet(d / "desembarques_1989_1999.parquet")
     assert h["fecha"].dt.year.between(1989, 1999).all() and (h["toneladas"] >= 0).all()

@@ -1,6 +1,6 @@
 import { datos, num, ton, esc, h, tablaPlegable, descargarCSV, segmentado } from "../util.js";
 import { barrasAnuales, barrasRanking, liberar } from "../graficos.js";
-import { HUECO_DESGLOSE } from "./comun.js";
+import { huecoDe } from "./comun.js";
 
 const NOMBRES = { total: "Total del país", especie: "Especie", puerto: "Puerto", flota: "Flota" };
 
@@ -13,11 +13,13 @@ export async function render(main, { meta }) {
   <section class="portada">
     <h1>Historia: 1989 a hoy</h1>
     <p class="bajada">Los desembarques de cada año, en total o por especie, puerto o flota. 1989-1999 y el total 2010-2013
-    son del Ministerio de Agricultura, Ganadería y Pesca; desde 2014, de la Subsecretaría de Pesca y Acuicultura.</p>
+    son del Ministerio de Agricultura, Ganadería y Pesca; 2000-2013 por especie y el total 2000-2009, de un informe
+    impreso de la Subsecretaría de Pesca y Acuicultura; desde 2014, de sus tablas.</p>
   </section>
-  <div class="aviso"><strong>Huecos.</strong>De 2000 a 2009 no hay desembarques en datos abiertos. De 2010 a 2013 solo
-  hay un total confiable: el archivo del Ministerio trae el desglose por especie, puerto y flota con las toneladas
-  cruzadas entre filas (<a href="#/datos">detalle</a>). Los huecos se ven vacíos y marcados: no se interpola.</div>
+  <div class="aviso"><strong>Fuentes y huecos.</strong>2000-2013 por especie y el total 2000-2009 salen del informe
+  impreso de la Subsecretaría «Evolución de los desembarques 2008-2013» (MAGyP, 2014), que no está en datos abiertos.
+  Por puerto y por flota no hay desglose publicado de 2000 a 2013: el archivo del Ministerio 2010-2013 lo trae con las
+  toneladas cruzadas entre filas (<a href="#/datos">detalle</a>). Esos huecos se ven vacíos y marcados: no se interpola.</div>
   <section class="tarjeta">
     <div class="filtros" id="filtros"></div>
     <h2 id="titulo-serie"></h2>
@@ -50,7 +52,7 @@ export async function render(main, { meta }) {
     liberar();
     const s = anual.series[dim][valor];
     main.querySelector("#titulo-serie").textContent = dim === "total" ? "Total del país" : `${NOMBRES[dim]}: ${valor}`;
-    barrasAnuales(main.querySelector("#g-serie"), { anios, valores: anios.map((a) => s[a] ?? null), incompletos: anual.incompletos, ...(dim === "total" ? {} : HUECO_DESGLOSE) });
+    barrasAnuales(main.querySelector("#g-serie"), { anios, valores: anios.map((a) => s[a] ?? null), incompletos: anual.incompletos, ...huecoDe(dim) });
     main.querySelector("#t-serie").innerHTML = tablaPlegable(["Año", { t: "Toneladas", num: true }],
       anios.filter((a) => s[a] != null).map((a) => [a + (anual.incompletos.includes(a) ? " (incompleto)" : ""), num(s[a], 1)]));
     pintarRanking();
