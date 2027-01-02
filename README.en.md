@@ -112,7 +112,7 @@ address stays up and redirects here, so old links do not break.
 | Period | Source | Detail |
 |---|---|---|
 | 1989-1999 | Ministry of Agriculture, Livestock and Fisheries, on [datos.gob.ar](https://datos.gob.ar/dataset/agroindustria-pesca---desembarques-capturas-maritimas) (CC BY 4.0) | Monthly, by port × fleet × species |
-| 2000-2009 | — | No open data: the gap is shown, not filled |
+| 2000-2013 | Undersecretariat of Fisheries and Aquaculture, printed report *Evolución de los desembarques 2008-2013* (MAGyP, 2014; non-commercial reproduction with citation) | Yearly by species (2000-2013) and total (2000-2009), read from its species table and checked against FAO. There is no port or fleet breakdown: that gap is shown, not filled |
 | 2010-2013 | Ministry, same dataset | National monthly total only (see below) |
 | 2014-today | [Undersecretariat of Fisheries and Aquaculture (SSPyA)](https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/) | Yearly two-way tables: species × port, species × month, port × month, fleet × month, port × fleet and species × fleet |
 | 2026 quotas | [Disposición SSPyA 1/2026](https://www.argentina.gob.ar/normativa/nacional/norma-422675/texto) | Individual transferable quotas per vessel: hake, hoki, toothfish, Southern blue whiting and scallop |
@@ -149,7 +149,7 @@ clean datasets in Parquet.
 
 | | 2024 | Now |
 |---|---|---|
-| Data | 2010-2019, a CSV whose breakdown was shuffled across rows, undetected | 1989-2026 (without 2000-2009), downloaded from the source, cross-checked against a second source and rebuildable; vessels with quota and AIS activity |
+| Data | 2010-2019, a CSV whose breakdown was shuffled across rows, undetected | 1989-2026 (2000-2013 only total and by species), downloaded from the source, cross-checked against a second source and rebuildable; vessels with quota and AIS activity |
 | Website | — | Own site with port, species, fleet and vessel profiles, an effort map and downloads |
 | Models | Regression, random forest and neural networks with a random split: R² between -0.18 and 0.02, i.e. they did not predict | Descriptive indicators and forecasting with time-based validation against the seasonal naive forecast |
 | App | Pre-rendered maps (a 36 MB HTML file), a section with an unfinished model | Replaced by the website: maps computed on the fly, profiles with their own link, forecasts with their error |

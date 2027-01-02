@@ -122,8 +122,8 @@ export function lineaMensual(el, { fechas, series, pronostico = null, incompleto
   return crear(el, opc);
 }
 
-/** Barras anuales 1989-hoy con el hueco 2000-2009 marcado y los años parciales atenuados. */
-export function barrasAnuales(el, { anios, valores, incompletos = [], hueco = [2000, 2009], textoHueco = t("Sin datos\npublicados\n2000-2009", "No data\npublished\n2000-2009"), color }) {
+/** Barras anuales 1989-hoy con los años parciales atenuados y, si se pasa, un hueco sin dato marcado. */
+export function barrasAnuales(el, { anios, valores, incompletos = [], hueco = null, textoHueco = "", color }) {
   const c = colores();
   const col = color || c.s1;
   const datos = anios.map((a, i) => ({

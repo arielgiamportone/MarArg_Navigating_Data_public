@@ -118,6 +118,8 @@ _STOCK = {
     "s39": "Sur del 39", "n39": "Norte del 39",
     # SSPyA 2014-2019 (CTMFM: la zona común con Uruguay, la misma que la ZCPAU)
     "n 41 zeea": "Norte del 41 (ZEEA)", "n 41 ctmfm": "Norte del 41 (ZCPAU)",
+    # informe SSPyA 2008-2013 («norte 41º», «sur 41º»)
+    "norte 41o": "Norte del 41", "sur 41o": "Sur del 41",
 }
 _ESPECIES = {
     "almejas nep": "Almejas nep", "anchoita": "Anchoíta", "atun barrilete": "Atún barrilete",
@@ -136,6 +138,9 @@ _ESPECIES = {
     "Tiburón pintaroja", "tiburon sardinero": "Tiburón sardinero", "tiburon escalandrun": "Tiburón escalandrún",
     "tiburon martillo": "Tiburón martillo", "tiburon peregrino": "Tiburón peregrino",
     "vieira callos": "Vieira (callos)", "vieira tehuelche": "Vieira tehuelche", "lurion comun": "Lurión común",
+    # informe SSPyA 2008-2013 (tabla por especie 2000-2013)
+    "almeja": "Almejas nep", "atun los demas": "Atunes nep", "calamar loligo o calamarete": "Calamar Loligo",
+    "raya hocicuda / picuda": "Raya hocicuda / picuda", "testolin": "Testolin",
 }
 
 

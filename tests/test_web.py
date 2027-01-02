@@ -27,19 +27,22 @@ def test_archivos_y_meta(salida):
               "buques.json", "buques_esfuerzo.json"):
         assert f in tam and (d / f).exists()
     meta = _leer(d, "meta.json")
-    assert {f["id"] for f in meta["fuentes"]} == {"magyp", "sspya", "citc", "gfw", "indec"}
+    assert {f["id"] for f in meta["fuentes"]} == {"magyp", "sspya_informe", "sspya", "citc", "gfw", "indec"}
     p = meta["portada"]
     assert p["pico"] == {"anio": 1997, "t": pytest.approx(1341896.1, abs=1)}
     assert "promedio_2010_2019" in p and p["buques_citc"] == 161
 
 
-def test_series_alineadas_y_anual_con_hueco(salida):
+def test_series_alineadas_y_anual_sin_hueco_en_total(salida):
     d, _ = salida
     s = _leer(d, "series.json")
     n = len(s["fechas"])
     assert all(len(v) == n for dim in s["series"].values() for v in dim.values())
-    total = _leer(d, "anual.json")["series"]["total"]["Total"]
-    assert "1997" in total and not any(str(a) in total for a in range(2000, 2010))
+    anual = _leer(d, "anual.json")["series"]
+    total = anual["total"]["Total"]
+    assert "1997" in total and all(str(a) in total for a in range(2000, 2010))  # 2000-2009: informe de la SSPyA
+    assert all(str(a) in anual["especie"]["Merluza hubbsi"] for a in range(2000, 2014))
+    assert not any(str(a) in v for dim in ("puerto", "flota") for v in anual[dim].values() for a in range(2000, 2014))
 
 
 def test_buques_con_cuota_y_ais(salida):

@@ -3,8 +3,10 @@ import { datos, num, ton, delta, mes, esc, tablaPlegable, descargarCSV, MESES_LA
 import { lineaMensual, perfilEstacional, barrasRanking, barrasAnuales } from "../graficos.js";
 
 export const SECCION = { puerto: "puertos", especie: "especies", flota: "flotas" };
-/** Por puerto, especie y flota no hay desglose confiable de 2000 a 2013 (ver «Datos y método»). */
+/** Por puerto y flota no hay desglose publicado de 2000 a 2013; por especie, sí (informe de la SSPyA 2008-2013). */
 export const HUECO_DESGLOSE = { hueco: [2000, 2013], get textoHueco() { return t("Sin desglose\npublicado\n2000-2013", "No breakdown\npublished\n2000-2013"); } };
+/** El hueco que corresponde a cada dimensión en la serie anual: ninguno en el total y las especies. */
+export const huecoDe = (dim) => (dim === "puerto" || dim === "flota" ? HUECO_DESGLOSE : {});
 
 export function codigoDe(meta, dim, nombre) {
   return (meta.codigos.serie[`${dim}|${nombre}`] || "").replace(`${dim}-`, "");
@@ -46,7 +48,7 @@ export async function bloquesSerie(main, meta, dim, nombre, est = null, etiqueta
     </section>
     <div class="rejilla r2 seccion">
       <section class="tarjeta" id="b-estacional"><h2>${t("Estacionalidad", "Seasonality")}</h2><div class="grafico bajo" id="g-estacional" role="img" aria-label="${t("Efecto de cada mes respecto de un mes típico", "Effect of each month against a typical month")}"></div><div id="t-estacional"></div></section>
-      <section class="tarjeta" id="b-anual"><h2>${t("Por año", "By year")}</h2><p class="nota">${t("1989-1999 del Ministerio y 2014 en adelante de la Subsecretaría. De 2000 a 2013 no hay un desglose confiable publicado.", "1989-1999 from the Ministry and 2014 onwards from the Undersecretariat of Fisheries. There is no reliable published breakdown for 2000-2013.")}</p><div class="grafico bajo" id="g-anual" role="img" aria-label="${t("Barras anuales", "Annual bars")}"></div></section>
+      <section class="tarjeta" id="b-anual"><h2>${t("Por año", "By year")}</h2><p class="nota">${dim === "especie" ? t("1989-1999 del Ministerio; 2000-2013, del informe impreso de la Subsecretaría «Evolución de los desembarques 2008-2013»; desde 2014, de sus tablas.", "1989-1999 from the Ministry; 2000-2013 from the printed report «Evolución de los desembarques 2008-2013» of the Undersecretariat of Fisheries; from 2014, its tables.") : t("1989-1999 del Ministerio y 2014 en adelante de la Subsecretaría. De 2000 a 2013 no hay un desglose por puerto ni por flota publicado.", "1989-1999 from the Ministry and 2014 onwards from the Undersecretariat of Fisheries. There is no published breakdown by port or fleet for 2000-2013.")}</p><div class="grafico bajo" id="g-anual" role="img" aria-label="${t("Barras anuales", "Annual bars")}"></div></section>
     </div>`;
   lineaMensual(contenedor.querySelector("#g-mensual"), {
     fechas: series.fechas, series: [{ nombre: etiqueta, valores }], pronostico: pr?.f ?? null, incompletos: series.incompletos, zoomDesde: "2019-01",
@@ -67,7 +69,7 @@ export async function bloquesSerie(main, meta, dim, nombre, est = null, etiqueta
   if (sa) {
     const anios = [];
     for (let a = 1989; a <= meta.portada.anio_actual; a++) anios.push(a);
-    barrasAnuales(contenedor.querySelector("#g-anual"), { anios, valores: anios.map((a) => sa[a] ?? null), incompletos: anual.incompletos, ...HUECO_DESGLOSE });
+    barrasAnuales(contenedor.querySelector("#g-anual"), { anios, valores: anios.map((a) => sa[a] ?? null), incompletos: anual.incompletos, ...huecoDe(dim) });
   } else contenedor.querySelector("#b-anual").remove();
 }
 
@@ -98,7 +100,7 @@ export async function comparador(el, { dim, meta, nombres, defecto }) {
   let vista = "anual";
   const elegidos = new Map(); // nombre → índice de color
   el.innerHTML = `<h2>${t(`Comparar ${plural}`, `Compare ${plural}`)}</h2>
-    <p class="nota">${t(`Hasta ${MAX} a la vez. Anual: desde 1989 (sin 2000-2013 por ${dim}); mensual: desde 2014.`, `Up to ${MAX} at a time. Annual: since 1989 (no 2000-2013 breakdown); monthly: since 2014.`)}</p>
+    <p class="nota">${dim === "especie" ? t(`Hasta ${MAX} a la vez. Anual: desde 1989; mensual: desde 2014.`, `Up to ${MAX} at a time. Annual: since 1989; monthly: since 2014.`) : t(`Hasta ${MAX} a la vez. Anual: desde 1989 (sin 2000-2013 por ${dim}); mensual: desde 2014.`, `Up to ${MAX} at a time. Annual: since 1989 (no 2000-2013 breakdown); monthly: since 2014.`)}</p>
     <div class="filtros"><label>${t("Agregar", "Add")}<select><option value="">${t("Elegí…", "Choose…")}</option>${nombres.map((n) => `<option>${esc(n)}</option>`).join("")}</select></label><span class="vista"></span></div>
     <div class="chips" aria-live="polite"></div>
     <div class="grafico alto" role="img" aria-label="${t("Comparación de", "Comparison of")} ${plural}"></div><div class="tabla"></div>`;
@@ -123,7 +125,7 @@ export async function comparador(el, { dim, meta, nombres, defecto }) {
     let x, filas;
     if (vista === "anual") {
       x = []; for (let a = 1989; a <= meta.portada.anio_actual; a++) x.push(String(a));
-      filas = [...elegidos].map(([n, i]) => ({ nombre: n, color: c.cat[i], valores: x.map((a) => (Number(a) >= 2000 && Number(a) <= 2013) ? null : (anual.series[dim]?.[n]?.[a] ?? null)) }));
+      filas = [...elegidos].map(([n, i]) => ({ nombre: n, color: c.cat[i], valores: x.map((a) => (dim !== "especie" && Number(a) >= 2000 && Number(a) <= 2013) ? null : (anual.series[dim]?.[n]?.[a] ?? null)) }));
     } else {
       const desde = series.fechas.indexOf("2014-01");
       x = series.fechas.slice(desde);

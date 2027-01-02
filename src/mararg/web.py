@@ -32,6 +32,11 @@ FUENTES = [
     {"id": "magyp", "nombre": "Desembarques 1989-1999 y total 2010-2013, Ministerio de Agricultura, Ganadería y Pesca",
      "url": "https://datos.gob.ar/dataset/agroindustria-pesca---desembarques-capturas-maritimas",
      "licencia": "CC BY 4.0"},
+    {"id": "sspya_informe", "nombre": "Desembarques por especie 2000-2013, Subsecretaría de Pesca y Acuicultura: "
+     "«Estadísticas de la pesca marina en la Argentina. Evolución de los desembarques 2008-2013» (MAGyP, 2014)",
+     "url": "https://github.com/arielgiamportone/MarArg_Navigating_Data_public/blob/main/data/raw/sspya_informes/"
+            "evolucion_desembarques_2008_2013.pdf",
+     "licencia": "Reproducción no comercial citando la fuente"},
     {"id": "sspya", "nombre": "Desembarques 2014 en adelante, Subsecretaría de Pesca y Acuicultura",
      "url": "https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/", "licencia": "Datos públicos"},
     {"id": "citc", "nombre": "Cuotas Individuales Transferibles de Captura 2026, Disposición SSPyA 1/2026",

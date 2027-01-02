@@ -129,7 +129,7 @@ dirección sigue activa y redirige aquí, para que los enlaces viejos no se romp
 | Periodo | Fuente | Detalle |
 |---|---|---|
 | 1989-1999 | Ministerio de Agricultura, Ganadería y Pesca, en [datos.gob.ar](https://datos.gob.ar/dataset/agroindustria-pesca---desembarques-capturas-maritimas) (CC BY 4.0) | Mensual, por puerto × flota × especie |
-| 2000-2009 | — | Sin datos abiertos: el hueco se muestra, no se rellena |
+| 2000-2013 | Subsecretaría de Pesca y Acuicultura, informe impreso *Evolución de los desembarques 2008-2013* (MAGyP, 2014; reproducción no comercial con cita) | Anual por especie (2000-2013) y total (2000-2009), leídos de su tabla por especie y controlados contra la FAO. Por puerto y flota no hay dato: ese hueco se muestra, no se rellena |
 | 2010-2013 | Ministerio, mismo conjunto | Solo el total mensual (ver abajo) |
 | 2014-hoy | [Subsecretaría de Pesca y Acuicultura](https://www.magyp.gob.ar/sitio/areas/pesca_maritima/desembarques/) | Tablas anuales de dos dimensiones: especie × puerto, especie × mes, puerto × mes, flota × mes, puerto × flota y especie × flota |
 | Cuotas 2026 | [Disposición SSPyA 1/2026](https://www.argentina.gob.ar/normativa/nacional/norma-422675/texto) | CITC por buque de merluza hubbsi, merluza de cola, merluza negra, polaca y vieira |
@@ -166,7 +166,7 @@ los conjuntos limpios en Parquet.
 
 | | 2024 | Ahora |
 |---|---|---|
-| Datos | 2010-2019, un CSV con el desglose cruzado entre filas sin detectar | 1989-2026 (sin 2000-2009), descargados de la fuente, controlados contra otra fuente y reconstruibles; buques con cuota y actividad AIS |
+| Datos | 2010-2019, un CSV con el desglose cruzado entre filas sin detectar | 1989-2026 (2000-2013 solo total y por especie), descargados de la fuente, controlados contra otra fuente y reconstruibles; buques con cuota y actividad AIS |
 | Web | — | Sitio propio con fichas de puertos, especies, flotas y buques, mapa de esfuerzo y descargas |
 | Modelos | Regresión, bosque aleatorio y redes con partición aleatoria: R² entre -0,18 y 0,02, es decir, no predecían | Indicadores descriptivos y pronóstico con validación temporal contra el ingenuo estacional |
 | App | Mapas pregenerados (un HTML de 36 MB), una sección con el modelo sin terminar | Reemplazada por la web: mapas calculados al vuelo, fichas con enlace propio, pronóstico con su error |
