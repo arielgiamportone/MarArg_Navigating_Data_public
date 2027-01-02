@@ -10,6 +10,8 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 
 ## [2.4.0] - 2027-01-02
 
+Archivada en Zenodo: DOI [10.5281/zenodo.25898353](https://doi.org/10.5281/zenodo.25898353).
+
 ### Añadido
 - **Versión en inglés** de la portada, las especies (lista y ficha), las exportaciones y las temporadas de calamar,
   langostino y merluza: botón EN/ES en la cabecera (se recuerda la elección), menú, pie, gráficos, tablas, mapas y

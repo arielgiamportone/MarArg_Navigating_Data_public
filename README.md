@@ -5,7 +5,7 @@
 <a href="https://github.com/arielgiamportone/MarArg_Navigating_Data_public/actions/workflows/ci.yml"><img src="https://github.com/arielgiamportone/MarArg_Navigating_Data_public/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/datos-1989--2026-22d3ee?style=flat-square&labelColor=0b1120" alt="Datos 1989-2026">
 <a href="https://huggingface.co/ArielGiamportone/mararg-forecast"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20modelo-mararg--forecast-22d3ee?style=flat-square&labelColor=0b1120" alt="Modelo en Hugging Face"></a>
-<a href="https://doi.org/10.5281/zenodo.25873703"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25873703.svg" alt="DOI 10.5281/zenodo.25873703"></a>
+<a href="https://doi.org/10.5281/zenodo.25898353"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25898353.svg" alt="DOI 10.5281/zenodo.25898353"></a>
 <img src="https://img.shields.io/badge/license-MIT-22d3ee?style=flat-square&labelColor=0b1120" alt="MIT">
 </p>
 <p align="center"><b>Español</b> · <a href="README.en.md">English</a></p>
@@ -187,8 +187,8 @@ Cada versión publicada en GitHub se archiva en [Zenodo](https://zenodo.org) con
 que apunta siempre a la última). Los metadatos están en [`CITATION.cff`](CITATION.cff) y [`.zenodo.json`](.zenodo.json);
 GitHub ofrece la cita lista en «Cite this repository».
 
-> Giamportone, A. L. (2027). *MarArg: plataforma de datos de la pesca marítima argentina, 1989-2026* (v2.3.0) [Software].
-> Zenodo. https://doi.org/10.5281/zenodo.25873703
+> Giamportone, A. L. (2027). *MarArg: plataforma de datos de la pesca marítima argentina, 1989-2026* (v2.4.0) [Software].
+> Zenodo. https://doi.org/10.5281/zenodo.25898353
 
 Si usás los datos, citá también sus fuentes: Ministerio de Agricultura, Ganadería y Pesca, en datos.gob.ar
 (CC BY 4.0), y Subsecretaría de Pesca y Acuicultura.

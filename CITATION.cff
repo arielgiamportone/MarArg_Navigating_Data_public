@@ -17,8 +17,11 @@ authors:
     given-names: Ariel Luján
     orcid: "https://orcid.org/0009-0000-1607-9743"
 version: 2.4.0
-doi: 10.5281/zenodo.25873703
+doi: 10.5281/zenodo.25898353
 identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25898353
+    description: "Versión 2.4.0 archivada en Zenodo"
   - type: doi
     value: 10.5281/zenodo.25873703
     description: "Versión 2.3.0 archivada en Zenodo"

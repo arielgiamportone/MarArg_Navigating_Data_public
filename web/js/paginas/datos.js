@@ -86,8 +86,8 @@ export async function render(main, { meta }) {
   <p>Las fotos de las fichas de especie son de <a href="https://www.inaturalist.org">iNaturalist</a>, tomadas por sus autores y publicadas con licencias libres (CC0, dominio público, CC BY, CC BY-SA, CC BY-NC y CC BY-NC-SA; MarArg no es comercial). Se descartan las que no permiten reutilizarlas o modificarlas. Cada ficha muestra el autor, la licencia y el enlace a la foto original; la lista completa está abajo. Las especies sin foto libre muestran una ilustración de su grupo. Wikimedia Commons se probó primero, pero no acepta consultas automáticas desde servidores compartidos.</p>
   <div id="t-fotos"></div></section>
   <section class="tarjeta seccion"><h2>Cómo citar</h2>
-  <p class="cita">Giamportone, A. L. (${anio}). MarArg: plataforma de datos de la pesca marítima argentina, 1989-2026 (v2.3.0; datos y modelo ${esc(meta.modelo?.version ?? "")}) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25873703
-Fuentes: Ministerio de Agricultura, Ganadería y Pesca (CC BY 4.0); Subsecretaría de Pesca y Acuicultura; ${esc(meta.buques.cuotas.norma)}; Global Fishing Watch (CC BY-NC 4.0); INDEC (comercio exterior de bienes).</p>
+  <p class="cita">Giamportone, A. L. (${anio}). MarArg: plataforma de datos de la pesca marítima argentina, 1989-2026 (v2.4.0; datos y modelo ${esc(meta.modelo?.version ?? "")}) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25898353
+Fuentes: Ministerio de Agricultura, Ganadería y Pesca (CC BY 4.0); Subsecretaría de Pesca y Acuicultura; ${esc(meta.buques.cuotas.norma)}; Global Fishing Watch (CC BY-NC 4.0); INDEC (comercio exterior de bienes); GBIF.org (registros de presencia); iNaturalist (fotos).</p>
   <p class="nota">También en formato <a href="${repo}/blob/main/CITATION.cff">CITATION.cff</a>. Proyecto de Ariel Giamportone, investigador y líder del proyecto, en el marco de Pesqueros en IA.</p></section>`;
   const fotos = await datos("fotos_especies.json").catch(() => ({}));
   const nombres = Object.fromEntries((await datos("especies.json").catch(() => [])).map((e) => [e.codigo, e.nombre]));
