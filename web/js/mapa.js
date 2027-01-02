@@ -1,7 +1,7 @@
 // Mapas Leaflet sin teselas ni rótulos: la tierra firme se dibuja con los contornos de Natural Earth (dominio
 // público, web/datos/costa.json) y se colorea con el tema. Así ningún servidor externo decide qué nombres se ven.
 import { registrarMapa } from "./app.js";
-import { datos } from "./util.js";
+import { datos, t } from "./util.js";
 
 export function oscuro() {
   const t = document.documentElement.dataset.theme;
@@ -12,7 +12,7 @@ export function crearMapa(el, { centro = [-44, -61], zoom = 4, extra = "" } = {}
   const m = L.map(el, { scrollWheelZoom: false, preferCanvas: true, attributionControl: true, maxZoom: 10, minZoom: 3 })
     .setView(centro, zoom);
   m.attributionControl.setPrefix(false);
-  m.attributionControl.addAttribution(`Costa y límites: <a href="https://www.naturalearthdata.com">Natural Earth</a>${extra}`);
+  m.attributionControl.addAttribution(`${t("Costa y límites", "Coast and borders")}: <a href="https://www.naturalearthdata.com">Natural Earth</a>${extra}`);
   m.createPane("fondo").style.zIndex = 200;
   const cs = getComputedStyle(document.documentElement);
   datos("costa.json").then((c) => {

@@ -9,6 +9,11 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 ## [Sin publicar]
 
 ### Añadido
+- **Versión en inglés** de la portada, las especies (lista y ficha), las exportaciones y las temporadas de calamar,
+  langostino y merluza: botón EN/ES en la cabecera (se recuerda la elección), menú, pie, gráficos, tablas, mapas y
+  bloques compartidos (estimación satelital, distribución GBIF, exportaciones) en los dos idiomas. Nombres de especie en
+  inglés según la FAO, grupos y flotas traducidos, países de destino por su código ISO, números y meses con el formato
+  de cada idioma. Las páginas que todavía no están traducidas lo dicen con un aviso. Sin cambios en los datos.
 - **Dónde se la registró** (fichas de especie, 86 especies): celdas de 0,25° con al menos un registro de presencia
   en GBIF entre 30° y 60° S, sobre el mapa con la ZEE. Se muestra solo presencia, no cantidad, porque los registros se
   concentran donde hubo más muestreo; la ficha dice cuántos conjuntos de datos aportan y, si uno domina, qué parte

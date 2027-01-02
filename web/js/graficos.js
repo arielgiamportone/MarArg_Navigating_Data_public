@@ -1,7 +1,7 @@
 // Gráficos con ECharts siguiendo las reglas de la guía de visualización:
 // un solo eje Y, marcas finas (líneas de 2 px, barras con extremo redondeado de 4 px), grilla tenue,
 // tooltip por defecto, colores por rol leídos de las variables CSS (claro u oscuro según el tema).
-import { num, ton, mes, esc } from "./util.js";
+import { num, ton, mes, esc, t, MESES } from "./util.js";
 
 const instancias = new Set();
 
@@ -58,7 +58,7 @@ const ejeTon = (c) => eje(c, { type: "value", axisLabel: { color: c.texto2, form
  * Serie mensual (y, opcional, pronóstico con banda del 80 %).
  * series: [{nombre, valores, color}] alineadas con fechas ("YYYY-MM").
  */
-export function lineaMensual(el, { fechas, series, pronostico = null, incompletos = [], zoomDesde = null, nombrePronostico = "Pronóstico" }) {
+export function lineaMensual(el, { fechas, series, pronostico = null, incompletos = [], zoomDesde = null, nombrePronostico = t("Pronóstico", "Forecast") }) {
   const c = colores();
   const ejeX = [...fechas];
   if (pronostico) for (const f of pronostico) if (!ejeX.includes(f[0])) ejeX.push(f[0]);
@@ -80,9 +80,9 @@ export function lineaMensual(el, { fechas, series, pronostico = null, incompleto
           });
         if (pronostico) {
           const pr = pronostico.find((x) => x[0] === f);
-          if (pr) filas.push(`<span class="nota">Intervalo 80 %: ${ton(pr[2])} – ${ton(pr[3])}</span>`);
+          if (pr) filas.push(`<span class="nota">${t("Intervalo 80 %", "80% interval")}: ${ton(pr[2])} – ${ton(pr[3])}</span>`);
         }
-        if (incompletos.includes(f)) filas.push(`<span class="nota">Mes en curso: datos parciales, no se grafican</span>`);
+        if (incompletos.includes(f)) filas.push(`<span class="nota">${t("Mes en curso: datos parciales, no se grafican", "Current month: partial data, not plotted")}</span>`);
         return `<b>${mes(f, true)}</b><br>${filas.join("<br>")}`;
       },
     },
@@ -107,10 +107,10 @@ export function lineaMensual(el, { fechas, series, pronostico = null, incompleto
     if (prim > 0 && obs[prim - 1] != null) centro[prim - 1] = obs[prim - 1];
     opc.series.push(
       { name: "_banda", type: "line", data: banda, stack: "banda", lineStyle: { opacity: 0 }, showSymbol: false, silent: true, tooltip: { show: false } },
-      { name: "Intervalo 80 %", type: "line", data: alto, stack: "banda", lineStyle: { opacity: 0 }, showSymbol: false, silent: true, areaStyle: { color: c.s2, opacity: 0.18 }, itemStyle: { color: c.s2 }, tooltip: { show: false } },
+      { name: t("Intervalo 80 %", "80% interval"), type: "line", data: alto, stack: "banda", lineStyle: { opacity: 0 }, showSymbol: false, silent: true, areaStyle: { color: c.s2, opacity: 0.18 }, itemStyle: { color: c.s2 }, tooltip: { show: false } },
       { name: nombrePronostico, type: "line", data: centro, showSymbol: false, lineStyle: { width: 2, type: [6, 4], color: c.s2 }, itemStyle: { color: c.s2 } },
     );
-    opc.legend.data = [...series.map((s) => s.nombre), nombrePronostico, "Intervalo 80 %"];
+    opc.legend.data = [...series.map((s) => s.nombre), nombrePronostico, t("Intervalo 80 %", "80% interval")];
   }
   if (zoomDesde) {
     const i = Math.max(0, ejeX.indexOf(zoomDesde));
@@ -123,7 +123,7 @@ export function lineaMensual(el, { fechas, series, pronostico = null, incompleto
 }
 
 /** Barras anuales 1989-hoy con el hueco 2000-2009 marcado y los años parciales atenuados. */
-export function barrasAnuales(el, { anios, valores, incompletos = [], hueco = [2000, 2009], textoHueco = "Sin datos\npublicados\n2000-2009", color }) {
+export function barrasAnuales(el, { anios, valores, incompletos = [], hueco = [2000, 2009], textoHueco = t("Sin datos\npublicados\n2000-2009", "No data\npublished\n2000-2009"), color }) {
   const c = colores();
   const col = color || c.s1;
   const datos = anios.map((a, i) => ({
@@ -139,7 +139,7 @@ export function barrasAnuales(el, { anios, valores, incompletos = [], hueco = [2
       formatter: (ps) => {
         const a = Number(ps[0].axisValue);
         if (hueco && a >= hueco[0] && a <= hueco[1]) return `<b>${a}</b><br>${textoHueco.replace(/\n/g, " ")}`;
-        return `<b>${a}</b><br>${ton(ps[0].value)}${incompletos.includes(a) ? '<br><span class="nota">Año incompleto</span>' : ""}`;
+        return `<b>${a}</b><br>${ton(ps[0].value)}${incompletos.includes(a) ? `<br><span class="nota">${t("Año incompleto", "Incomplete year")}</span>` : ""}`;
       },
     },
     series: [{
@@ -178,14 +178,14 @@ export function barrasRanking(el, { items, color, formato = ton, alEnlace = null
 /** Perfil estacional: efecto de cada mes sobre el nivel típico (divergente azul↔rojo). */
 export function perfilEstacional(el, perfil) {
   const c = colores();
-  const meses = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  const meses = MESES;
   const efecto = perfil.map((v) => Math.round((Math.exp(v) - 1) * 1000) / 10);
   return crear(el, {
     ...base(c),
     grid: { left: 8, right: 8, top: 16, bottom: 8, containLabel: true },
     xAxis: eje(c, { type: "category", data: meses, splitLine: { show: false } }),
-    yAxis: eje(c, { type: "value", axisLabel: { color: c.texto2, formatter: (v) => `${v > 0 ? "+" : ""}${num(v)} %` }, splitNumber: 4 }),
-    tooltip: { ...base(c).tooltip, trigger: "axis", axisPointer: { type: "shadow" }, formatter: (ps) => `<b>${ps[0].name}</b><br>${ps[0].value > 0 ? "+" : ""}${num(ps[0].value, 1)} % respecto de un mes típico` },
+    yAxis: eje(c, { type: "value", axisLabel: { color: c.texto2, formatter: (v) => `${v > 0 ? "+" : ""}${num(v)}${t(" %", "%")}` }, splitNumber: 4 }),
+    tooltip: { ...base(c).tooltip, trigger: "axis", axisPointer: { type: "shadow" }, formatter: (ps) => `<b>${ps[0].name}</b><br>${ps[0].value > 0 ? "+" : ""}${num(ps[0].value, 1)}${t(" % respecto de un mes típico", "% vs. a typical month")}` },
     series: [{
       type: "bar", barMaxWidth: 22,
       data: efecto.map((v) => ({ value: v, itemStyle: { color: v >= 0 ? c.pos : c.neg, borderRadius: v >= 0 ? [4, 4, 0, 0] : [0, 0, 4, 4] } })),

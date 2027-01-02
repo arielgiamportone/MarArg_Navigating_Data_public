@@ -91,7 +91,7 @@ nav { align-items: center; }
 .submenu { display: none; position: absolute; top: calc(100% + 4px); left: 0; min-width: 230px; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: 0 8px 24px rgba(16, 24, 40, .14); padding: .35rem; z-index: 1100; }
 .grupo-btn[aria-expanded="true"] + .submenu { display: grid; }
 .submenu a { padding: .55rem .7rem; }
-.tema-boton, .menu-boton, .buscar-boton { background: none; border: 1px solid var(--borde); color: var(--texto); border-radius: 8px; padding: .4rem .55rem; cursor: pointer; min-height: 40px; }
+.tema-boton, .menu-boton, .buscar-boton, .idioma-boton { background: none; border: 1px solid var(--borde); color: var(--texto); border-radius: 8px; padding: .4rem .55rem; cursor: pointer; min-height: 40px; }
 .menu-boton { display: none; font: inherit; }
 @media (max-width: 1060px) {
   .menu-boton { display: inline-block; }
@@ -290,3 +290,4 @@ dl.datos dd { margin: 0; font-variant-numeric: tabular-nums; }
 th button { min-height: 32px; }
 input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; }
 @media (max-width: 720px) { .flota-hero { grid-template-columns: 1fr; } }
+.idioma-boton { font: inherit; font-size: .85rem; font-weight: 600; min-width: 42px; }

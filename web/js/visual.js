@@ -1,6 +1,6 @@
 // Elementos visuales compartidos: fotos de especies con su crédito, ilustraciones de reemplazo por grupo y el
 // calendario de temporada.
-import { datos, esc, MESES } from "./util.js";
+import { datos, esc, MESES, t } from "./util.js";
 
 let _fotos = null;
 export async function fotosEspecies() {
@@ -19,16 +19,16 @@ ICONOS.Cefalopodos = '<path d="M32 4c8 6 11 16 10 26H22C21 20 24 10 32 4z" fill=
 /** Ilustración del grupo; a calamares y pulpos les toca la de cefalópodos aunque su grupo sea «Moluscos». */
 export function icono(grupo, clase = "icono-grupo", nombre = "") {
   const k = /calamar|pulpo|pulpito|pota/i.test(nombre) ? "Cefalopodos" : grupo;
-  return `<svg class="${clase}" viewBox="0 0 64 56" role="img" aria-label="${esc(nombre || grupo || "Especie")} (ilustración, sin foto libre)">${ICONOS[k] ?? ICONOS["Peces óseos"]}</svg>`;
+  return `<svg class="${clase}" viewBox="0 0 64 56" role="img" aria-label="${esc(nombre || grupo || t("Especie", "Species"))} (${t("ilustración, sin foto libre", "illustration, no open-licence photo")})">${ICONOS[k] ?? ICONOS["Peces óseos"]}</svg>`;
 }
 
 /** Foto de la especie con el crédito al pie, o la ilustración de su grupo. */
 export function fotoEspecie(e, fotos, { credito = true, clase = "foto-especie" } = {}) {
   const f = fotos[e.codigo];
-  if (!f) return `<figure class="${clase} sin-foto">${icono(e.grupo, "icono-grupo", e.nombre)}${credito ? `<figcaption>Sin foto con licencia libre todavía.</figcaption>` : ""}</figure>`;
-  const genero = f.rango === "genus" ? ` (foto del género <i>${esc(f.taxon)}</i>)` : "";
+  if (!f) return `<figure class="${clase} sin-foto">${icono(e.grupo, "icono-grupo", e.nombre)}${credito ? `<figcaption>${t("Sin foto con licencia libre todavía.", "No openly licensed photo yet.")}</figcaption>` : ""}</figure>`;
+  const genero = f.rango === "genus" ? ` (${t("foto del género", "photo of the genus")} <i>${esc(f.taxon)}</i>)` : "";
   return `<figure class="${clase}"><img src="${f.archivo}" alt="${esc(e.nombre)}${f.taxon ? `, ${esc(f.taxon)}` : ""}" width="${f.ancho}" height="${f.alto}" loading="lazy" decoding="async">
-    ${credito ? `<figcaption>Foto: ${esc(f.autor)} · <a href="${f.licencia_url}" target="_blank" rel="noopener license">${esc(f.licencia)}</a> · <a href="${f.fuente}" target="_blank" rel="noopener">iNaturalist</a>${genero}</figcaption>` : ""}</figure>`;
+    ${credito ? `<figcaption>${t("Foto", "Photo")}: ${esc(f.autor)} · <a href="${f.licencia_url}" target="_blank" rel="noopener license">${esc(f.licencia)}</a> · <a href="${f.fuente}" target="_blank" rel="noopener">iNaturalist</a>${genero}</figcaption>` : ""}</figure>`;
 }
 
 /** Calendario: los 12 meses sombreados según el perfil estacional (efecto de cada mes sobre el nivel típico). */
@@ -38,14 +38,15 @@ export function calendario(est, { nota = true } = {}) {
   const min = Math.min(...p), max = Math.max(...p);
   const nivel = (v) => (max === min ? 2 : Math.min(4, Math.floor(((v - min) / (max - min)) * 5)));
   const altos = new Set((est.altos ?? []).map((m) => m - 1));
-  return `<div class="calendario" role="img" aria-label="Calendario de desembarques: meses más altos ${(est.altos ?? []).map((m) => MESES[m - 1]).join(", ")}">
-    ${p.map((v, i) => `<span class="mes n${nivel(v)}${altos.has(i) ? " alto" : ""}" title="${MESES[i]}: ${v >= 0 ? "por encima" : "por debajo"} del nivel típico"><b>${MESES[i]}</b></span>`).join("")}
-  </div>${nota ? `<p class="nota">Más oscuro, más se desembarca ese mes (perfil estacional de la serie). ${est.fuerza != null ? `Fuerza de la estacionalidad: ${Math.round(est.fuerza * 100)} % (0 = pareja todo el año, 100 % = muy concentrada).` : ""}</p>` : ""}`;
+  return `<div class="calendario" role="img" aria-label="${t("Calendario de desembarques: meses más altos", "Landings calendar: peak months")} ${(est.altos ?? []).map((m) => MESES[m - 1]).join(", ")}">
+    ${p.map((v, i) => `<span class="mes n${nivel(v)}${altos.has(i) ? " alto" : ""}" title="${MESES[i]}: ${v >= 0 ? t("por encima del nivel típico", "above the typical level") : t("por debajo del nivel típico", "below the typical level")}"><b>${MESES[i]}</b></span>`).join("")}
+  </div>${nota ? `<p class="nota">${t("Más oscuro, más se desembarca ese mes (perfil estacional de la serie).", "The darker, the more is landed that month (seasonal profile of the series).")} ${est.fuerza != null ? t(`Fuerza de la estacionalidad: ${Math.round(est.fuerza * 100)} % (0 = pareja todo el año, 100 % = muy concentrada).`, `Seasonal strength: ${Math.round(est.fuerza * 100)}% (0 = even all year, 100% = highly concentrated).`) : ""}</p>` : ""}`;
 }
 
 // Siluetas de buques por tipo, vistas de costado con la proa a la derecha, en un viewBox de 200 × 70 (el casco ocupa
 // todo el ancho: al escalar la silueta por la eslora, el ancho es la eslora). Son ilustrativas, no el buque real.
 const CASCO = '<path d="M2 44h196l-10 14H14z" fill="currentColor"/>';
+const NOMBRE_EN = { arrastrero: "trawler", tangonero: "outrigger trawler", potero: "squid jigger", palangrero: "longliner", vieirista: "scallop dredger", costero: "coastal boat" };
 const SILUETAS = {
   arrastrero: { nombre: "arrastrero", svg: CASCO + '<path d="M120 44V26h30l8 8v10z" fill="currentColor"/><rect x="128" y="18" width="14" height="8" fill="currentColor"/><path d="M8 44 18 14h4L12 44M30 44 20 14" stroke="currentColor" stroke-width="3" fill="none"/><path d="M18 14h4" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="38" r="6" fill="currentColor"/><path d="M150 18v-10" stroke="currentColor" stroke-width="2"/>' },
   tangonero: { nombre: "tangonero", svg: CASCO + '<path d="M110 44V28h34l6 6v10z" fill="currentColor"/><path d="M90 44V6" stroke="currentColor" stroke-width="3"/><path d="M90 10 40 30M90 10l50 20" stroke="currentColor" stroke-width="2.5"/><path d="M40 30v10M140 30v10" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>' },
@@ -74,9 +75,10 @@ export function silueta(tipo, { eslora = null, maximo = 110, rotulo = true } = {
   // sin eslora no hay escala: la silueta ocupa todo el ancho
   const ancho = eslora ? Math.max(6, Math.min(100, (eslora / maximo) * 100)) : 100;
   const marcas = [0, 25, 50, 75, 100].filter((m) => m <= maximo);
+  const nom = t(s.nombre, NOMBRE_EN[s.nombre]);
   return `<figure class="silueta">
-    <div class="silueta-area"><svg viewBox="0 0 200 60" preserveAspectRatio="xMinYMax meet" style="width:${ancho}%" role="img" aria-label="Silueta ilustrativa de un ${s.nombre}${eslora ? `, ${Math.round(eslora)} m de eslora` : ""}">${s.svg}</svg></div>
+    <div class="silueta-area"><svg viewBox="0 0 200 60" preserveAspectRatio="xMinYMax meet" style="width:${ancho}%" role="img" aria-label="${t(`Silueta ilustrativa de un ${nom}${eslora ? `, ${Math.round(eslora)} m de eslora` : ""}`, `Illustrative silhouette of a ${nom}${eslora ? `, ${Math.round(eslora)} m long` : ""}`)}">${s.svg}</svg></div>
     ${eslora ? `<div class="regla">${marcas.map((m) => `<span style="left:${(m / maximo) * 100}%">${m} m</span>`).join("")}</div>` : ""}
-    ${rotulo ? `<figcaption>Silueta ilustrativa de un ${s.nombre}${eslora ? `, a escala de su eslora (${Math.round(eslora)} m)` : ""}. No es una foto del buque.</figcaption>` : ""}
+    ${rotulo ? `<figcaption>${t(`Silueta ilustrativa de un ${nom}${eslora ? `, a escala de su eslora (${Math.round(eslora)} m)` : ""}. No es una foto del buque.`, `Illustrative silhouette of a ${nom}${eslora ? `, to the scale of its length (${Math.round(eslora)} m)` : ""}. Not a photo of the vessel.`)}</figcaption>` : ""}
   </figure>`;
 }

@@ -16,7 +16,7 @@
 landed, in which ports, of which species and by which fleets, which vessels hold quota and where they fish, how it
 changes month by month and how well it can be forecast.
 
-**[Open the website → arielgiamportone.github.io/MarArg_Navigating_Data_public](https://arielgiamportone.github.io/MarArg_Navigating_Data_public/)** (in Spanish)
+**[Open the website → arielgiamportone.github.io/MarArg_Navigating_Data_public](https://arielgiamportone.github.io/MarArg_Navigating_Data_public/)** (Spanish, with an English version of the home page, species, exports and the hake, shrimp and squid seasons: use the EN button in the header)
 
 This is the public, rebuilt version of MarArg, a 2024 project ([video](https://youtu.be/RpGWN1O-cOw) ·
 [article, in Spanish](https://www.linkedin.com/pulse/mararg-navegando-datos-ariel-luj%C3%A1n-giamportone-nqyhf/)).
