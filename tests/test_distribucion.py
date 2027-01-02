@@ -13,6 +13,8 @@ def test_indice_y_archivos():
         d = json.loads((D / f"{cod}.json").read_text())
         assert d["gbif"].startswith("https://www.gbif.org/occurrence/search?taxon_key=")
         assert d["registros_usados"] <= d["registros_caja"]
-        assert "conjuntos" in d and 0 < d["conjunto_principal_pct"] <= 100
+        assert "conjuntos" in d
+        if d["registros_usados"]:  # sin registros en la caja no hay mapa (la ficha no lo muestra)
+            assert 0 < d["conjunto_principal_pct"] <= 100 and d["celdas"]
         for la, lo, _ in d["celdas"]:
             assert -60 <= la <= -30 and -70 <= lo <= -45
