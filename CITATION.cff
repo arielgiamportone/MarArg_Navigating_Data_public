@@ -7,15 +7,16 @@ abstract: >-
   reproducible y controlados entre fuentes; indicadores por puerto, especie y flota; catálogo de buques con las
   cuotas individuales de captura 2026 cruzadas con su actividad AIS, y la cuota de merluza frente a la actividad de
   cada buque y titular; esfuerzo pesquero dentro de la ZEE y de las flotas extranjeras en la alta mar junto a ella
-  (Milla 201); temporadas de calamar y de langostino; estimación satelital del desembarque del mes con intervalo
+  (Milla 201); temporadas de calamar, langostino y merluza hubbsi; estimación satelital del desembarque del mes con intervalo
   conformal adaptativo; exportaciones pesqueras por especie, precio y destino (INDEC); pronóstico mensual con
   validación temporal e intervalo calibrado por serie; un resumen mensual automático; catálogo común de códigos de
-  especies, puertos y flotas; y una web propia que lo publica.
+  especies, puertos y flotas; fichas de especie con fotos de licencia libre y mapa de presencia registrada (GBIF); y
+  una web propia que lo publica, con canal RSS y las páginas principales también en inglés.
 authors:
   - family-names: Giamportone
     given-names: Ariel Luján
     orcid: "https://orcid.org/0009-0000-1607-9743"
-version: 2.3.0
+version: 2.4.0
 doi: 10.5281/zenodo.25873703
 identifiers:
   - type: doi
@@ -24,11 +25,11 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25835598
     description: "Versión 2.2.0 archivada en Zenodo"
-date-released: "2027-01-01"
+date-released: "2027-01-02"
 license: MIT
 repository-code: "https://github.com/arielgiamportone/MarArg_Navigating_Data_public"
 url: "https://arielgiamportone.github.io/MarArg_Navigating_Data_public/"
-keywords: [fisheries, Argentina, landings, open data, forecasting, nowcasting, vessels, fishing effort, exports]
+keywords: [fisheries, Argentina, landings, open data, forecasting, nowcasting, vessels, fishing effort, exports, biodiversity]
 references:
   - type: data
     title: "Desembarques de capturas marítimas"
@@ -57,3 +58,13 @@ references:
     authors:
       - name: "Instituto Nacional de Estadística y Censos (INDEC)"
     url: "https://comex.indec.gob.ar"
+  - type: data
+    title: "Occurrence records (GBIF.org occurrence search)"
+    authors:
+      - name: "GBIF: the Global Biodiversity Information Facility"
+    url: "https://www.gbif.org"
+  - type: data
+    title: "Fotos de especies (licencias CC0, CC BY, CC BY-SA, CC BY-NC y CC BY-NC-SA; crédito en cada ficha)"
+    authors:
+      - name: "iNaturalist"
+    url: "https://www.inaturalist.org"

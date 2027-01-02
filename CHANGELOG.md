@@ -8,6 +8,8 @@ versión: se identifican por `datos_hasta` y el commit que devuelve `/health`.
 
 ## [Sin publicar]
 
+## [2.4.0] - 2027-01-02
+
 ### Añadido
 - **Versión en inglés** de la portada, las especies (lista y ficha), las exportaciones y las temporadas de calamar,
   langostino y merluza: botón EN/ES en la cabecera (se recuerda la elección), menú, pie, gráficos, tablas, mapas y
