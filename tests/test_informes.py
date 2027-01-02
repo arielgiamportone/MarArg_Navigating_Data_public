@@ -29,3 +29,15 @@ def test_especies_principales_coinciden_con_la_fao():
         inf = d[d["especie"] == especie].groupby("anio")["toneladas"].sum()
         dif = (fao.loc[alfa3].reindex(inf.index) / inf - 1).abs()
         assert dif.max() < 0.04, (especie, dif.idxmax(), dif.max())
+
+
+def test_tablas_por_anio_2008_2013():
+    """Los cinco cruces con columnas fijas, los seis años; cada tabla suma el total anual del propio informe."""
+    t = informes.tablas_2008_2013(RAW)
+    assert set(t) == {(c, a) for c in informes.CRUCES_INF for a in range(2008, 2014)}
+    _, total = informes.especies_2000_2013(RAW)
+    for (cruce, anio), d in t.items():
+        assert d["toneladas"].sum() == pytest.approx(total[anio], abs=5), (cruce, anio)
+        assert (d["grupo_fila"] != "").all() and (d["toneladas"] > 0).all()
+    fm = t[("flota_mes", 2012)]
+    assert "Otras artes" not in set(fm["col"]) and set(t[("especie_flota", 2012)]["col"]) >= {"Otras artes"}

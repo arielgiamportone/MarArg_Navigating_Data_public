@@ -7,9 +7,9 @@ Salidas en ``data/processed``:
   puerto, flota y especie no es confiable**: los totales anuales coinciden con la SSPyA (2014-2018, diferencia menor
   al 0,02 %), pero las toneladas están cruzadas entre filas (p. ej. 45.000 t de langostino en 2017 frente a 243.000
   t en la SSPyA, o 102.000 t en General Lavalle en 2015). Solo se usa para el total 2010-2013 y las coordenadas.
-- ``sspya_<cruce>.parquet``: las tablas de la SSPyA 2014 en adelante (no publica años anteriores), en formato largo.
-- ``mensual.parquet``: series mensuales por puerto, especie y flota desde 2014 (SSPyA) y total desde 2010 (MAGyP
-  hasta 2013, SSPyA desde 2014).
+- ``sspya_<cruce>.parquet``: las tablas de la SSPyA en formato largo: 2014 en adelante de su sitio y 2008-2013 de su
+  informe impreso (``informes.py``; especie × puerto solo desde 2014: el informe cambia los puertos cada año).
+- ``mensual.parquet``: series mensuales por puerto, especie, flota y total desde 2008 (SSPyA).
 - ``anual.parquet``: toneladas por año desde 1989 por puerto, especie, flota y total. 2000-2013 por especie y el total
   2000-2009 salen del informe impreso de la SSPyA 2008-2013 (``informes.py``); puertos y flotas no tienen dato de
   2000-2013 y el hueco queda explícito (el año en curso queda marcado como incompleto).
@@ -30,7 +30,7 @@ from . import normalizar as nz
 from .sspya import MESES, leer
 
 _MES = {m: i + 1 for i, m in enumerate(MESES)}
-DESDE_SSPYA = pd.Timestamp("2014-01-01")
+DESDE_SSPYA = pd.Timestamp("2014-01-01")  # tablas del sitio de la SSPyA; antes, su informe 2008-2013
 
 
 def historico(raw: Path) -> pd.DataFrame:
@@ -87,7 +87,7 @@ _CATEGORIA_8999 = {"PEZ": "Peces", "OTROPEZ": "Peces", "MOLU": "Moluscos", "OTRO
 def anual(h8999: pd.DataFrame, m: pd.DataFrame, inf: tuple[pd.DataFrame, pd.Series] | None = None) -> pd.DataFrame:
     """Toneladas por año y dimensión. 2010-hoy sale de ``mensual`` (el desglose, desde 2014); ``completo`` es falso
     si al año le falta algún mes completo (el año en curso). ``inf`` es la tabla por especie 2000-2013 del informe de
-    la SSPyA y su total: suma las especies de 2000-2013 y el total de 2000-2009 (2010-2013 ya tiene el del MAGyP)."""
+    la SSPyA y su total: suma especies y total de los años anteriores a ``mensual`` (2000-2007)."""
     partes = []
     for dim in ("puerto", "especie", "flota"):
         x = h8999.groupby([h8999["fecha"].dt.year.rename("anio"), dim], as_index=False)["toneladas"].sum()
@@ -101,8 +101,10 @@ def anual(h8999: pd.DataFrame, m: pd.DataFrame, inf: tuple[pd.DataFrame, pd.Seri
     partes = [viejo, nuevo.drop(columns="meses")]
     if inf is not None:
         esp, total = inf
+        primero = int(m["fecha"].dt.year.min())  # desde ahí, especies y total salen de ``mensual``
+        esp = esp[esp["anio"] < primero]
         e = esp.groupby(["anio", "especie"], as_index=False)["toneladas"].sum().rename(columns={"especie": "valor"})
-        t = total[total.index <= 2009].rename("toneladas").rename_axis("anio").reset_index().assign(valor="Total")
+        t = total[total.index < primero].rename("toneladas").rename_axis("anio").reset_index().assign(valor="Total")
         partes.append(pd.concat([e.assign(dimension="especie"), t.assign(dimension="total")], ignore_index=True)
                       .assign(fuente=informes.FUENTE_2008_2013, completo=True))
     a = pd.concat(partes, ignore_index=True)
@@ -121,6 +123,9 @@ def sspya(raw: Path) -> tuple[dict[str, pd.DataFrame], list[dict]]:
         d = t.datos.copy()
         d.insert(0, "anio", int(anio))
         tablas.setdefault(cruce, []).append(d)
+    if (raw / informes.INFORME_2008_2013).exists():
+        for (cruce, anio), d in sorted(informes.tablas_2008_2013(raw).items()):
+            tablas.setdefault(cruce, []).insert(0, d.assign(anio=anio)[["anio", *d.columns]])
     return {c: _normalizar_sspya(c, pd.concat(v, ignore_index=True)) for c, v in tablas.items()}, meta
 
 
@@ -152,20 +157,23 @@ def _normalizar_sspya(cruce: str, d: pd.DataFrame) -> pd.DataFrame:
 
 def mensual(hist: pd.DataFrame, ss: dict[str, pd.DataFrame], corte: pd.Timestamp) -> pd.DataFrame:
     """Series mensuales largas: (fecha, dimension, valor, toneladas, fuente, completo), dimensión ∈
-    total/puerto/especie/flota. Puerto, especie y flota salen solo de la SSPyA (2014 en adelante); el total, del
-    MAGyP para 2010-2013 y de la SSPyA desde 2014. ``completo`` es falso en el mes en curso (la SSPyA publica hasta
-    el día de corte)."""
+    total/puerto/especie/flota, todas de la SSPyA (2008-2013 de su informe impreso, 2014 en adelante de su sitio). El
+    total del MAGyP 2010-2013 solo se usa si faltara el informe. ``completo`` es falso en el mes en curso (la SSPyA
+    publica hasta el día de corte)."""
     partes = []
     for dim, cruce in (("puerto", "puerto_mes"), ("especie", "especie_mes"), ("flota", "flota_mes")):
         x = ss[cruce].groupby(["fecha", dim], as_index=False)["toneladas"].sum().rename(columns={dim: "valor"})
         x.insert(1, "dimension", dim)
         partes.append(x)
-    viejo = hist[hist["fecha"] < DESDE_SSPYA].groupby("fecha", as_index=False)["toneladas"].sum()
+    desde = ss["flota_mes"]["fecha"].min()
+    viejo = hist[hist["fecha"] < desde].groupby("fecha", as_index=False)["toneladas"].sum()
     tot = pd.concat([viejo, ss["flota_mes"].groupby("fecha", as_index=False)["toneladas"].sum()], ignore_index=True)
     tot.insert(1, "dimension", "total")
     tot.insert(2, "valor", "Total")
     m = pd.concat(partes + [tot], ignore_index=True).sort_values(["dimension", "valor", "fecha"])
-    m["fuente"] = (m["fecha"] < DESDE_SSPYA).map({True: "MAGyP 2010-2013", False: "SSPyA"})
+    m["fuente"] = "SSPyA"
+    m.loc[m["fecha"] < DESDE_SSPYA, "fuente"] = informes.FUENTE_2008_2013
+    m.loc[m["fecha"] < desde, "fuente"] = "MAGyP 2010-2013"
     m["completo"] = m["fecha"] + pd.offsets.MonthEnd(0) <= corte
     return m.reset_index(drop=True)
 
@@ -181,6 +189,7 @@ def puertos(hist: pd.DataFrame, ss: dict[str, pd.DataFrame]) -> pd.DataFrame:
     nombres = pd.concat([hist[["puerto", "provincia"]], ss["puerto_mes"][["puerto", "provincia"]]]).drop_duplicates()
     p = nombres.merge(coords, left_on="puerto", right_index=True, how="left")
     p.loc[p["puerto"] == "Puerto de Buenos Aires", ["latitud", "longitud"]] = [-34.6, -58.37]
+    p.loc[p["puerto"] == "Puerto Santa Cruz", ["latitud", "longitud"]] = [-50.02, -68.52]  # solo en el informe
     return p.sort_values(["provincia", "puerto"]).reset_index(drop=True)
 
 
